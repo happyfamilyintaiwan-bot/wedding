@@ -22,6 +22,7 @@
 ## 頁面
 
 - [似顏繪喜帖價目表](https://wedding.knittinghiyori.com/): 價格、結婚書約 4 種方案、電子喜帖 3 種風格、估價與詢價信、製作時間、常見問題
+- [婚禮座位表小工具](https://wedding.knittinghiyori.com/seating/): 免費；下載 Excel 範本填賓客名單，上傳後依男方、女方與群組自動排桌，可拖拉微調、匯出 Excel 與列印；名單只存在瀏覽器
 
 ## 其他語言（海外只接數位：似顏繪＋網頁電子喜帖，美元計價，PayPal／Wise 付款）
 

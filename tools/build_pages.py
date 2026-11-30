@@ -5,7 +5,7 @@
     python3 tools/build_pages.py
 會做三件事：
 1. 更新 index.html 頁首的分頁選單（<!--HY-NAV--> 與 <!--HY-NAV-M--> 之間）
-2. 產生 caricature/ marriage-certificate/ web-invitation/ about/ blog/ 的 index.html
+2. 產生 caricature/ marriage-certificate/ web-invitation/ about/ seating/ blog/ 的 index.html
 3. 更新 sitemap.xml 的中文分頁（英日西三頁保持原樣）
 估價工具只在首頁；分頁的估價按鈕連 /?sy=…#quote 或 /?web=…#quote，首頁會帶入方案。
 """
@@ -718,6 +718,121 @@ built.append(page("/about/", "關於我們", "關於我們｜同婚伴侶經營�
                   "編織日和的似顏繪喜帖由同婚伴侶經營：相信好的設計帶來美感與力量，與各地數位遊牧的設計師朋友合作，打造似顏繪、結婚書約與電子喜帖。",
                   "喜帖|關於我們|同婚伴侶經營的似顏繪喜帖", about_body))
 
+# ── 婚禮座位小工具（2026-11-30 Alison；程式 assets/seating.js、樣式 assets/seating.css、範本 seating/template.xlsx） ──
+SEAT_FAQ = [
+    ("賓客名單會被上傳嗎？", "不會。名單只在你的瀏覽器裡讀取和儲存，不會傳到我們或任何伺服器；GA4 流量分析也只記錄用了哪些按鈕，不記錄任何名字。"),
+    ("可以用 Google 試算表或 Numbers 填嗎？", "可以。把範本上傳到 Google 試算表或用 Numbers 打開，填好後下載成 Excel（.xlsx）或 CSV，再回來這頁上傳。"),
+    ("一家人或攜伴要怎麼填？", "一家人、一對情侶寫在同一列，「人數」填總共幾位，排桌時會整組坐在一起。想讓不同列的人同桌，「要同桌」填一樣的代號（例如 A1）。"),
+    ("換手機或電腦，排好的座位還在嗎？", "名單存在原本那台裝置的瀏覽器裡。換裝置前按「下載座位表 Excel」，在新裝置上傳這份檔案，就會照原本的桌號接著排。"),
+    ("用手機可以排座位嗎？", "可以。手機上點一下名字，再點要去的桌子就能換桌；電腦可以直接拖拉。"),
+]
+seat_body = hero("婚禮座位小工具", "婚禮座位表小工具<br>名單上傳，自動幫你排桌",
+                 "下載 Excel 範本給爸媽一起填，上傳後依男方、女方和群組自動分桌，再用手指或滑鼠微調。排好可以下載 Excel、列印，或複製文字傳給餐廳。免費使用，名單只存在你的瀏覽器。",
+                 '<a class="pill" href="#tool">開始排座位 <span class="arr">→</span></a>'
+                 '<a class="pill ghost" href="/seating/template.xlsx" download data-cta="seat_template_hero" data-cta-type="wedding">⬇ 下載 Excel 範本</a>') + """
+  <link rel="stylesheet" href="/assets/seating.css?v=1">
+  <section class="seat-sec" id="tool">
+    <div class="wrap">
+      <div class="seat-app">
+        <ol class="seat-steps" aria-label="步驟"><li><a href="#s-list-card">① 名單</a></li><li><a href="#s-tables-card">② 桌次</a></li><li><a href="#s-board-card">③ 排桌</a></li><li><a href="#s-export">④ 匯出</a></li></ol>
+
+        <div class="seat-card" id="s-list-card">
+          <span class="kicker">Step 1</span>
+          <h2>放進賓客名單</h2>
+          <p>一列填一組客人（一家人寫一列）。範本有下拉選單和填寫說明，填好存檔再上傳。</p>
+          <div class="seat-acts">
+            <a class="pill ghost" href="/seating/template.xlsx" download data-cta="seat_template" data-cta-type="wedding">⬇ 下載 Excel 範本</a>
+            <label class="pill">⬆ 上傳填好的名單<input type="file" id="s-file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden></label>
+          </div>
+          <div class="seat-drop" id="s-drop">電腦上也可以把 .xlsx 或 .csv 檔案拖到這裡</div>
+          <div id="s-report" hidden aria-live="polite"></div>
+          <details class="seat-add">
+            <summary>＋ 手動加一組</summary>
+            <form id="s-add" class="seat-form" autocomplete="off">
+              <label>姓名<input name="name" required maxlength="40" placeholder="例：王小明一家"></label>
+              <label>人數<input name="n" type="number" min="1" max="30" value="1" inputmode="numeric"></label>
+              <label>關係<select name="side"><option value="">（不分）</option><option>男方</option><option>女方</option><option>共同</option></select></label>
+              <label>群組<input name="group" maxlength="20" placeholder="例：大學同學"></label>
+              <button class="pill" type="submit">加入</button>
+            </form>
+          </details>
+          <div id="s-guests"></div>
+        </div>
+
+        <div class="seat-card" id="s-tables-card">
+          <span class="kicker">Step 2</span>
+          <h2>設定桌次</h2>
+          <p>中式圓桌一般坐 10～12 位。上傳的 Excel 有填「桌次設定」分頁的話，會照那份設定。</p>
+          <div class="seat-set">
+            <label>每桌幾位<input id="s-seats" type="number" min="1" max="30" value="10" inputmode="numeric"></label>
+            <label>幾桌（不含主桌）<input id="s-count" type="number" min="1" max="200" value="1" inputmode="numeric"></label>
+            <label class="chk"><input id="s-main" type="checkbox" checked>有主桌</label>
+            <label>主桌幾位<input id="s-main-seats" type="number" min="1" max="30" value="12" inputmode="numeric"></label>
+            <button class="pill ghost" type="button" id="s-apply">套用桌次</button>
+          </div>
+          <p class="seat-hint" id="s-suggest"></p>
+        </div>
+
+        <div class="seat-card" id="s-board-card">
+          <span class="kicker">Step 3</span>
+          <h2>排桌與微調</h2>
+          <div class="seat-acts">
+            <button class="pill" type="button" id="s-auto">自動排桌 <span class="arr">→</span></button>
+            <button class="pill ghost" type="button" id="s-clear-seats">全部拿下來重排</button>
+          </div>
+          <p class="seat-hint" id="s-hint"></p>
+          <div class="seat-legend"><span class="m">男方</span><span class="f">女方</span></div>
+          <div class="seat-warn" id="s-warn" aria-live="polite"></div>
+          <div class="seat-pool" id="s-pool"></div>
+          <div class="seat-board" id="s-board"></div>
+        </div>
+
+        <div class="seat-card" id="s-export">
+          <span class="kicker">Step 4</span>
+          <h2>匯出座位表</h2>
+          <p>Excel 裡有「座位結果」（給餐廳）、「查座位（依姓名）」（給收禮桌）和可以再上傳的名單。</p>
+          <div class="seat-acts">
+            <button class="pill" type="button" id="s-xlsx">⬇ 下載座位表 Excel</button>
+            <button class="pill ghost" type="button" id="s-printbtn">🖨 列印／存 PDF</button>
+            <button class="pill ghost" type="button" id="s-copy">複製文字給餐廳</button>
+          </div>
+        </div>
+
+        <p class="seat-privacy"><span>🔒 名單只存在這台裝置的瀏覽器，不會上傳。</span><button type="button" id="s-reset">清除這台裝置的名單</button></p>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="chapter"><span class="no">✦</span><div><span class="kicker">How to</span><h2>3 步驟排好座位</h2></div></div>
+      <div class="seat-how">
+        <div><span class="n">1</span><b>大家一起填名單</b><p>把 Excel 範本傳給爸媽和伴侶，男方、女方各自填。一家人寫一列，填總人數就好。</p></div>
+        <div><span class="n">2</span><b>上傳，自動分桌</b><p>同一群組的人會盡量坐一起；標了「不要同桌」的人不會被排在一起，指定主桌的先放好。</p></div>
+        <div><span class="n">3</span><b>微調、匯出</b><p>點名字再點桌子就能換位置。排好下載 Excel 給餐廳，或印出「依姓名查座位」放在收禮桌。</p></div>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="bundle" style="grid-template-columns:1fr">
+        <div><span class="kicker">Welcome board</span><h3>座位排好了，迎賓板也準備好了嗎？</h3><p>我們把新人畫成雙人全身彩色似顏繪（NT$1,800），可以延伸成結婚書約、電子喜帖和紙本喜帖。四樣都選的全套方案，加送 Save the Date 分享圖和迎賓板列印檔。</p></div>
+        <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill" href="/?all=1#quote" data-cta="seat_service" data-cta-type="wedding">估價全套方案 <span class="arr">→</span></a><a class="pill ghost" href="/caricature/" data-cta="seat_caricature" data-cta-type="wedding">先看似顏繪</a></div>
+      </div>
+    </div>
+  </section>
+""" + faq_sec(SEAT_FAQ) + """
+  <div class="seat-print" id="s-print" aria-hidden="true"></div>
+  <div class="seat-toast" id="s-toast" role="status" hidden></div>"""
+seat_ld = [{"@type": "WebApplication", "name": "婚禮座位表小工具", "url": SITE + "/seating/", "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any", "inLanguage": "zh-Hant-TW", "isAccessibleForFree": True, "publisher": PROVIDER,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"},
+            "description": "上傳 Excel 賓客名單，依男方女方與群組自動排婚禮座位，可拖拉微調、匯出 Excel 與列印。名單只存在瀏覽器。"},
+           faq_ld(SEAT_FAQ)]
+built.append(page("/seating/", "婚禮座位小工具", "婚禮座位表小工具｜Excel 名單上傳、自動排桌、免費使用｜編織日和",
+                  "免費的婚禮座位表小工具：下載 Excel 範本填好賓客名單，上傳後依男方、女方與群組自動分桌，手機點一下就能換桌。排好可下載 Excel、列印依姓名查座位，名單只存在你的瀏覽器，不會上傳。",
+                  "喜帖|座位小工具|婚禮座位表自動排桌", seat_body, seat_ld,
+                  extra_js='<script src="/assets/seating.js?v=1" defer></script>\n'))
+
 # ── 部落格文章與首頁（輔助函式在上面「部落格共用」） ──
 AUTHOR = [{"@type": "Person", "name": "Zoe"}, {"@type": "Person", "name": "Alison"}]
 for P in POSTS:
@@ -785,6 +900,7 @@ sm = open(sm_path, encoding="utf-8").read()
 sm = re.sub(r"  <!--HY-PAGES-->.*?<!--/HY-PAGES-->\n", "", sm, flags=re.S)
 LASTMOD = {post_url(P): P["modified"] for P in POSTS}
 LASTMOD["/blog/"] = max(LASTMOD.values(), default=TODAY)
+LASTMOD["/seating/"] = "2026-11-30"
 rows = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{max(TODAY, LASTMOD.get(u, TODAY))}</lastmod></url>\n" for u, ok in built if ok)
 sm = sm.replace("</urlset>", f"  <!--HY-PAGES-->\n{rows}  <!--/HY-PAGES-->\n</urlset>")
 open(sm_path, "w", encoding="utf-8").write(sm)

@@ -15,6 +15,8 @@
 - **婚紗照版**（Alison 2026-11-24 決定）：A、B、C 都可以做婚紗照版：`WEDDING.couplePhoto: true` 時封面照片放進拱形相框、結尾不放小新人；`WEDDING.photos` 放婚紗照輪播（最多 20 張，`assets/invite-gallery.js`）。範例網址加 `?photo`，示意照片用色塊剪影（`assets/sample-photos/`），不放真人照、不用圖庫。估價工具可選「不畫似顏繪：電子喜帖用婚紗照版」，總價 NT$3,800，只搭配電子喜帖（書約、紙本要似顏繪）；首頁 `/?photo` 帶入。cta_id `style_photo`。
 - **季節配色**（Alison 2026-11-24）：A 加 `sakura` 春櫻、`sea` 夏海、`maple` 秋楓（冬天用 C 雪景）。季節感先用配色做；同一種新風格有 3 位以上客人問，再做新版型。
 
+- **婚禮座位小工具**（Alison 2026-11-30，Alison 負責）：`/seating/` 由 `tools/build_pages.py` 產生（不放頂端選單），程式 `assets/seating.js`、樣式 `assets/seating.css`、範本 `seating/template.xlsx`。名單只存瀏覽器、GA4 不送名字；Excel 讀寫是自己寫的 `HYX`，不要換成外部套件。改 JS／CSS 時把頁面上的 `?v=` 加一。進度看 knittinghiyori-specs `progress/wedding-seating.md`。
+
 - **工作模式**（Zoe 2026-11-22，Alison 同樣適用）：見 `docs/WORKFLOW.md`。子對話把各自的頁面、文章系列、客戶做好；主對話是整體顧問。
 
 ## 部落格寫作規範（2026-11-23，部落格版型子對話；文章系列子對話照這個寫）
