@@ -540,7 +540,9 @@
   el.avoidList.addEventListener("click", (e) => {
     const b = e.target.closest("[data-unpair]"); if (!b) return;
     const p = pairs()[+b.dataset.unpair]; if (!p) return;
-    unpair(p.a, p.b, p.raw); save(); render();
+    const who = p.a.name + " ✕ " + (p.b ? p.b.name : p.raw);
+    if (!confirm("確定要取消「" + who + "」嗎？\n取消後，自動排桌可能會把他們排在同一桌。")) return;
+    unpair(p.a, p.b, p.raw); save(); render(); toast("已取消「" + who + "」");
   });
   $("#s-clear-seats").addEventListener("click", () => { S.guests.forEach((g) => { g.t = null; }); save(); renderBoard(); });
 
