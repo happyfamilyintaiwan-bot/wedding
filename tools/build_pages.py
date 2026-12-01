@@ -856,7 +856,7 @@ seat_ld = [{"@type": "WebApplication", "name": "婚禮座位表小工具", "url"
 built.append(page("/seating/", "婚禮座位小工具", "婚禮座位表小工具｜Excel 名單上傳、自動排桌、免費使用｜編織日和",
                   "免費的婚禮座位表小工具：下載 Excel 範本填好賓客名單，上傳後依男方、女方與群組自動分桌，手機點一下就能換桌。排好可下載 Excel、列印依姓名查座位，名單只存在你的瀏覽器，不會上傳。",
                   "喜帖|座位小工具|婚禮座位表自動排桌", seat_body, seat_ld,
-                  extra_js='<script src="/assets/seating.js?v=5" defer></script>\n'))
+                  extra_js='<script src="/assets/seating.js?v=6" defer></script>\n'))
 
 # ── 部落格文章與首頁（輔助函式在上面「部落格共用」） ──
 AUTHOR = [{"@type": "Person", "name": "Zoe"}, {"@type": "Person", "name": "Alison"}]
