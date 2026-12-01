@@ -520,7 +520,9 @@
   });
   el.guests.addEventListener("click", (e) => {
     const b = e.target.closest("[data-del]"); if (!b) return;
-    S.guests = S.guests.filter((g) => g.id !== b.dataset.del); save(); render();
+    const g = S.guests.find((x) => x.id === b.dataset.del); if (!g) return;
+    if (!confirm("確定要刪除「" + g.name + "」（" + g.n + " 位）嗎？\n刪除後要重新上傳或手動加回來。")) return;
+    S.guests = S.guests.filter((x) => x.id !== g.id); save(); render(); toast("已刪除「" + g.name + "」");
   });
   el.main.addEventListener("change", () => { el.mainSeats.disabled = !el.main.checked; });
   $("#s-apply").addEventListener("click", () => { touch(); applyTables(); toast("桌次更新了"); });
