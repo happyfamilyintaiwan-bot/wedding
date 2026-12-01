@@ -120,12 +120,31 @@
     save();
   }
 
+  /* 不要同桌：存在 g.avoid（對方名字的 nameKey）；任一邊有寫就算 */
+  function pairs() {
+    const byKey = {}, out = [], seen = new Set();
+    S.guests.forEach((g) => { byKey[nameKey(g.name)] = byKey[nameKey(g.name)] || g; });
+    S.guests.forEach((g) => g.avoid.forEach((a) => {
+      const h = byKey[a], k = h ? [g.id, h.id].sort().join("|") : g.id + "|?" + a;
+      if (h === g || seen.has(k)) return; seen.add(k); out.push({ a: g, b: h || null, raw: a });
+    }));
+    return out;
+  }
+  function unpair(g, h, raw) {
+    g.avoid = g.avoid.filter((x) => x !== (h ? nameKey(h.name) : raw));
+    if (h) h.avoid = h.avoid.filter((x) => x !== nameKey(g.name));
+  }
+
   function warnings() {
     const out = [];
     S.tables.forEach((t) => {
       const here = inTable(t), n = total(here);
       if (n > t.seats) out.push(label(t) + " 坐了 " + n + " 位，超過 " + t.seats + " 個座位。");
-      here.forEach((g) => here.forEach((h) => { if (g !== h && g.avoid.includes(nameKey(h.name))) out.push(label(t) + "：" + g.name + " 和 " + h.name + " 標了不要同桌。"); }));
+      const seen = new Set();
+      here.forEach((g) => here.forEach((h) => {
+        const k = [g.id, h.id].sort().join("|");
+        if (g !== h && !seen.has(k) && (g.avoid.includes(nameKey(h.name)) || h.avoid.includes(nameKey(g.name)))) { seen.add(k); out.push(label(t) + "：" + g.name + " 和 " + h.name + " 標了不要同桌。"); }
+      }));
     });
     const wait = S.guests.filter((g) => !g.t);
     if (wait.length && S.tables.length) out.push("還有 " + wait.length + " 組（" + total(wait) + " 位）沒排到桌，可以加桌或手動放。");
@@ -324,15 +343,16 @@
   /* ── 畫面 ── */
   const el = {
     file: $("#s-file"), drop: $("#s-drop"), report: $("#s-report"), guests: $("#s-guests"), pool: $("#s-pool"), board: $("#s-board"), warn: $("#s-warn"),
-    demo: $("#s-demo"), seats: $("#s-seats"), count: $("#s-count"), main: $("#s-main"), mainSeats: $("#s-main-seats"), hint: $("#s-hint"), toast: $("#s-toast"), print: $("#s-print"),
+    avoidA: $("#s-avoid-a"), avoidB: $("#s-avoid-b"), avoidList: $("#s-avoid-list"), avoidN: $("#s-avoid-n"), demo: $("#s-demo"), seats: $("#s-seats"), count: $("#s-count"), main: $("#s-main"), mainSeats: $("#s-main-seats"), hint: $("#s-hint"), toast: $("#s-toast"), print: $("#s-print"),
   };
   if (!el.board) return;
   let picked = null;
 
   function toast(msg) { el.toast.textContent = msg; el.toast.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.toast.hidden = true; }, 2600); }
 
+  let avoiders = new Set();
   function chip(g) {
-    const tags = (g.diet && g.diet !== "葷" ? '<i title="飲食">' + esc(g.diet) + "</i>" : "") + (g.kids ? '<i title="兒童椅">童椅' + g.kids + "</i>" : "");
+    const tags = (avoiders.has(g.id) ? '<i class="no" title="有不要同桌的人">🚫</i>' : "") + (g.diet && g.diet !== "葷" ? '<i title="飲食">' + esc(g.diet) + "</i>" : "") + (g.kids ? '<i title="兒童椅">童椅' + g.kids + "</i>" : "");
     return '<button type="button" class="seat-chip' + (picked === g.id ? " on" : "") + (g.side === "女方" ? " f" : g.side === "男方" ? " m" : "") + '" draggable="true" data-g="' + g.id + '" title="' + esc([g.name, g.side, g.group, g.note].filter(Boolean).join("・")) + '"><span class="nm">' + esc(g.name) + "</span>" + (g.n > 1 ? " <b>×" + g.n + "</b>" : "") + tags + "</button>";
   }
 
@@ -361,7 +381,16 @@
     el.hint.textContent = picked ? "已選「" + (S.guests.find((g) => g.id === picked) || {}).name + "」，點要去的桌子（點「還沒排」可以拿下來）。" : "點一下名字，再點要去的桌子；電腦可以直接拖拉。";
     $("#s-export").classList.toggle("off", !S.guests.length);
   }
-  function render() { renderGuests(); renderBoard(); }
+  function renderAvoid() {
+    const ps = pairs(), opts = S.guests.slice().sort((a, b) => collator.compare(a.name, b.name)).map((g) => '<option value="' + g.id + '">' + esc(g.name) + "</option>").join("");
+    const keepA = el.avoidA.value, keepB = el.avoidB.value;
+    el.avoidA.innerHTML = '<option value="">選一位</option>' + opts; el.avoidB.innerHTML = '<option value="">選另一位</option>' + opts;
+    el.avoidA.value = keepA; el.avoidB.value = keepB;
+    el.avoidN.textContent = ps.length ? "（" + ps.length + " 組）" : "";
+    el.avoidList.innerHTML = ps.length ? ps.map((p, i) => "<li><span>" + esc(p.a.name) + " ✕ " + (p.b ? esc(p.b.name) : esc(p.raw) + "（名單裡找不到）") + '</span><button type="button" class="seat-x" data-unpair="' + i + '" aria-label="取消">✕</button></li>').join("") : '<li class="seat-empty">還沒有設定。例：前任、吵過架的親戚、不熟的兩家長輩。</li>';
+  }
+  function renderBoardAll() { avoiders = new Set(); pairs().forEach((p) => { avoiders.add(p.a.id); if (p.b) avoiders.add(p.b.id); }); renderBoard(); }
+  function render() { renderGuests(); renderAvoid(); renderBoardAll(); }
 
   function applyTables() {
     S.seats = Math.max(1, parseInt(el.seats.value, 10) || 10);
@@ -495,6 +524,21 @@
   el.main.addEventListener("change", () => { el.mainSeats.disabled = !el.main.checked; });
   $("#s-apply").addEventListener("click", () => { touch(); applyTables(); toast("桌次更新了"); });
   $("#s-auto").addEventListener("click", () => { touch(); doAuto(); });
+  $("#s-avoid-add").addEventListener("click", () => {
+    touch();
+    const g = S.guests.find((x) => x.id === el.avoidA.value), h = S.guests.find((x) => x.id === el.avoidB.value);
+    if (!g || !h) { toast("請選兩位"); return; }
+    if (g === h) { toast("請選兩位不同的人"); return; }
+    if (!g.avoid.includes(nameKey(h.name)) && !h.avoid.includes(nameKey(g.name))) g.avoid.push(nameKey(h.name));
+    const same = g.t && g.t === h.t;
+    el.avoidA.value = ""; el.avoidB.value = ""; save(); render();
+    toast(same ? "他們現在同一桌，按「自動排桌」重排，或手動換桌" : "記下了，自動排桌時不會排在一起");
+  });
+  el.avoidList.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-unpair]"); if (!b) return;
+    const p = pairs()[+b.dataset.unpair]; if (!p) return;
+    unpair(p.a, p.b, p.raw); save(); render();
+  });
   $("#s-clear-seats").addEventListener("click", () => { S.guests.forEach((g) => { g.t = null; }); save(); renderBoard(); });
 
   const area = $("#s-board-card");
