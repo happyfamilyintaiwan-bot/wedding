@@ -737,6 +737,7 @@ SEAT_FAQ = [
     ("賓客名單會被上傳嗎？", "不會。名單只在你的瀏覽器裡讀取和儲存，不會傳到我們或任何伺服器；GA4 流量分析也只記錄用了哪些按鈕，不記錄任何名字。"),
     ("可以用 Google 試算表或 Numbers 填嗎？", "可以。把範本上傳到 Google 試算表或用 Numbers 打開，填好後下載成 Excel（.xlsx）或 CSV，再回來這頁上傳。"),
     ("一家人或攜伴要怎麼填？", "一家人、一對情侶寫在同一列，「人數」填總共幾位，排桌時會整組坐在一起。想讓不同列的人同桌，「要同桌」填一樣的代號（例如 A1）。"),
+    ("可以設定誰不跟誰坐嗎？", "可以。在第 3 步「誰不跟誰坐」選兩位按加入，或在 Excel 範本的「不要同桌」欄填對方姓名（多人用頓號隔開）。自動排桌不會把他們排在同一桌；手動換到同一桌時，會跳出提醒。"),
     ("換手機或電腦，排好的座位還在嗎？", "名單存在原本那台裝置的瀏覽器裡。換裝置前按「下載座位表 Excel」，在新裝置上傳這份檔案，就會照原本的桌號接著排。"),
     ("用手機可以排座位嗎？", "可以。手機上點一下名字，再點要去的桌子就能換桌；電腦可以直接拖拉。"),
 ]
@@ -744,7 +745,7 @@ seat_body = hero('<a href="/blog/">婚禮籌備</a> › 婚禮座位小工具', 
                  "下載 Excel 範本給爸媽一起填，上傳後依男方、女方和群組自動分桌，再用手指或滑鼠微調。排好可以下載 Excel、列印，或複製文字傳給餐廳。免費使用，名單只存在你的瀏覽器。",
                  '<a class="pill" href="#tool">開始排座位 <span class="arr">→</span></a>'
                  '<a class="pill ghost" href="/seating/template.xlsx" download data-cta="seat_template_hero" data-cta-type="wedding">⬇ 下載 Excel 範本</a>') + """
-  <link rel="stylesheet" href="/assets/seating.css?v=2">
+  <link rel="stylesheet" href="/assets/seating.css?v=3">
   <section class="seat-sec" id="tool">
     <div class="wrap">
       <div class="seat-app">
@@ -795,6 +796,15 @@ seat_body = hero('<a href="/blog/">婚禮籌備</a> › 婚禮座位小工具', 
             <button class="pill" type="button" id="s-auto">自動排桌 <span class="arr">→</span></button>
             <button class="pill ghost" type="button" id="s-clear-seats">全部拿下來重排</button>
           </div>
+          <details class="seat-avoid" open>
+            <summary>🚫 誰不跟誰坐 <span id="s-avoid-n"></span></summary>
+            <div class="seat-avoid-row">
+              <select id="s-avoid-a" aria-label="第一位"></select><span class="x">✕</span>
+              <select id="s-avoid-b" aria-label="第二位"></select>
+              <button class="pill ghost" type="button" id="s-avoid-add">加入</button>
+            </div>
+            <ul id="s-avoid-list"></ul>
+          </details>
           <p class="seat-hint" id="s-hint"></p>
           <div class="seat-legend"><span class="m">男方</span><span class="f">女方</span></div>
           <div class="seat-warn" id="s-warn" aria-live="polite"></div>
@@ -822,7 +832,7 @@ seat_body = hero('<a href="/blog/">婚禮籌備</a> › 婚禮座位小工具', 
       <div class="chapter"><span class="no">✦</span><div><span class="kicker">How to</span><h2>3 步驟排好座位</h2></div></div>
       <div class="seat-how">
         <div><span class="n">1</span><b>大家一起填名單</b><p>把 Excel 範本傳給爸媽和伴侶，男方、女方各自填。一家人寫一列，填總人數就好。</p></div>
-        <div><span class="n">2</span><b>上傳，自動分桌</b><p>同一群組的人會盡量坐一起；標了「不要同桌」的人不會被排在一起，指定主桌的先放好。</p></div>
+        <div><span class="n">2</span><b>上傳，自動分桌</b><p>同一群組的人會盡量坐一起；在 Excel 或網頁上設定「誰不跟誰坐」，這些人不會被排在一起，指定主桌的先放好。</p></div>
         <div><span class="n">3</span><b>微調、匯出</b><p>點名字再點桌子就能換位置。排好下載 Excel 給餐廳，或印出「依姓名查座位」放在收禮桌。</p></div>
       </div>
     </div>
@@ -846,7 +856,7 @@ seat_ld = [{"@type": "WebApplication", "name": "婚禮座位表小工具", "url"
 built.append(page("/seating/", "婚禮座位小工具", "婚禮座位表小工具｜Excel 名單上傳、自動排桌、免費使用｜編織日和",
                   "免費的婚禮座位表小工具：下載 Excel 範本填好賓客名單，上傳後依男方、女方與群組自動分桌，手機點一下就能換桌。排好可下載 Excel、列印依姓名查座位，名單只存在你的瀏覽器，不會上傳。",
                   "喜帖|座位小工具|婚禮座位表自動排桌", seat_body, seat_ld,
-                  extra_js='<script src="/assets/seating.js?v=2" defer></script>\n'))
+                  extra_js='<script src="/assets/seating.js?v=3" defer></script>\n'))
 
 # ── 部落格文章與首頁（輔助函式在上面「部落格共用」） ──
 AUTHOR = [{"@type": "Person", "name": "Zoe"}, {"@type": "Person", "name": "Alison"}]
