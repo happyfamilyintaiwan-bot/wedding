@@ -4,7 +4,7 @@
 .seat-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; font-size: 14px; color: var(--muted); }
 .seat-steps li { border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; background: var(--cream); }
 .seat-steps a { color: inherit; text-decoration: none; }
-.seat-card { background: var(--cream); border: 1px solid var(--line); border-radius: 18px; padding: clamp(18px, 3vw, 28px); }
+.seat-card { min-width: 0; background: var(--cream); border: 1px solid var(--line); border-radius: 18px; padding: clamp(18px, 3vw, 28px); }
 .seat-card h2 { font-family: var(--serif); color: var(--wine); font-size: clamp(21px, 2.6vw, 27px); margin: 2px 0 6px; }
 .seat-card > p { color: var(--muted); margin-bottom: 12px; }
 .seat-acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
@@ -30,7 +30,15 @@
 .seat-tbl table { border-collapse: collapse; width: 100%; font-size: 14.5px; background: #fff; }
 .seat-tbl th, .seat-tbl td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; }
 .seat-tbl th { background: var(--blush); color: var(--wine); position: sticky; top: 0; }
-.seat-x { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 15px; min-width: 32px; min-height: 32px; }
+.seat-tbl th, .seat-tbl td:not(:first-child) { white-space: nowrap; }
+.seat-tbl td:first-child { min-width: 7em; }
+@media (max-width: 520px) {
+  .seat-tbl th, .seat-tbl td { padding: 6px 4px; font-size: 14px; }
+  .seat-tbl td:first-child { min-width: 5em; }
+  .seat-x { padding: 3px 8px; font-size: 13px; }
+}
+.seat-x { font: inherit; font-size: 13.5px; color: var(--wine); background: #fff; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; padding: 4px 12px; min-height: 32px; white-space: nowrap; }
+.seat-x:hover { border-color: var(--wine); background: var(--blush); }
 .seat-set { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
 .seat-set label { width: 110px; }
 .seat-set .chk { display: flex; align-items: center; gap: 8px; width: auto; font-size: 15px; color: var(--ink); min-height: 42px; }
