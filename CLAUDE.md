@@ -15,7 +15,9 @@
 - **婚紗照版**（Alison 2026-11-24 決定）：A、B、C 都可以做婚紗照版：`WEDDING.couplePhoto: true` 時封面照片放進拱形相框、結尾不放小新人；`WEDDING.photos` 放婚紗照輪播（最多 20 張，`assets/invite-gallery.js`）。範例網址加 `?photo`，示意照片用色塊剪影（`assets/sample-photos/`），不放真人照、不用圖庫。估價工具可選「不畫似顏繪：電子喜帖用婚紗照版」，總價 NT$3,800，只搭配電子喜帖（書約、紙本要似顏繪）；首頁 `/?photo` 帶入。cta_id `style_photo`。
 - **季節配色**（Alison 2026-11-24）：A 加 `sakura` 春櫻、`sea` 夏海、`maple` 秋楓（冬天用 C 雪景）。季節感先用配色做；同一種新風格有 3 位以上客人問，再做新版型。
 
-- **婚禮座位小工具**（Alison 2026-11-30，Alison 負責）：`/seating/` 由 `tools/build_pages.py` 產生（不放頂端選單），程式 `assets/seating.js`、樣式 `assets/seating.css`、範本 `seating/template.xlsx`。名單只存瀏覽器、GA4 不送名字；Excel 讀寫是自己寫的 `HYX`，不要換成外部套件。改 JS／CSS 時把頁面上的 `?v=` 加一。進度看 knittinghiyori-specs `progress/wedding-seating.md`。
+- **婚禮座位小工具**（Alison 2026-11-30，Alison 負責）：`/seating/` 由 `tools/build_pages.py` 產生（在上方「婚禮籌備」選單裡），程式 `assets/seating.js`、樣式 `assets/seating.css`、範本 `seating/template.xlsx`。名單只存瀏覽器、GA4 不送名字；Excel 讀寫是自己寫的 `HYX`，不要換成外部套件。改 JS／CSS 時把頁面上的 `?v=` 加一。進度看 knittinghiyori-specs `progress/wedding-seating.md`。
+
+- **上方選單「婚禮籌備」**（Alison 2026-12-01）：原本的「部落格」改名，網址仍是 `/blog/`。電腦版滑過去展開「籌備文章」「婚禮座位小工具」（`build_pages.py` 的 `PLAN_MENU`）；手機版直接連 `/blog/`。`/blog/` 首頁最上面是「免費小工具」（`TOOLS`），新工具加在 `TOOLS`、`TOOLS_URLS`、`PLAN_MENU` 三處。文章分類 `planning` 改叫「婚禮流程與細節」，避免和選單同名。GA4 page_title 仍是 `喜帖|部落格|…`，不要改（報表要接得上）。
 
 - **工作模式**（Zoe 2026-11-22，Alison 同樣適用）：見 `docs/WORKFLOW.md`。子對話把各自的頁面、文章系列、客戶做好；主對話是整體顧問。
 
@@ -30,7 +32,7 @@
 | 欄位 | 寫什麼 |
 |---|---|
 | `slug` | 英文網址，用搜尋關鍵字（例 `wedding-songs`） |
-| `cat` | 分類代號，見 `build_pages.py` 的 `CATS`（`registration` 結婚登記與法規、`planning` 婚禮籌備）；要新分類請版型子對話加 |
+| `cat` | 分類代號，見 `build_pages.py` 的 `CATS`（`registration` 結婚登記與法規、`planning` 婚禮流程與細節）；要新分類請版型子對話加 |
 | `title` | `<title>`：關鍵字放最前面，含年份或數字，結尾「｜編織日和」 |
 | `h1` | 頁面標題，可用 `<br>` 換行 |
 | `desc` | 120～160 字，回答「這篇能幫我什麼」 |

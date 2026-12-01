@@ -27,7 +27,22 @@
   function blank() { return { seats: 10, main: true, mainSeats: 12, tables: [], guests: [] }; }
   let S = blank(), hadSaved = false;
   try { const raw = localStorage.getItem(KEY); if (raw) { S = Object.assign(blank(), JSON.parse(raw)); hadSaved = S.guests.length > 0; } } catch (e) { S = blank(); }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 私密瀏覽等情況存不了，工具照常可用 */ } }
+  function save() { if (S.demo) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 私密瀏覽等情況存不了，工具照常可用 */ } }
+
+  /* 範例名單：第一次來（沒有存過名單）先看排好的樣子；不存、不算 tool_result；上傳或手動加就換掉 */
+  const DEMO = [
+    ["新郎爸媽", 2, "男方", "家人", "主桌"], ["新郎奶奶", 1, "男方", "家人", "主桌"], ["新娘爸媽", 2, "女方", "家人", "主桌", "", "", 0, "素"], ["外公外婆", 2, "女方", "家人", "主桌"],
+    ["大伯一家", 4, "男方", "親戚"], ["姑姑一家", 3, "男方", "親戚", "", "", "", 1], ["阿翔", 1, "男方", "大學同學"], ["小凱＋女友", 2, "男方", "大學同學"], ["志明", 1, "男方", "大學同學"],
+    ["王經理", 1, "男方", "公司同事"], ["佳玲", 1, "男方", "公司同事"], ["俊豪", 1, "男方", "公司同事"],
+    ["舅舅一家", 4, "女方", "親戚", "", "", "", 1], ["小阿姨＋姨丈", 2, "女方", "親戚"], ["小美", 1, "女方", "大學同學", "", "", "", 0, "素"], ["怡君＋男友", 2, "女方", "大學同學", "", "", "婷婷"], ["婷婷", 1, "女方", "大學同學"],
+    ["雅文", 1, "女方", "前公司"], ["淑芬", 1, "女方", "前公司"], ["佩珊＋老公", 2, "女方", "前公司"], ["阿哲", 1, "共同", "研究所同學"], ["小安", 1, "共同", "研究所同學"],
+  ];
+  function demo() {
+    S = blank(); S.demo = true;
+    S.guests = DEMO.map(([name, n, side, group, fix, tog, avoid, kids, diet]) => ({ id: uid("g"), name, n, side, group, fix: fix || "", tog: tog || "", avoid: avoid ? [nameKey(avoid)] : [], kids: kids || 0, diet: diet || "", note: "", t: null }));
+    buildTables(4, 10, true, 12); autoSeat();
+  }
+  function leaveDemo() { if (!S.demo) return; const keep = { seats: S.seats, main: S.main, mainSeats: S.mainSeats, noDemo: true }; S = Object.assign(blank(), keep); }
 
   const total = (gs) => (gs || S.guests).reduce((a, g) => a + g.n, 0);
   const tableOf = (id) => S.tables.find((t) => t.id === id);
@@ -309,7 +324,7 @@
   /* ── 畫面 ── */
   const el = {
     file: $("#s-file"), drop: $("#s-drop"), report: $("#s-report"), guests: $("#s-guests"), pool: $("#s-pool"), board: $("#s-board"), warn: $("#s-warn"),
-    seats: $("#s-seats"), count: $("#s-count"), main: $("#s-main"), mainSeats: $("#s-main-seats"), hint: $("#s-hint"), toast: $("#s-toast"), print: $("#s-print"),
+    demo: $("#s-demo"), seats: $("#s-seats"), count: $("#s-count"), main: $("#s-main"), mainSeats: $("#s-main-seats"), hint: $("#s-hint"), toast: $("#s-toast"), print: $("#s-print"),
   };
   if (!el.board) return;
   let picked = null;
@@ -323,6 +338,7 @@
 
   function renderGuests() {
     const gs = S.guests;
+    el.demo.hidden = !S.demo;
     if (!gs.length) { el.guests.innerHTML = '<p class="seat-empty">還沒有名單。下載範本填好上傳，或在上面手動加一組。</p>'; return; }
     const by = (s) => total(gs.filter((g) => (g.side || "") === s));
     const sum = "共 " + gs.length + " 組、<b>" + total() + "</b> 位" + ["男方", "女方", "共同"].filter((s) => by(s)).map((s) => "｜" + s + " " + by(s)).join("") + (by("") ? "｜未分 " + by("") : "");
@@ -358,7 +374,7 @@
     if (!S.guests.length) { toast("先放名單喔"); return; }
     if (!S.tables.length) { buildTables(suggest(), S.seats, S.main, S.mainSeats); }
     autoSeat(); render();
-    if (!resulted) { resulted = true; track("tool_result", { item_count: S.tables.length }); }
+    if (!resulted && !S.demo) { resulted = true; track("tool_result", { item_count: S.tables.length }); }
     toast("排好了，可以再拖拉微調");
   }
 
@@ -383,7 +399,7 @@
     if (rep.errors.length) h += "<b>❌ 有 " + rep.errors.length + " 個地方要先在 Excel 改好，再重新上傳：</b><ul>" + rep.errors.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>";
     else h += "<b>✓ 讀到 " + rep.guests.length + " 組、" + n + " 位" + (rep.tables ? "，桌次 " + rep.tables.length + " 桌" : "") + "</b>";
     if (rep.warns.length) h += '<p class="seat-rep-w">⚠️ 提醒（可以照樣匯入）：</p><ul>' + rep.warns.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>";
-    if (!rep.errors.length) h += '<div class="seat-acts">' + (S.guests.length ? '<button type="button" class="pill" data-imp="replace">取代目前名單</button><button type="button" class="pill ghost" data-imp="append">加在目前名單後面</button>' : '<button type="button" class="pill" data-imp="replace">匯入並自動排桌 <span class="arr">→</span></button>') + "</div>";
+    if (!rep.errors.length) h += '<div class="seat-acts">' + (S.guests.length && !S.demo ? '<button type="button" class="pill" data-imp="replace">取代目前名單</button><button type="button" class="pill ghost" data-imp="append">加在目前名單後面</button>' : '<button type="button" class="pill" data-imp="replace">匯入並自動排桌 <span class="arr">→</span></button>') + "</div>";
     el.report.innerHTML = h + "</div>";
     el.report.onclick = (e) => {
       const b = e.target.closest("[data-imp]"); if (!b) return;
@@ -395,6 +411,7 @@
 
   function importRep(rep, mode) {
     let skipped = 0;
+    if (S.demo) { leaveDemo(); mode = "replace"; }
     if (mode === "replace") { S.guests = rep.guests; if (rep.tables) S.tables = rep.tables; }
     else {
       const have = new Set(S.guests.map((g) => nameKey(g.name)));
@@ -466,6 +483,7 @@
   $("#s-add").addEventListener("submit", (e) => {
     e.preventDefault(); touch();
     const f = e.target, name = f.elements.name.value.trim(); if (!name) return;
+    if (S.demo) { leaveDemo(); buildTables(1, S.seats, S.main, S.mainSeats); }
     S.guests.push({ id: uid("g"), name, n: Math.max(1, parseInt(f.elements.n.value, 10) || 1), side: f.elements.side.value, group: f.elements.group.value.trim(), fix: "", tog: "", avoid: [], kids: 0, diet: "", note: "", t: null });
     f.elements.name.value = ""; f.elements.n.value = "1"; f.elements.name.focus();
     save(); render(); toast("加好了，排桌時按「自動排桌」或手動放");
@@ -500,8 +518,10 @@
   $("#s-printbtn").addEventListener("click", printIt);
   $("#s-reset").addEventListener("click", () => {
     if (!confirm("確定清除這台裝置上的名單和座位？清除前可以先下載座位表 Excel 備份。")) return;
-    S = blank(); picked = null; save(); render();
+    S = Object.assign(blank(), { noDemo: true }); picked = null; save(); render();
   });
+  $("#s-demo-clear").addEventListener("click", () => { touch(); leaveDemo(); picked = null; buildTables(1, S.seats, S.main, S.mainSeats); save(); render(); $("#s-list-card").scrollIntoView({ behavior: "smooth", block: "start" }); });
 
+  if (!S.guests.length && !S.noDemo) demo();
   render();
 })();

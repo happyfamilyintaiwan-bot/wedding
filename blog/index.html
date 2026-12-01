@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>婚禮筆記｜結婚登記、同婚書約與婚禮歌單｜編織日和</title>
-<meta name="description" content="編織日和的婚禮筆記：結婚登記與法規（同性結婚登記、跨國婚姻）、婚禮籌備（婚禮歌單）等籌備婚禮用得到的資訊，每篇開頭先給 3 句話結論。">
+<title>婚禮籌備｜結婚登記、婚禮歌單文章與免費座位表小工具｜編織日和</title>
+<meta name="description" content="編織日和的婚禮籌備：結婚登記與法規（同性結婚登記、跨國婚姻）、婚禮歌單等文章，以及免費的婚禮座位表小工具（Excel 上傳自動排桌）。每篇文章開頭先給 3 句話結論。">
 <link rel="canonical" href="https://wedding.knittinghiyori.com/blog/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="編織日和">
-<meta property="og:title" content="婚禮筆記｜結婚登記、同婚書約與婚禮歌單">
-<meta property="og:description" content="編織日和的婚禮筆記：結婚登記與法規（同性結婚登記、跨國婚姻）、婚禮籌備（婚禮歌單）等籌備婚禮用得到的資訊，每篇開頭先給 3 句話結論。">
+<meta property="og:title" content="婚禮籌備｜結婚登記、婚禮歌單文章與免費座位表小工具">
+<meta property="og:description" content="編織日和的婚禮籌備：結婚登記與法規（同性結婚登記、跨國婚姻）、婚禮歌單等文章，以及免費的婚禮座位表小工具（Excel 上傳自動排桌）。每篇文章開頭先給 3 句話結論。">
 <meta property="og:url" content="https://wedding.knittinghiyori.com/blog/">
 <meta property="og:image" content="https://wedding.knittinghiyori.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -59,6 +59,14 @@ a { color: inherit; }
 @media (max-width: 820px) { .nav a:not(.pill) { display: none; } .kh-brand .site { display: none; } }
 /* 分頁選單（2026-11-21）：桌機在 .nav 裡，手機改成頁首下方一排可左右滑 */
 .nav a[aria-current="page"] { color: var(--wine); font-weight: 700; }
+.nav-dd { position: relative; display: inline-flex; align-items: center; }
+.nav-dd .caret { font-size: 11px; }
+.nav-dd .dd { display: none; position: absolute; top: 100%; left: -14px; min-width: 190px; padding: 8px; margin-top: 6px; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 28px rgba(58, 33, 40, .14); z-index: 40; flex-direction: column; }
+.nav-dd .dd::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+.nav-dd:hover .dd, .nav-dd:focus-within .dd { display: flex; }
+.nav-dd .dd a { padding: 8px 12px; border-radius: 10px; white-space: nowrap; }
+.nav-dd .dd a:hover { background: var(--blush); color: var(--wine); }
+@media (max-width: 820px) { .nav-dd { display: none; } }
 .pages-m { display: none; }
 @media (max-width: 820px) {
   .pages-m { display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 10px; scrollbar-width: none; }
@@ -371,6 +379,8 @@ dialog.folio-zoom button { position: absolute; top: 10px; right: 10px; width: 44
 .post-list a { display: block; text-decoration: none; background: var(--cream); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; }
 .post-list b { font-family: var(--serif); color: var(--wine); font-size: 19px; display: block; margin-bottom: 4px; }
 .post-list span { color: var(--muted); font-size: 15px; }
+.post-list.tools a { border-color: var(--wine); }
+.post-list.tools .go { display: block; margin-top: 8px; color: var(--wine); font-weight: 700; font-size: 14.5px; }
 /* 電子喜帖：範例入口、安心說明、三步驟 */
 .samples { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
 .samples a { display: block; text-decoration: none; background: var(--cream); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; transition: border-color .2s, transform .2s; }
@@ -501,14 +511,14 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "部落格",
+     "name": "婚禮籌備",
      "item": "https://wedding.knittinghiyori.com/blog/"
     }
    ]
   },
   {
    "@type": "Blog",
-   "name": "婚禮筆記｜編織日和",
+   "name": "婚禮籌備｜編織日和",
    "url": "https://wedding.knittinghiyori.com/blog/",
    "inLanguage": "zh-Hant-TW",
    "publisher": {
@@ -552,24 +562,25 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
 <header class="top">
   <div class="wrap">
     <a class="kh-brand" href="https://wedding.knittinghiyori.com/" data-google-vignette="false" data-cta="brand_hub" data-cta-type="wedding"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt="">編織日和<span class="site">・似顏繪喜帖</span></a>
-<!--HY-NAV--><nav class="nav" aria-label="網站選單"><a href="/caricature/">似顏繪</a><a href="/marriage-certificate/">結婚書約</a><a href="/web-invitation/">電子喜帖</a><a href="/paper-invitation/">紙本喜帖</a><a href="/about/">關於我們</a><a href="/blog/" aria-current="page">部落格</a><a class="pill" href="/#quote" data-cta="hero_quote" data-cta-type="wedding">估價 <span class="arr">→</span></a></nav><!--/HY-NAV-->
+<!--HY-NAV--><nav class="nav" aria-label="網站選單"><a href="/caricature/">似顏繪</a><a href="/marriage-certificate/">結婚書約</a><a href="/web-invitation/">電子喜帖</a><a href="/paper-invitation/">紙本喜帖</a><a href="/about/">關於我們</a><span class="nav-dd"><a href="/blog/" aria-current="page" aria-haspopup="true">婚禮籌備 <span class="caret">▾</span></a><span class="dd"><a href="/blog/">籌備文章</a><a href="/seating/">婚禮座位小工具</a></span></span><a class="pill" href="/#quote" data-cta="hero_quote" data-cta-type="wedding">估價 <span class="arr">→</span></a></nav><!--/HY-NAV-->
   </div>
-<!--HY-NAV-M--><nav class="pages-m" aria-label="網站選單（手機）"><a href="/caricature/">似顏繪</a><a href="/marriage-certificate/">結婚書約</a><a href="/web-invitation/">電子喜帖</a><a href="/paper-invitation/">紙本喜帖</a><a href="/about/">關於我們</a><a href="/blog/" aria-current="page">部落格</a></nav><!--/HY-NAV-M-->
+<!--HY-NAV-M--><nav class="pages-m" aria-label="網站選單（手機）"><a href="/caricature/">似顏繪</a><a href="/marriage-certificate/">結婚書約</a><a href="/web-invitation/">電子喜帖</a><a href="/paper-invitation/">紙本喜帖</a><a href="/about/">關於我們</a><a href="/blog/" aria-current="page">婚禮籌備</a></nav><!--/HY-NAV-M-->
 </header>
 
 <main>
   <section class="page-hero">
     <div class="wrap">
-      <p class="crumb"><a href="/">似顏繪喜帖</a> › 部落格</p>
-      <h1>婚禮筆記</h1>
-      <p class="lead">結婚登記要帶什麼、書約法條怎麼寫、婚禮歌單怎麼挑⋯⋯我們把籌備婚禮時用得到的資訊整理在這裡，每篇開頭都先給 3 句話結論。</p>
+      <p class="crumb"><a href="/">似顏繪喜帖</a> › 婚禮籌備</p>
+      <h1>婚禮籌備</h1>
+      <p class="lead">結婚登記要帶什麼、書約法條怎麼寫、婚禮歌單怎麼挑、座位怎麼排⋯⋯我們把籌備婚禮時用得到的文章和免費小工具整理在這裡，每篇文章開頭都先給 3 句話結論。</p>
       <div class="acts"></div>
     </div>
   </section>
   <section style="padding-top:0">
     <div class="wrap">
-      <ul class="cats" aria-label="文章分類"><li><a href="#registration">結婚登記與法規（2）</a></li><li><a href="#planning">婚禮籌備（1）</a></li></ul>
-      <div class="blog-cat" id="registration"><h2>結婚登記與法規</h2><p>結婚登記要帶什麼、書約怎麼寫、跨國與同婚伴侶的規定，照官方公告整理。</p><div class="post-list grid"><a class="card" href="/blog/same-sex-marriage-registration-taiwan/" data-cta="blog_card" data-cta-type="wedding"><img src="/assets/blog/same-sex-marriage-registration-taiwan.jpg" alt="台灣同性結婚登記全攻略：流程、要帶的證件、書約法條與跨國伴侶規定" loading="lazy" width="1200" height="630"><div><i>結婚登記與法規</i><b>台灣同性結婚登記全攻略：流程、要帶什麼、書約法條與跨國伴侶規定</b><span>台灣同性結婚登記一次看懂：誰可以登記（台灣人、外籍、港澳、中國大陸配偶與兩位外國人）、要帶哪些證件、同婚書約要引用哪條法條、一定…</span><small>更新 2026-11-23</small></div></a><a class="card" href="/blog/foreigner-marriage-registration-taiwan/" data-cta="blog_card" data-cta-type="wedding"><img src="/assets/blog/foreigner-marriage-registration-taiwan.jpg" alt="台灣人和外國人在台灣結婚：登記流程、單身證明驗證與要帶的文件" loading="lazy" width="1200" height="630"><div><i>結婚登記與法規</i><b>台灣人和外國人在台灣結婚：登記流程、單身證明驗證與要帶的文件</b><span>台灣人和外國人在台灣結婚，一次看懂：先在台灣還是國外結婚、外籍配偶單身證明怎麼驗證、要帶哪些文件、特定國家面談、兩個外國人或兩個…</span><small>更新 2026-11-23</small></div></a></div></div><div class="blog-cat" id="planning"><h2>婚禮籌備</h2><p>歌單、流程、喜帖與婚禮小細節，挑歌挑設計時用得到。</p><div class="post-list grid"><a class="card" href="/blog/wedding-songs/" data-cta="blog_card" data-cta-type="wedding"><img src="/assets/blog/wedding-songs.jpg" alt="婚禮歌單 88 首：依迎賓、一進、二進、用餐、敬酒、送客分好的婚禮歌曲" loading="lazy" width="1200" height="630"><div><i>婚禮籌備</i><b>婚禮歌單：88 首婚禮歌曲，依迎賓、一進、二進、用餐、敬酒、送客分好了</b><span>婚禮歌曲 88 首，依迎賓、一進、二進、用餐、逐桌敬酒、送客六個時刻分類，每首點了就能在 YouTube 試聽。我們私心推薦＋T…</span><small>更新 2026-11-23</small></div></a></div></div>
+      <ul class="cats" aria-label="分類"><li><a href="#tools">免費小工具（1）</a></li><li><a href="#registration">結婚登記與法規（2）</a></li><li><a href="#planning">婚禮流程與細節（1）</a></li></ul>
+      <div class="blog-cat" id="tools"><h2>免費小工具</h2><p>籌備時直接用得到，免費、不用註冊，資料只存在你的瀏覽器。</p><div class="post-list grid tools"><a href="/seating/" data-cta="blog_tool" data-cta-type="wedding"><b>🪑 婚禮座位表小工具</b><span>下載 Excel 範本填賓客名單，上傳後依男方、女方自動排桌，手機點一下就能換桌，排好可下載 Excel 或列印。</span><small class="go">開始使用 →</small></a></div></div>
+      <div class="blog-cat" id="registration"><h2>結婚登記與法規</h2><p>結婚登記要帶什麼、書約怎麼寫、跨國與同婚伴侶的規定，照官方公告整理。</p><div class="post-list grid"><a class="card" href="/blog/same-sex-marriage-registration-taiwan/" data-cta="blog_card" data-cta-type="wedding"><img src="/assets/blog/same-sex-marriage-registration-taiwan.jpg" alt="台灣同性結婚登記全攻略：流程、要帶的證件、書約法條與跨國伴侶規定" loading="lazy" width="1200" height="630"><div><i>結婚登記與法規</i><b>台灣同性結婚登記全攻略：流程、要帶什麼、書約法條與跨國伴侶規定</b><span>台灣同性結婚登記一次看懂：誰可以登記（台灣人、外籍、港澳、中國大陸配偶與兩位外國人）、要帶哪些證件、同婚書約要引用哪條法條、一定…</span><small>更新 2026-11-23</small></div></a><a class="card" href="/blog/foreigner-marriage-registration-taiwan/" data-cta="blog_card" data-cta-type="wedding"><img src="/assets/blog/foreigner-marriage-registration-taiwan.jpg" alt="台灣人和外國人在台灣結婚：登記流程、單身證明驗證與要帶的文件" loading="lazy" width="1200" height="630"><div><i>結婚登記與法規</i><b>台灣人和外國人在台灣結婚：登記流程、單身證明驗證與要帶的文件</b><span>台灣人和外國人在台灣結婚，一次看懂：先在台灣還是國外結婚、外籍配偶單身證明怎麼驗證、要帶哪些文件、特定國家面談、兩個外國人或兩個…</span><small>更新 2026-11-23</small></div></a></div></div><div class="blog-cat" id="planning"><h2>婚禮流程與細節</h2><p>歌單、流程、喜帖與婚禮小細節，挑歌挑設計時用得到。</p><div class="post-list grid"><a class="card" href="/blog/wedding-songs/" data-cta="blog_card" data-cta-type="wedding"><img src="/assets/blog/wedding-songs.jpg" alt="婚禮歌單 88 首：依迎賓、一進、二進、用餐、敬酒、送客分好的婚禮歌曲" loading="lazy" width="1200" height="630"><div><i>婚禮流程與細節</i><b>婚禮歌單：88 首婚禮歌曲，依迎賓、一進、二進、用餐、敬酒、送客分好了</b><span>婚禮歌曲 88 首，依迎賓、一進、二進、用餐、逐桌敬酒、送客六個時刻分類，每首點了就能在 YouTube 試聽。我們私心推薦＋T…</span><small>更新 2026-11-23</small></div></a></div></div>
     </div>
   </section>
 </main>

@@ -25,8 +25,12 @@ PAGES = [  # (網址, 選單文字)
     ("/web-invitation/", "電子喜帖"),
     ("/paper-invitation/", "紙本喜帖"),
     ("/about/", "關於我們"),
-    ("/blog/", "部落格"),
+    ("/blog/", "婚禮籌備"),
 ]
+
+# 「婚禮籌備」下拉選單：文章與免費小工具（Alison 2026-12-01）
+TOOLS_URLS = ["/seating/"]
+PLAN_MENU = [("/blog/", "籌備文章"), ("/seating/", "婚禮座位小工具")]
 
 idx_path = os.path.join(ROOT, "index.html")
 zh = open(idx_path, encoding="utf-8").read()
@@ -34,7 +38,15 @@ zh = open(idx_path, encoding="utf-8").read()
 
 def nav(cur):
     here = ' aria-current="page"'
-    links = "".join(f'<a href="{u}"{here if u == cur else ""}>{t}</a>' for u, t in PAGES)
+    plan = cur.startswith("/blog/") or cur in TOOLS_URLS   # 婚禮籌備：文章＋小工具
+    def item(u, t):
+        on = here if (u == cur or (u == "/blog/" and plan)) else ""
+        if u != "/blog/":
+            return f'<a href="{u}"{on}>{t}</a>'
+        sub = "".join(f'<a href="{su}">{st}</a>' for su, st in PLAN_MENU)
+        return f'<span class="nav-dd"><a href="{u}"{on} aria-haspopup="true">{t} <span class="caret">▾</span></a><span class="dd">{sub}</span></span>'
+    links = "".join(item(u, t) for u, t in PAGES)
+    links_m = "".join(f'<a href="{u}"{here if (u == cur or (u == "/blog/" and plan)) else ""}>{t}</a>' for u, t in PAGES)
     langs = ""
     if cur == "/":
         langs = ('<span class="langs"><a href="/" hreflang="zh-Hant" aria-current="page" data-cta="lang_switch" data-cta-type="wedding">中文</a>'
@@ -44,7 +56,7 @@ def nav(cur):
     quote = "#quote" if cur == "/" else "/#quote"
     desk = (f'<nav class="nav" aria-label="網站選單">{links}{langs}'
             f'<a class="pill" href="{quote}" data-cta="hero_quote" data-cta-type="wedding">估價 <span class="arr">→</span></a></nav>')
-    mob = f'<nav class="pages-m" aria-label="網站選單（手機）">{links}</nav>'
+    mob = f'<nav class="pages-m" aria-label="網站選單（手機）">{links_m}</nav>'
     return desk, mob
 
 
@@ -152,6 +164,8 @@ PAGE_CSS = """<style>
 .post-list a { display: block; text-decoration: none; background: var(--cream); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; }
 .post-list b { font-family: var(--serif); color: var(--wine); font-size: 19px; display: block; margin-bottom: 4px; }
 .post-list span { color: var(--muted); font-size: 15px; }
+.post-list.tools a { border-color: var(--wine); }
+.post-list.tools .go { display: block; margin-top: 8px; color: var(--wine); font-weight: 700; font-size: 14.5px; }
 /* 電子喜帖：範例入口、安心說明、三步驟 */
 .samples { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
 .samples a { display: block; text-decoration: none; background: var(--cream); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; transition: border-color .2s, transform .2s; }
@@ -268,7 +282,7 @@ def faq_ld(qa):
 
 
 def crumbs_ld(url, name):
-    trail = [("似顏繪喜帖", "/")] + ([("部落格", "/blog/")] if url.startswith("/blog/") and url != "/blog/" else []) + [(name, url)]
+    trail = [("似顏繪喜帖", "/")] + ([("婚禮籌備", "/blog/")] if (url.startswith("/blog/") and url != "/blog/") or url in TOOLS_URLS else []) + [(name, url)]
     return {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(trail)]}
 
@@ -396,7 +410,7 @@ def read_more(*links):
 # ── 部落格共用（文章元件：tools/blog_kit.py；寫作規範：CLAUDE.md「部落格寫作規範」） ──
 CATS = [  # (代號, 分類名稱, 一句說明)；每篇的 cat 填代號，部落格首頁照這個順序分區
     ("registration", "結婚登記與法規", "結婚登記要帶什麼、書約怎麼寫、跨國與同婚伴侶的規定，照官方公告整理。"),
-    ("planning", "婚禮籌備", "歌單、流程、喜帖與婚禮小細節，挑歌挑設計時用得到。"),
+    ("planning", "婚禮流程與細節", "歌單、流程、喜帖與婚禮小細節，挑歌挑設計時用得到。"),
 ]
 CAT_NAME = dict((c, n) for c, n, _ in CATS)
 
@@ -726,11 +740,11 @@ SEAT_FAQ = [
     ("換手機或電腦，排好的座位還在嗎？", "名單存在原本那台裝置的瀏覽器裡。換裝置前按「下載座位表 Excel」，在新裝置上傳這份檔案，就會照原本的桌號接著排。"),
     ("用手機可以排座位嗎？", "可以。手機上點一下名字，再點要去的桌子就能換桌；電腦可以直接拖拉。"),
 ]
-seat_body = hero("婚禮座位小工具", "婚禮座位表小工具<br>名單上傳，自動幫你排桌",
+seat_body = hero('<a href="/blog/">婚禮籌備</a> › 婚禮座位小工具', "婚禮座位表小工具<br>名單上傳，自動幫你排桌",
                  "下載 Excel 範本給爸媽一起填，上傳後依男方、女方和群組自動分桌，再用手指或滑鼠微調。排好可以下載 Excel、列印，或複製文字傳給餐廳。免費使用，名單只存在你的瀏覽器。",
                  '<a class="pill" href="#tool">開始排座位 <span class="arr">→</span></a>'
                  '<a class="pill ghost" href="/seating/template.xlsx" download data-cta="seat_template_hero" data-cta-type="wedding">⬇ 下載 Excel 範本</a>') + """
-  <link rel="stylesheet" href="/assets/seating.css?v=1">
+  <link rel="stylesheet" href="/assets/seating.css?v=2">
   <section class="seat-sec" id="tool">
     <div class="wrap">
       <div class="seat-app">
@@ -740,6 +754,7 @@ seat_body = hero("婚禮座位小工具", "婚禮座位表小工具<br>名單上
           <span class="kicker">Step 1</span>
           <h2>放進賓客名單</h2>
           <p>一列填一組客人（一家人寫一列）。範本有下拉選單和填寫說明，填好存檔再上傳。</p>
+          <div class="seat-demo" id="s-demo" hidden><b>👀 下面是範例名單</b>，先看看排好的樣子（可以點名字換桌、下載或列印試試）。上傳你們的名單或手動加一組，範例就會自動換掉。<button type="button" id="s-demo-clear">清空範例，從頭開始</button></div>
           <div class="seat-acts">
             <a class="pill ghost" href="/seating/template.xlsx" download data-cta="seat_template" data-cta-type="wedding">⬇ 下載 Excel 範本</a>
             <label class="pill">⬆ 上傳填好的名單<input type="file" id="s-file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden></label>
@@ -831,7 +846,7 @@ seat_ld = [{"@type": "WebApplication", "name": "婚禮座位表小工具", "url"
 built.append(page("/seating/", "婚禮座位小工具", "婚禮座位表小工具｜Excel 名單上傳、自動排桌、免費使用｜編織日和",
                   "免費的婚禮座位表小工具：下載 Excel 範本填好賓客名單，上傳後依男方、女方與群組自動分桌，手機點一下就能換桌。排好可下載 Excel、列印依姓名查座位，名單只存在你的瀏覽器，不會上傳。",
                   "喜帖|座位小工具|婚禮座位表自動排桌", seat_body, seat_ld,
-                  extra_js='<script src="/assets/seating.js?v=1" defer></script>\n'))
+                  extra_js='<script src="/assets/seating.js?v=2" defer></script>\n'))
 
 # ── 部落格文章與首頁（輔助函式在上面「部落格共用」） ──
 AUTHOR = [{"@type": "Person", "name": "Zoe"}, {"@type": "Person", "name": "Alison"}]
@@ -847,7 +862,7 @@ for P in POSTS:
     sum3 = '<div class="sum3"><b>3 句話看懂</b><ol>' + "".join(f"<li><span>{x}</span></li>" for x in P["summary"]) + "</ol></div>"
     body = f"""  <section class="page-hero post-hero">
     <div class="wrap post" style="padding:0">
-      <p class="crumb"><a href="/">似顏繪喜帖</a> › <a href="/blog/">部落格</a> › <a href="/blog/#{P['cat']}">{CAT_NAME[P['cat']]}</a></p>
+      <p class="crumb"><a href="/">似顏繪喜帖</a> › <a href="/blog/">婚禮籌備</a> › <a href="/blog/#{P['cat']}">{CAT_NAME[P['cat']]}</a></p>
       <h1>{P['h1']}</h1>
       {meta}
     </div>
@@ -878,20 +893,24 @@ for P in POSTS:
 
 by_cat = [(c, n, d, sorted((P for P in POSTS if P["cat"] == c), key=lambda x: x["modified"], reverse=True)) for c, n, d in CATS]
 by_cat = [x for x in by_cat if x[3]]
-blog_body = hero("部落格", "婚禮筆記",
-                 "結婚登記要帶什麼、書約法條怎麼寫、婚禮歌單怎麼挑⋯⋯我們把籌備婚禮時用得到的資訊整理在這裡，每篇開頭都先給 3 句話結論。",
+TOOLS = [  # (網址, 名稱, 一句說明)：婚禮籌備首頁的「免費小工具」
+    ("/seating/", "🪑 婚禮座位表小工具", "下載 Excel 範本填賓客名單，上傳後依男方、女方自動排桌，手機點一下就能換桌，排好可下載 Excel 或列印。"),
+]
+blog_body = hero("婚禮籌備", "婚禮籌備",
+                 "結婚登記要帶什麼、書約法條怎麼寫、婚禮歌單怎麼挑、座位怎麼排⋯⋯我們把籌備婚禮時用得到的文章和免費小工具整理在這裡，每篇文章開頭都先給 3 句話結論。",
                  "") + f"""
   <section style="padding-top:0">
     <div class="wrap">
-      <ul class="cats" aria-label="文章分類">{"".join(f'<li><a href="#{c}">{n}（{len(ps)}）</a></li>' for c, n, _, ps in by_cat)}</ul>
+      <ul class="cats" aria-label="分類"><li><a href="#tools">免費小工具（{len(TOOLS)}）</a></li>{"".join(f'<li><a href="#{c}">{n}（{len(ps)}）</a></li>' for c, n, _, ps in by_cat)}</ul>
+      <div class="blog-cat" id="tools"><h2>免費小工具</h2><p>籌備時直接用得到，免費、不用註冊，資料只存在你的瀏覽器。</p><div class="post-list grid tools">{"".join(f'<a href="{u}" data-cta="blog_tool" data-cta-type="wedding"><b>{t}</b><span>{d}</span><small class="go">開始使用 →</small></a>' for u, t, d in TOOLS)}</div></div>
       {"".join(f'<div class="blog-cat" id="{c}"><h2>{n}</h2><p>{d}</p><div class="post-list grid">' + "".join(card(P, "blog_card") for P in ps) + "</div></div>" for c, n, d, ps in by_cat) or "<p>第一篇文章準備中。</p>"}
     </div>
   </section>"""
-blog_ld = [{"@type": "Blog", "name": "婚禮筆記｜編織日和", "url": SITE + "/blog/", "inLanguage": "zh-Hant-TW", "publisher": PROVIDER,
+blog_ld = [{"@type": "Blog", "name": "婚禮籌備｜編織日和", "url": SITE + "/blog/", "inLanguage": "zh-Hant-TW", "publisher": PROVIDER,
             "blogPost": [{"@type": "BlogPosting", "headline": strip(P["h1"]), "url": SITE + post_url(P), "datePublished": P["published"], "dateModified": P["modified"],
                           "image": f"{SITE}/assets/blog/{P['cover']['img']}"} for P in POSTS]}]
-built.append(page("/blog/", "部落格", "婚禮筆記｜結婚登記、同婚書約與婚禮歌單｜編織日和",
-                  "編織日和的婚禮筆記：結婚登記與法規（同性結婚登記、跨國婚姻）、婚禮籌備（婚禮歌單）等籌備婚禮用得到的資訊，每篇開頭先給 3 句話結論。",
+built.append(page("/blog/", "婚禮籌備", "婚禮籌備｜結婚登記、婚禮歌單文章與免費座位表小工具｜編織日和",
+                  "編織日和的婚禮籌備：結婚登記與法規（同性結婚登記、跨國婚姻）、婚禮歌單等文章，以及免費的婚禮座位表小工具（Excel 上傳自動排桌）。每篇文章開頭先給 3 句話結論。",
                   "喜帖|部落格|婚禮筆記", blog_body, blog_ld, robots="index, follow, max-image-preview:large" if POSTS else "noindex, follow"))
 
 # 3. sitemap：英日西保持原樣，中文分頁只放可收錄的頁
@@ -900,7 +919,8 @@ sm = open(sm_path, encoding="utf-8").read()
 sm = re.sub(r"  <!--HY-PAGES-->.*?<!--/HY-PAGES-->\n", "", sm, flags=re.S)
 LASTMOD = {post_url(P): P["modified"] for P in POSTS}
 LASTMOD["/blog/"] = max(LASTMOD.values(), default=TODAY)
-LASTMOD["/seating/"] = "2026-11-30"
+LASTMOD["/seating/"] = "2026-12-01"
+LASTMOD["/blog/"] = max(LASTMOD["/blog/"], "2026-12-01")
 rows = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{max(TODAY, LASTMOD.get(u, TODAY))}</lastmod></url>\n" for u, ok in built if ok)
 sm = sm.replace("</urlset>", f"  <!--HY-PAGES-->\n{rows}  <!--/HY-PAGES-->\n</urlset>")
 open(sm_path, "w", encoding="utf-8").write(sm)
