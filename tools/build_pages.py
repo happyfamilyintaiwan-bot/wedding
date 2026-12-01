@@ -745,7 +745,7 @@ seat_body = hero('<a href="/blog/">婚禮籌備</a> › 婚禮座位小工具', 
                  "下載 Excel 範本給爸媽一起填，上傳後依男方、女方和群組自動分桌，再用手指或滑鼠微調。排好可以下載 Excel、列印，或複製文字傳給餐廳。免費使用，名單只存在你的瀏覽器。",
                  '<a class="pill" href="#tool">開始排座位 <span class="arr">→</span></a>'
                  '<a class="pill ghost" href="/seating/template.xlsx" download data-cta="seat_template_hero" data-cta-type="wedding">⬇ 下載 Excel 範本</a>') + """
-  <link rel="stylesheet" href="/assets/seating.css?v=3">
+  <link rel="stylesheet" href="/assets/seating.css?v=4">
   <section class="seat-sec" id="tool">
     <div class="wrap">
       <div class="seat-app">
@@ -856,7 +856,7 @@ seat_ld = [{"@type": "WebApplication", "name": "婚禮座位表小工具", "url"
 built.append(page("/seating/", "婚禮座位小工具", "婚禮座位表小工具｜Excel 名單上傳、自動排桌、免費使用｜編織日和",
                   "免費的婚禮座位表小工具：下載 Excel 範本填好賓客名單，上傳後依男方、女方與群組自動分桌，手機點一下就能換桌。排好可下載 Excel、列印依姓名查座位，名單只存在你的瀏覽器，不會上傳。",
                   "喜帖|座位小工具|婚禮座位表自動排桌", seat_body, seat_ld,
-                  extra_js='<script src="/assets/seating.js?v=3" defer></script>\n'))
+                  extra_js='<script src="/assets/seating.js?v=4" defer></script>\n'))
 
 # ── 部落格文章與首頁（輔助函式在上面「部落格共用」） ──
 AUTHOR = [{"@type": "Person", "name": "Zoe"}, {"@type": "Person", "name": "Alison"}]

@@ -362,8 +362,9 @@
     if (!gs.length) { el.guests.innerHTML = '<p class="seat-empty">還沒有名單。下載範本填好上傳，或在上面手動加一組。</p>'; return; }
     const by = (s) => total(gs.filter((g) => (g.side || "") === s));
     const sum = "共 " + gs.length + " 組、<b>" + total() + "</b> 位" + ["男方", "女方", "共同"].filter((s) => by(s)).map((s) => "｜" + s + " " + by(s)).join("") + (by("") ? "｜未分 " + by("") : "");
-    el.guests.innerHTML = '<p class="seat-sum">' + sum + '</p><details class="seat-list"><summary>看完整名單</summary><div class="seat-tbl"><table><thead><tr><th>姓名</th><th>人數</th><th>關係</th><th>群組</th><th></th></tr></thead><tbody>' +
-      gs.map((g) => "<tr><td>" + esc(g.name) + "</td><td>" + g.n + "</td><td>" + esc(g.side) + "</td><td>" + esc(g.group) + '</td><td><button type="button" class="seat-x" data-del="' + g.id + '" aria-label="刪除 ' + esc(g.name) + '">✕</button></td></tr>').join("") + "</tbody></table></div></details>";
+    const wasOpen = !!(el.guests.querySelector(".seat-list") || {}).open;
+    el.guests.innerHTML = '<p class="seat-sum">' + sum + '</p><details class="seat-list"' + (wasOpen ? " open" : "") + '><summary>看完整名單</summary><div class="seat-tbl"><table><thead><tr><th>姓名</th><th>人數</th><th>關係</th><th>群組</th><th>刪除</th></tr></thead><tbody>' +
+      gs.map((g) => "<tr><td>" + esc(g.name) + "</td><td>" + g.n + "</td><td>" + esc(g.side) + "</td><td>" + esc(g.group) + '</td><td><button type="button" class="seat-x" data-del="' + g.id + '" aria-label="刪除 ' + esc(g.name) + '">✕ 刪除</button></td></tr>').join("") + "</tbody></table></div></details>";
   }
 
   function renderBoard() {
@@ -387,7 +388,7 @@
     el.avoidA.innerHTML = '<option value="">選一位</option>' + opts; el.avoidB.innerHTML = '<option value="">選另一位</option>' + opts;
     el.avoidA.value = keepA; el.avoidB.value = keepB;
     el.avoidN.textContent = ps.length ? "（" + ps.length + " 組）" : "";
-    el.avoidList.innerHTML = ps.length ? ps.map((p, i) => "<li><span>" + esc(p.a.name) + " ✕ " + (p.b ? esc(p.b.name) : esc(p.raw) + "（名單裡找不到）") + '</span><button type="button" class="seat-x" data-unpair="' + i + '" aria-label="取消">✕</button></li>').join("") : '<li class="seat-empty">還沒有設定。例：前任、吵過架的親戚、不熟的兩家長輩。</li>';
+    el.avoidList.innerHTML = ps.length ? ps.map((p, i) => "<li><span>" + esc(p.a.name) + " ✕ " + (p.b ? esc(p.b.name) : esc(p.raw) + "（名單裡找不到）") + '</span><button type="button" class="seat-x" data-unpair="' + i + '" aria-label="取消這組">✕ 取消</button></li>').join("") : '<li class="seat-empty">還沒有設定。例：前任、吵過架的親戚、不熟的兩家長輩。</li>';
   }
   function renderBoardAll() { avoiders = new Set(); pairs().forEach((p) => { avoiders.add(p.a.id); if (p.b) avoiders.add(p.b.id); }); renderBoard(); }
   function render() { renderGuests(); renderAvoid(); renderBoardAll(); }
