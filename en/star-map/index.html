@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Night Sky Map Maker | Anniversary, Proposal & Wedding Star Map Wallpaper | Knitting Hiyori</title>
-<meta name="description" content="Free night sky map maker: choose the date, time and place of your anniversary, proposal, first date or wedding and see the real stars, Moon and planets from that moment. Save it as a phone wallpaper, A4 print or square post. Nothing leaves your browser.">
+<title>Free Star Map Generator | Night Sky by Date & Location for Anniversaries & Weddings | Knitting Hiyori</title>
+<meta name="description" content="Free custom star map generator: enter the date, time and place of your anniversary, proposal, first date or wedding to see the real night sky, Moon and planets from that moment. Save it as a phone wallpaper, A4 print or square post. Nothing leaves your browser.">
 <link rel="canonical" href="https://wedding.knittinghiyori.com/en/star-map/">
 <link rel="alternate" hreflang="zh-Hant" href="https://wedding.knittinghiyori.com/star-map/">
 <link rel="alternate" hreflang="en" href="https://wedding.knittinghiyori.com/en/star-map/">
+<link rel="alternate" hreflang="ja" href="https://wedding.knittinghiyori.com/ja/star-map/">
 <link rel="alternate" hreflang="x-default" href="https://wedding.knittinghiyori.com/star-map/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Knitting Hiyori">
-<meta property="og:title" content="Free Night Sky Map Maker | Anniversary, Proposal &amp; Wedding Star Map Wallpaper">
-<meta property="og:description" content="Free night sky map maker: choose the date, time and place of your anniversary, proposal, first date or wedding and see the real stars, Moon and planets from that moment. Save it as a phone wallpaper, A4 print or square post. Nothing leaves your browser.">
+<meta property="og:title" content="Free Star Map Generator | Night Sky by Date &amp; Location for Anniversaries &amp; Weddings">
+<meta property="og:description" content="Free custom star map generator: enter the date, time and place of your anniversary, proposal, first date or wedding to see the real night sky, Moon and planets from that moment. Save it as a phone wallpaper, A4 print or square post. Nothing leaves your browser.">
 <meta property="og:url" content="https://wedding.knittinghiyori.com/en/star-map/">
 <meta property="og:image" content="https://wedding.knittinghiyori.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -383,8 +384,8 @@ dialog.folio-zoom button { position: absolute; top: 10px; right: 10px; width: 44
 .post-list b { font-family: var(--serif); color: var(--wine); font-size: 19px; display: block; margin-bottom: 4px; }
 .post-list span { color: var(--muted); font-size: 15px; }
 .post-list.tools a { border-color: var(--wine); }
-.post-list.tools .go { display: block; margin-top: 8px; color: var(--wine); font-weight: 700; font-size: 14.5px; }
 .tool-grp { font-family: var(--serif); color: var(--wine); font-size: 17px; margin: 18px 0 10px; }
+.post-list.tools .go { display: block; margin-top: 8px; color: var(--wine); font-weight: 700; font-size: 14.5px; }
 /* 電子喜帖：範例入口、安心說明、三步驟 */
 .samples { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
 .samples a { display: block; text-decoration: none; background: var(--cream); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; transition: border-color .2s, transform .2s; }
@@ -517,14 +518,14 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Night sky map",
+     "name": "Star map",
      "item": "https://wedding.knittinghiyori.com/en/star-map/"
     }
    ]
   },
   {
    "@type": "WebApplication",
-   "name": "Night Sky Map Maker",
+   "name": "Star Map Generator",
    "url": "https://wedding.knittinghiyori.com/en/star-map/",
    "applicationCategory": "DesignApplication",
    "operatingSystem": "Any",
@@ -540,7 +541,15 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
     "price": "0",
     "priceCurrency": "USD"
    },
-   "description": "Pick a date, time and place to see the real stars, Moon and planets at that moment, and save it as a phone wallpaper, A4 print or square post. Made for anniversaries, proposals, first dates and weddings."
+   "featureList": [
+    "Real night sky by date, time and location",
+    "Moon phase and five planets",
+    "Phone wallpaper, A4 print, square post",
+    "Four styles",
+    "Custom place name",
+    "Nothing leaves your browser"
+   ],
+   "description": "Enter a date, time and place to see the real stars, Moon and planets at that moment, and save it as a phone wallpaper, A4 print or square post. Made for anniversaries, proposals, first dates and weddings."
   },
   {
    "@type": "FAQPage",
@@ -550,7 +559,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
      "name": "Is it the real night sky?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. From your date, time and place we calculate where about 4,000 naked-eye stars, the Moon and five planets were at that moment. North is up and east is on the left, just like looking up at the sky."
+      "text": "Yes. From your date, time and place we calculate where about 4,000 naked-eye stars (XHIP Hipparcos catalog), the Moon and five planets (NASA JPL formulas) were at that moment, accurate to within 0.1°. All sources are listed above under “Our data sources”."
      }
     },
     {
@@ -563,10 +572,18 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
     },
     {
      "@type": "Question",
+     "name": "I can't find my place. Can I write my own place name?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Search a nearby city (the sky is practically identical within tens of kilometers), then type any name you like under “Place name on the map”. Pressing Enter in the search box also uses what you typed as the printed name."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Can I print it? How big?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Choose \"A4 portrait\" to get 2480 × 3508 pixels, which prints A4 at 300 dpi. For bigger prints, a frame-ready A3 or 12×16 in file, ask about the night sky map + portrait and we'll prepare print-ready files."
+      "text": "Choose “A4 portrait” to get 2480 × 3508 pixels, which prints A4 at 300 dpi. For bigger prints or a frame-ready A3 or 12×16 in file, ask about the night sky map + portrait and we'll prepare print-ready files."
      }
     },
     {
@@ -587,7 +604,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
     },
     {
      "@type": "Question",
-     "name": "Can the figures look like us?",
+     "name": "Can the silhouettes look like us?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Yes. That's our night sky map + illustrated portrait (US$69): we draw you both from your photos and place you under the same sky."
@@ -612,20 +629,20 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
 <header class="top">
   <div class="wrap">
     <a class="kh-brand" href="/en/" data-google-vignette="false" data-cta="brand_hub" data-cta-type="wedding"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt="">Knitting Hiyori<span class="site"> · Illustrated Wedding</span></a>
-    <nav class="nav" aria-label="Menu"><a href="/en/#menu">Prices</a><a href="/en/#web">Invitations</a><a href="/en/seating/">Seating planner</a><a href="/en/star-map/" aria-current="page">Star map</a><span class="langs"><a href="/star-map/" hreflang="zh-Hant" data-cta="lang_switch" data-cta-type="wedding">中文</a><a href="/en/star-map/" hreflang="en" aria-current="page" data-cta="lang_switch" data-cta-type="wedding">EN</a></span><a class="pill" href="/en/#quote" data-cta="hero_quote" data-cta-type="wedding">Quote <span class="arr">→</span></a></nav>
+    <nav class="nav" aria-label="Menu"><a href="/en/#menu">Prices</a><a href="/en/#web">Invitations</a><a href="/en/seating/">Seating planner</a><a href="/en/star-map/" aria-current="page">Star map</a><span class="langs"><a href="/star-map/" hreflang="zh-Hant" data-cta="lang_switch" data-cta-type="wedding">中文</a><a href="/en/star-map/" hreflang="en" aria-current="page" data-cta="lang_switch" data-cta-type="wedding">EN</a><a href="/ja/star-map/" hreflang="ja" data-cta="lang_switch" data-cta-type="wedding">日本語</a></span><a class="pill" href="/en/#quote" data-cta="hero_quote" data-cta-type="wedding">Quote <span class="arr">→</span></a></nav>
   </div>
 </header>
 
 <main>
   <section class="page-hero">
     <div class="wrap">
-      <p class="crumb"><a href="/en/">Illustrated Wedding</a> › Night sky map</p>
-      <h1>Night Sky Map Maker<br>The stars above you, that night</h1>
-      <p class="lead">Pick a date and a place: your anniversary, the proposal, your first date or your wedding night. We calculate the real stars, Moon and planets at that moment and turn them into a phone wallpaper, an A4 print or a square post. Free, no sign-up, and nothing leaves your browser.</p>
+      <p class="crumb"><a href="/en/">Illustrated Wedding</a> › Star map</p>
+      <h1>Star Map Generator<br>The night sky above you, that night</h1>
+      <p class="lead">Pick a date and a place: your anniversary, the proposal, your first date or your wedding night. We calculate the real stars, Moon and planets at that moment from astronomy data and turn them into a phone wallpaper, an A4 print or a square post. Free, no sign-up, and nothing leaves your browser.</p>
       <div class="acts"><a class="pill" href="#tool">Start <span class="arr">→</span></a><a class="pill ghost" href="#faq">FAQ</a></div>
     </div>
   </section>
-  <link rel="stylesheet" href="/assets/star-map.css?v=1">
+  <link rel="stylesheet" href="/assets/star-map.css?v=2">
   <section class="sm-sec" id="tool">
     <div class="wrap">
       <div class="sm-app" id="sm-app">
@@ -640,7 +657,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
           <button class="sm-lnk" id="sm-shareset" type="button">Send these settings to your partner</button>
           <p class="sm-note" id="sm-note" aria-live="polite"></p>
           <div class="sm-after" id="sm-after" hidden>
-            <b>Want the little figures to look like you two?</b>
+            <b>Want the silhouettes to look like you two?</b>
             <p>We'll draw you both as an illustrated portrait under the same sky, with print-ready files (A4, A3, 8×10, 12×16 in) and a phone wallpaper. US$69.</p>
             <div class="acts"><a class="pill" href="mailto:theperfectmatchfilters@gmail.com" data-sm-quote data-cta="star_quote" data-cta-type="wedding">Email us <span class="arr">→</span></a><a class="pill ghost" href="/en/#portfolio" data-cta="star_caricature" data-cta-type="wedding">See our portraits</a></div>
           </div>
@@ -654,20 +671,21 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
               <label class="sm-field">Time (local time)<input class="sm-in" type="time" id="sm-time" step="60"></label>
             </div>
             <div class="sm-place">
-              <label class="sm-field" for="sm-place">Place</label>
-              <div class="sm-place-row"><input class="sm-in" id="sm-place" type="search" autocomplete="off" placeholder="Search a city, e.g. Paris, Tokyo" aria-controls="sm-place-list"><button class="sm-geo" type="button" id="sm-geo">📍 My location</button></div>
+              <label class="sm-field" for="sm-place">Place (search a city)</label>
+              <div class="sm-place-row"><input class="sm-in" id="sm-place" type="search" autocomplete="off" enterkeyhint="search" placeholder="e.g. Paris, Tokyo, Santorini" aria-controls="sm-place-list"><button class="sm-geo" type="button" id="sm-geo">📍 My location</button></div>
               <ul class="sm-list" id="sm-place-list" hidden></ul>
               <p class="sm-sel" id="sm-place-sel"></p>
             </div>
+            <label class="sm-field" style="margin-top:12px">Place name on the map (write your own)<input class="sm-in" id="sm-pname" maxlength="30"></label>
+            <p class="sm-hint">Write anything, like “Our rooftop” or “The beach where we met”. Leave it blank to use the place above. Can't find a spot? Pick a nearby city (the sky is almost the same) and write the name here.</p>
             <details class="sm-adv">
-              <summary>Can't find the place? Enter coordinates</summary>
+              <summary>Know the coordinates? Enter them</summary>
               <div class="sm-row">
                 <label class="sm-field">Latitude (north +)<input class="sm-in" id="sm-lat" type="number" step="0.01" min="-90" max="90" inputmode="decimal"></label>
                 <label class="sm-field">Longitude (east +)<input class="sm-in" id="sm-lng" type="number" step="0.01" min="-180" max="180" inputmode="decimal"></label>
-                <label class="sm-field">Place name (printed)<input class="sm-in" id="sm-cname" maxlength="30" placeholder="e.g. Our rooftop"></label>
                 <label class="sm-field">Time zone<select class="sm-in" id="sm-off"></select></label>
               </div>
-              <button class="pill ghost" type="button" id="sm-coord-apply">Use this place</button>
+              <button class="pill ghost" type="button" id="sm-coord-apply">Use this location</button>
             </details>
             <p class="sm-hint">Just enter the local time. Time zones and daylight saving are handled for you. Not sure of the time? 8 PM is a lovely default.</p>
           </div>
@@ -677,7 +695,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
             <label class="sm-field" id="sm-dev-row" style="margin-top:12px">Your phone (size matched automatically)<select class="sm-in" id="sm-dev"></select></label>
           </div>
           <div class="sm-card"><h3><span class="sm-step">4</span>Style</h3><div class="sm-chips" id="sm-theme" role="group" aria-label="Style"></div></div>
-          <div class="sm-card"><h3><span class="sm-step">5</span>Under the stars</h3><div class="sm-chips" id="sm-fig" role="group" aria-label="Under the stars"></div><p class="sm-hint">The figures are placeholders. Want them to look like you? We can draw your portrait.</p></div>
+          <div class="sm-card"><h3><span class="sm-step">5</span>Silhouettes under the stars</h3><div class="sm-chips" id="sm-fig" role="group" aria-label="Silhouettes under the stars"></div><p class="sm-hint">The silhouettes are drawn by our illustrator and don't depict anyone. Want them to look like you? We can draw your portrait.</p></div>
           <div class="sm-card">
             <h3><span class="sm-step">6</span>Text on the map</h3>
             <label class="sm-field">Title (leave blank for the default)<input class="sm-in" id="sm-title" maxlength="40"></label>
@@ -697,28 +715,28 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
   <section style="padding-top:0">
     <div class="wrap">
       <div class="chapter"><span class="no">✦</span><div><span class="kicker">How to</span><h2>Make your star map in 3 steps</h2></div></div>
-      <div class="sm-how">
-        <div><span class="n">1</span><b>Pick your moment</b><p>Anniversary, proposal, first date, the night you met or your wedding night. Each comes with a title you can change.</p></div>
-        <div><span class="n">2</span><b>Add the time and place</b><p>Search any city. We calculate the real stars, Moon and planets that were above you at that moment.</p></div>
-        <div><span class="n">3</span><b>Choose a style and save</b><p>Phone wallpaper, A4 print or square post. Four color styles, three pairs of figures, one tap to save.</p></div>
-      </div>
+      <div class="sm-how"><div><span class="n">1</span><b>Pick your moment</b><p>Anniversary, proposal, first date, the night you met or your wedding night. Each comes with a title you can change.</p></div><div><span class="n">2</span><b>Add the time and place</b><p>Search any city or write your own place name. We calculate the real stars, Moon and planets that were above you at that moment.</p></div><div><span class="n">3</span><b>Choose a style and save</b><p>Phone wallpaper, A4 print or square post. Four color styles, three pairs of silhouettes, one tap to save.</p></div></div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="chapter"><span class="no">✦</span><div><span class="kicker">Data</span><h2>Is it the real sky? Our data sources</h2></div></div>
+      <p class="sm-hint" style="margin:0 0 12px">Yes. Every star, the Moon and the planets are calculated from your date, time and place using the public astronomy data and formulas below. Nothing is a random decoration.</p>
+      <div class="sm-src"><table><tr><th>Stars</th><td>XHIP, the Extended Hipparcos Compilation (Anderson &amp; Francis 2012, based on ESA's Hipparcos satellite): about 4,000 naked-eye stars down to magnitude 5.8, prepared by the open-source d3-celestial project (BSD-3)</td></tr><tr><th>Constellation lines</th><td>The 88 constellations recognized by the International Astronomical Union (IAU), lines via d3-celestial</td></tr><tr><th>Planets</th><td>NASA JPL's Keplerian elements for approximate positions of the major planets (valid 1800–2050), Mercury to Saturn</td></tr><tr><th>Moon</th><td>The Astronomical Almanac's lunar position formula, including phase, which side is lit, and parallax as seen from the ground</td></tr><tr><th>Earth's rotation and wobble</th><td>The sky is turned to the sidereal time of that moment, and star positions are precessed from J2000 to that date (IAU 1976)</td></tr><tr><th>Cities and time zones</th><td>World cities from the open city-timezones data (MIT); time zones and daylight saving from your browser's built-in IANA time zone database</td></tr></table></div>
+      <p class="sm-hint">Accuracy: checked against the open-source Astronomy Engine library for three dates between 2019 and 2027. Stars and planets are within 0.1° (about a fifth of the full Moon's width), the Moon about 0.1°. The map shows the sky as you look up: the center is straight overhead, north is up and east is on the left.</p>
     </div>
   </section>
   <section style="padding-top:0">
     <div class="wrap">
       <div class="chapter"><span class="no">✦</span><div><span class="kicker">Keepsake</span><h2>Make it truly yours</h2></div></div>
-      <div class="sm-plans">
-        <div class="sm-plan"><span class="tag">FREE</span><h3>Free night sky map</h3><p class="price">US$0</p><ul><li>The real sky, Moon and planets</li><li>Phone wallpaper, A4 or square</li><li>Three pairs of figures to choose from</li></ul><a class="pill ghost" href="#tool">Make one now</a></div>
-        <div class="sm-plan main"><span class="tag">MOST LOVED</span><h3>Night sky map + portrait</h3><p class="price">US$69</p><ul><li>We draw you both from your photos, under that night's sky</li><li>Print-ready PNG + PDF: A4, A3, 8×10, 12×16 in</li><li>Phone wallpaper included</li><li>2 free sketch revisions, about 2–3 weeks</li></ul><a class="pill" href="mailto:theperfectmatchfilters@gmail.com" data-sm-quote data-cta="star_quote" data-cta-type="wedding">Email us <span class="arr">→</span></a></div>
-        <div class="sm-plan"><span class="tag">ADD-ON</span><h3>Add to your web invitation</h3><p class="price">+US$19</p><ul><li>For couples ordering our web invitation</li><li>Uses your invitation portrait, no redraw</li><li>Adds a “the night we met” sky section</li><li>Print-ready file of the same map</li></ul><a class="pill ghost" href="/en/#web" data-cta="star_invite" data-cta-type="wedding">See invitations</a></div>
-      </div>
+      <div class="sm-plans"><div class="sm-plan"><span class="tag">FREE</span><h3>Free night sky map</h3><p class="price">US$0</p><ul><li>The real sky, Moon and planets</li><li>Phone wallpaper, A4 or square</li><li>Three pairs of silhouettes</li></ul><a class="pill ghost" href="#tool">Make one now</a></div><div class="sm-plan main"><span class="tag">MOST LOVED</span><h3>Night sky map + portrait</h3><p class="price">US$69</p><ul><li>We draw you both from your photos, under that night's sky</li><li>Print-ready PNG + PDF: A4, A3, 8×10, 12×16 in</li><li>Phone wallpaper included</li><li>2 free sketch revisions, about 2 to 3 weeks</li></ul><a class="pill" href="mailto:theperfectmatchfilters@gmail.com" data-sm-quote data-cta="star_quote" data-cta-type="wedding">Email us <span class="arr">→</span></a></div><div class="sm-plan"><span class="tag">ADD-ON</span><h3>Add to your web invitation</h3><p class="price">+US$19</p><ul><li>For couples ordering our web invitation</li><li>Uses your invitation portrait, no redraw</li><li>Adds a “the night we met” sky section</li><li>Print-ready file of the same map</li></ul><a class="pill ghost" href="/en/#web" data-cta="star_invite" data-cta-type="wedding">See invitations</a></div></div>
       <p class="sm-hint" style="text-align:center">Digital files only. Print them yourself or at any photo lab; we don't ship physical prints.</p>
     </div>
   </section>
   <section id="faq">
     <div class="wrap">
       <div class="chapter"><span class="no">✦</span><div><span class="kicker">FAQ</span><h2>Questions</h2></div></div>
-      <div class="faq"><details><summary>Is it the real night sky?</summary><p>Yes. From your date, time and place we calculate where about 4,000 naked-eye stars, the Moon and five planets were at that moment. North is up and east is on the left, just like looking up at the sky.</p></details><details><summary>Are my date and place uploaded?</summary><p>No. The sky is calculated and drawn in your browser. Your date, place and text are never sent to us or any server. Google Analytics only records which occasion and style you picked.</p></details><details><summary>Can I print it? How big?</summary><p>Choose "A4 portrait" to get 2480 × 3508 pixels, which prints A4 at 300 dpi. For bigger prints, a frame-ready A3 or 12×16 in file, ask about the night sky map + portrait and we'll prepare print-ready files.</p></details><details><summary>We married abroad. Which time should I use?</summary><p>Use the local time where it happened. Once you pick the place, the time zone and daylight saving are handled automatically.</p></details><details><summary>It was still daylight at that time. Is that OK?</summary><p>The tool will let you know the sky was still bright and you couldn't actually see stars, but the map still shows where they really were. For a more night-like map, move the time to the evening.</p></details><details><summary>Can the figures look like us?</summary><p>Yes. That's our night sky map + illustrated portrait (US$69): we draw you both from your photos and place you under the same sky.</p></details><details><summary>Can I sell it or use it commercially?</summary><p>Use it as a wallpaper, a gift, a framed print at home or on social media. Please don't sell the image itself.</p></details></div>
+      <div class="faq"><details><summary>Is it the real night sky?</summary><p>Yes. From your date, time and place we calculate where about 4,000 naked-eye stars (XHIP Hipparcos catalog), the Moon and five planets (NASA JPL formulas) were at that moment, accurate to within 0.1°. All sources are listed above under “Our data sources”.</p></details><details><summary>Are my date and place uploaded?</summary><p>No. The sky is calculated and drawn in your browser. Your date, place and text are never sent to us or any server. Google Analytics only records which occasion and style you picked.</p></details><details><summary>I can't find my place. Can I write my own place name?</summary><p>Yes. Search a nearby city (the sky is practically identical within tens of kilometers), then type any name you like under “Place name on the map”. Pressing Enter in the search box also uses what you typed as the printed name.</p></details><details><summary>Can I print it? How big?</summary><p>Choose “A4 portrait” to get 2480 × 3508 pixels, which prints A4 at 300 dpi. For bigger prints or a frame-ready A3 or 12×16 in file, ask about the night sky map + portrait and we'll prepare print-ready files.</p></details><details><summary>We married abroad. Which time should I use?</summary><p>Use the local time where it happened. Once you pick the place, the time zone and daylight saving are handled automatically.</p></details><details><summary>It was still daylight at that time. Is that OK?</summary><p>The tool will let you know the sky was still bright and you couldn't actually see stars, but the map still shows where they really were. For a more night-like map, move the time to the evening.</p></details><details><summary>Can the silhouettes look like us?</summary><p>Yes. That's our night sky map + illustrated portrait (US$69): we draw you both from your photos and place you under the same sky.</p></details><details><summary>Can I sell it or use it commercially?</summary><p>Use it as a wallpaper, a gift, a framed print at home or on social media. Please don't sell the image itself.</p></details></div>
     </div>
   </section>
   <dialog class="sm-dlg" id="sm-idlg" aria-labelledby="sm-i-t"><h3><span id="sm-i-t">Press and hold to save</span><button class="x" type="button" id="sm-iclose" aria-label="Close">×</button></h3><img id="sm-img" alt="Your night sky map"></dialog>
@@ -766,7 +784,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
   fit(); addEventListener("resize", fit);
 })();
 </script>
-<script src="/assets/star-map.js?v=1" defer></script>
+<script src="/assets/star-map.js?v=2" defer></script>
 <script>
 /* 點擊追蹤：有 data-cta 的連結與按鈕送 cta_click；追蹤壞掉不影響頁面 */
 (function(){

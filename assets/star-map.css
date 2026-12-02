@@ -89,3 +89,11 @@
 .sm-bar span { flex: 1; font-size: 14px; color: var(--muted); }
 .sm-bar button.lnkb { font: inherit; font-size: 14px; background: none; border: 0; color: var(--wine); text-decoration: underline; cursor: pointer; }
 @media (min-width: 900px) { .sm-bar { display: none; } }
+
+/* 星空資料來源表（2026-12-02） */
+.sm-src { background: var(--cream); border: 1px solid var(--line); border-radius: 16px; padding: 6px 16px; overflow-x: auto; }
+.sm-src table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.7; }
+.sm-src th { text-align: left; vertical-align: top; color: var(--wine); font-family: var(--serif); white-space: nowrap; padding: 10px 14px 10px 0; width: 1%; }
+.sm-src td { color: var(--ink); padding: 10px 0; }
+.sm-src tr + tr th, .sm-src tr + tr td { border-top: 1px solid var(--line); }
+@media (max-width: 560px) { .sm-src th, .sm-src td { display: block; width: auto; padding: 0; } .sm-src th { padding-top: 10px; } .sm-src td { padding-bottom: 10px; } .sm-src tr + tr td { border-top: 0; } }

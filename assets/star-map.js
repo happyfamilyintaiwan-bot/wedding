@@ -2,12 +2,16 @@
    選日期、時間、地點，畫出那一刻那個地方真實的夜空，做成手機桌布、A4 列印或 IG 正方形圖。
    全部在瀏覽器裡算、在瀏覽器裡畫：日期、地點、文字都不上傳；GA4 只送情境、風格、尺寸這些固定代碼。
    星表與星座：d3-celestial（BSD-3-Clause）；城市：city-timezones（MIT）；行星：JPL 近似軌道根數；月亮：天文年曆低精度公式。
-   英文版同一支程式，看 <html lang> 切換文字（L("中文", "English")）。 */
+   歲差：星表是 J2000 座標，畫圖前換算到當天（IAU 1976），誤差約 0.1°。
+   人物剪影：assets/star-map/fig-*.png（男女、女女取自 Alison 的似顏繪；男男背影另外畫），畫的時候填成風格的顏色。
+   中英日同一支程式，看 <html lang> 切換文字（L("中文", "English", "日本語")；沒寫日文就用英文）。 */
 (() => {
   "use strict";
-  const EN = /^en/i.test(document.documentElement.lang);
-  const L = (zh, en) => (EN ? en : zh);
-  const PATH = L("/star-map/", "/en/star-map/");
+  const HL = document.documentElement.lang || "";
+  const LANG = /^ja/i.test(HL) ? "ja" : /^en/i.test(HL) ? "en" : "zh";
+  const EN = LANG === "en", JA = LANG === "ja";
+  const L = (zh, en, ja) => (LANG === "zh" ? zh : JA && ja != null ? ja : en);
+  const PATH = { zh: "/star-map/", en: "/en/star-map/", ja: "/ja/star-map/" }[LANG];
   const SELF = "https://wedding.knittinghiyori.com" + PATH;
   const CREDIT = "wedding.knittinghiyori.com" + PATH;
   const MAIL = "theperfectmatchfilters@gmail.com";
@@ -89,12 +93,23 @@
     const lat = 5.13 * s(93.3, 483202.03) + 0.28 * s(228.2, 960400.87) - 0.28 * s(318.3, 6003.18) - 0.17 * s(217.6, -407332.20);
     return [norm(lon), lat];
   }
+  function precMat(T) {   // J2000 → 當天的歲差矩陣（IAU 1976）
+    const as = RAD / 3600;
+    const z0 = (2306.2181 * T + 0.30188 * T * T + 0.017998 * T * T * T) * as, z = (2306.2181 * T + 1.09468 * T * T + 0.018203 * T * T * T) * as, th = (2004.3109 * T - 0.42665 * T * T - 0.041833 * T * T * T) * as;
+    const cz0 = Math.cos(z0), sz0 = Math.sin(z0), cz = Math.cos(z), sz = Math.sin(z), ct = Math.cos(th), st = Math.sin(th);
+    return [[cz * ct * cz0 - sz * sz0, -cz * ct * sz0 - sz * cz0, -cz * st], [sz * ct * cz0 + cz * sz0, -sz * ct * sz0 + cz * cz0, -sz * st], [st * cz0, -st * sz0, ct]];
+  }
   const vec = (ra, dec) => [Math.cos(dec * RAD) * Math.cos(ra * RAD), Math.cos(dec * RAD) * Math.sin(ra * RAD), Math.sin(dec * RAD)];
   const unvec = (v) => [norm(Math.atan2(v[1], v[0]) * DEG), Math.atan2(v[2], Math.hypot(v[0], v[1])) * DEG];
   /* 算出一個時刻、地點的天空：回傳每顆星、行星、月亮的高度方位 */
   function skyAt(utcMs, lat, lng) {
     const J = jd(utcMs), T = (J - 2451545) / 36525, lst = lstDeg(J, lng);
-    const h = (ra, dec) => horiz(ra, dec, lat, lst);
+    const hd = (ra, dec) => horiz(ra, dec, lat, lst);   // 當天座標（月亮、太陽）
+    const P = precMat(T);
+    const h = (ra, dec) => {   // J2000 座標（星、星座、行星）：先做歲差
+      const v = vec(ra, dec), w = [0, 1, 2].map((i) => P[i][0] * v[0] + P[i][1] * v[1] + P[i][2] * v[2]);
+      return hd(norm(Math.atan2(w[1], w[0]) * DEG), Math.asin(Math.max(-1, Math.min(1, w[2]))) * DEG);
+    };
     const [mLon, mLat] = moonEcl(T), sL = sunLon(T);
     const mEq = eclLonLat2eq(mLon, mLat), sEq = eclLonLat2eq(sL, 0);
     const elong = Math.acos(Math.max(-1, Math.min(1, Math.cos(mLat * RAD) * Math.cos((mLon - sL) * RAD))));
@@ -104,12 +119,12 @@
     const dot = vm[0] * vs[0] + vm[1] * vs[1] + vm[2] * vs[2], ang = Math.acos(Math.max(-1, Math.min(1, dot)));
     const t = Math.min(1, 3 * RAD / Math.max(ang, 1e-6)), sa = Math.sin(ang);
     const toward = sa < 1e-6 ? mEq : unvec(vm.map((v, i) => (Math.sin((1 - t) * ang) * v + Math.sin(t * ang) * vs[i]) / sa));
-    const mH = h(mEq[0], mEq[1]);
+    const mH = hd(mEq[0], mEq[1]);
     mH[0] -= 0.95 * Math.cos(mH[0] * RAD);   // 月亮視差（地表看比地心低約 1°）
-    const sunH = h(sEq[0], sEq[1]);
+    const sunH = hd(sEq[0], sEq[1]);
     return {
       lst, h,
-      moon: { alt: mH[0], az: mH[1], k, toward: h(toward[0], toward[1]) },
+      moon: { alt: mH[0], az: mH[1], k, toward: hd(toward[0], toward[1]) },
       sunAlt: sunH[0],
       planets: ["mercury", "venus", "mars", "jupiter", "saturn"].map((n) => { const [ra, dec] = planetRaDec(n, T); const [alt, az] = h(ra, dec); return { n, alt, az }; }),
     };
@@ -141,7 +156,7 @@
 
   /* ═════════════ 資料 ═════════════ */
   let SKY = null, CITIES = null;
-  const skyReady = fetch("/assets/star-map/sky.json").then((r) => r.json()).then((d) => { SKY = d; }).catch(() => { toast(L("星空資料載入失敗，請重新整理", "Could not load star data. Please reload.")); });
+  const skyReady = fetch("/assets/star-map/sky.json").then((r) => r.json()).then((d) => { SKY = d; }).catch(() => { toast(L("星空資料載入失敗，請重新整理", "Could not load star data. Please reload.", "星のデータを読み込めませんでした。再読み込みしてください。")); });
   function loadCities() { if (!CITIES) CITIES = fetch("/assets/star-map/cities.json").then((r) => r.json()).then((d) => d.c).catch(() => []); return CITIES; }
   // 中文地名（台灣鄉鎮景點＋常去的國外城市）：經緯度到小數點後兩位就夠（星空差不到 0.1°）
   const ZH_PLACES = [
@@ -170,23 +185,37 @@
     ["杜拜", 25.20, 55.27, "Asia/Dubai"], ["馬爾地夫", 4.18, 73.51, "Indian/Maldives"],
   ].map(([n, lat, lng, tz, area]) => ({ n, lat, lng, tz, area: area || "" }));
 
+  // 日本語版の地名（漢字・カタカナで検索できるように）
+  const JA_PLACES = [
+    ["東京", 35.68, 139.69, "東京都"], ["横浜", 35.44, 139.64, "神奈川県"], ["鎌倉", 35.32, 139.55, "神奈川県"], ["箱根", 35.23, 139.11, "神奈川県"], ["大阪", 34.69, 135.50, "大阪府"], ["京都", 35.01, 135.77, "京都府"],
+    ["神戸", 34.69, 135.20, "兵庫県"], ["奈良", 34.69, 135.80, "奈良県"], ["名古屋", 35.18, 136.91, "愛知県"], ["札幌", 43.06, 141.35, "北海道"], ["函館", 41.77, 140.73, "北海道"], ["小樽", 43.19, 141.00, "北海道"],
+    ["富良野", 43.34, 142.38, "北海道"], ["仙台", 38.27, 140.87, "宮城県"], ["軽井沢", 36.35, 138.60, "長野県"], ["阿智村", 35.44, 137.75, "長野県（日本一の星空）"], ["金沢", 36.56, 136.66, "石川県"], ["広島", 34.39, 132.46, "広島県"],
+    ["福岡", 33.59, 130.40, "福岡県"], ["長崎", 32.75, 129.88, "長崎県"], ["鹿児島", 31.60, 130.56, "鹿児島県"], ["屋久島", 30.36, 130.53, "鹿児島県"], ["那覇", 26.21, 127.68, "沖縄県"], ["石垣島", 24.34, 124.16, "沖縄県"],
+    ["宮古島", 24.80, 125.28, "沖縄県"], ["新潟", 37.92, 139.04, "新潟県"], ["静岡", 34.98, 138.38, "静岡県"], ["富士山", 35.36, 138.73, "静岡県・山梨県"], ["日光", 36.75, 139.60, "栃木県"], ["伊勢", 34.49, 136.71, "三重県"],
+    ["台北", 25.03, 121.57, "台湾", "Asia/Taipei"], ["ソウル", 37.57, 126.98, "韓国", "Asia/Seoul"], ["ハワイ（ホノルル）", 21.31, -157.86, "アメリカ", "Pacific/Honolulu"], ["グアム", 13.44, 144.79, "アメリカ", "Pacific/Guam"],
+    ["パリ", 48.86, 2.35, "フランス", "Europe/Paris"], ["ロンドン", 51.51, -0.13, "イギリス", "Europe/London"], ["ローマ", 41.90, 12.50, "イタリア", "Europe/Rome"], ["ニューヨーク", 40.71, -74.01, "アメリカ", "America/New_York"],
+    ["バリ島", -8.41, 115.19, "インドネシア", "Asia/Makassar"], ["シンガポール", 1.35, 103.82, "", "Asia/Singapore"], ["バンコク", 13.76, 100.50, "タイ", "Asia/Bangkok"], ["シドニー", -33.87, 151.21, "オーストラリア", "Australia/Sydney"],
+    ["モルディブ", 4.18, 73.51, "", "Indian/Maldives"], ["サントリーニ島", 36.39, 25.46, "ギリシャ", "Europe/Athens"],
+  ].map(([n, lat, lng, area, tz]) => ({ n, lat, lng, tz: tz || "Asia/Tokyo", area }));
+  const JA_CON = { And: "アンドロメダ座", Ant: "ポンプ座", Aps: "ふうちょう座", Aql: "わし座", Aqr: "みずがめ座", Ara: "さいだん座", Ari: "おひつじ座", Aur: "ぎょしゃ座", Boo: "うしかい座", CMa: "おおいぬ座", CMi: "こいぬ座", CVn: "りょうけん座", Cae: "ちょうこくぐ座", Cam: "きりん座", Cap: "やぎ座", Car: "りゅうこつ座", Cas: "カシオペヤ座", Cen: "ケンタウルス座", Cep: "ケフェウス座", Cet: "くじら座", Cha: "カメレオン座", Cir: "コンパス座", Cnc: "かに座", Col: "はと座", Com: "かみのけ座", CrA: "みなみのかんむり座", CrB: "かんむり座", Crt: "コップ座", Cru: "みなみじゅうじ座", Crv: "からす座", Cyg: "はくちょう座", Del: "いるか座", Dor: "かじき座", Dra: "りゅう座", Equ: "こうま座", Eri: "エリダヌス座", For: "ろ座", Gem: "ふたご座", Gru: "つる座", Her: "ヘルクレス座", Hor: "とけい座", Hya: "うみへび座", Hyi: "みずへび座", Ind: "インディアン座", LMi: "こじし座", Lac: "とかげ座", Leo: "しし座", Lep: "うさぎ座", Lib: "てんびん座", Lup: "おおかみ座", Lyn: "やまねこ座", Lyr: "こと座", Men: "テーブルさん座", Mic: "けんびきょう座", Mon: "いっかくじゅう座", Mus: "はえ座", Nor: "じょうぎ座", Oct: "はちぶんぎ座", Oph: "へびつかい座", Ori: "オリオン座", Pav: "くじゃく座", Peg: "ペガスス座", Per: "ペルセウス座", Phe: "ほうおう座", Pic: "がか座", PsA: "みなみのうお座", Psc: "うお座", Pup: "とも座", Pyx: "らしんばん座", Ret: "レチクル座", Scl: "ちょうこくしつ座", Sco: "さそり座", Sct: "たて座", Ser: "へび座", Sex: "ろくぶんぎ座", Sge: "や座", Sgr: "いて座", Tau: "おうし座", Tel: "ぼうえんきょう座", TrA: "みなみのさんかく座", Tri: "さんかく座", Tuc: "きょしちょう座", UMa: "おおぐま座", UMi: "こぐま座", Vel: "ほ座", Vir: "おとめ座", Vol: "とびうお座", Vul: "こぎつね座" };
+
   /* ═════════════ 選項 ═════════════ */
   const OCC = [
-    ["anniv", L("週年紀念", "Anniversary"), L("我們的週年紀念", "Our Anniversary")],
-    ["wedding", L("婚禮當晚", "Wedding night"), L("我們結婚的那一晚", "Our Wedding Night")],
-    ["propose", L("求婚那晚", "Proposal"), L("說好要一起走下去的那一晚", "The Night We Said Yes")],
-    ["first", L("初次約會", "First date"), L("第一次約會的那一晚", "Our First Date")],
-    ["met", L("相遇那天", "The night we met"), L("我們相遇的那一晚", "The Night We Met")],
-    ["other", L("其他", "Something else"), L("那一晚的星空", "Under These Stars")],
+    ["anniv", L("週年紀念", "Anniversary", "記念日"), L("我們的週年紀念", "Our Anniversary", "ふたりの記念日")],
+    ["wedding", L("婚禮當晚", "Wedding night", "結婚式の夜"), L("我們結婚的那一晚", "Our Wedding Night", "ふたりが結婚した夜")],
+    ["propose", L("求婚那晚", "Proposal", "プロポーズ"), L("說好要一起走下去的那一晚", "The Night We Said Yes", "プロポーズの夜")],
+    ["first", L("初次約會", "First date", "初デート"), L("第一次約會的那一晚", "Our First Date", "はじめてのデートの夜")],
+    ["met", L("相遇那天", "The night we met", "出会った日"), L("我們相遇的那一晚", "The Night We Met", "ふたりが出会った夜")],
+    ["other", L("其他", "Something else", "そのほか"), L("那一晚的星空", "Under These Stars", "あの夜の星空")],
   ];
   const THEMES = [   // id, 名稱, 預覽色
-    ["navy", L("深藍金線", "Navy & gold"), "#0e1a33", "#c9b27a"],
-    ["cream", L("奶油紙底", "Cream paper"), "#f4ecdf", "#17284d"],
-    ["dusk", L("粉霧夜空", "Rosy dusk"), "#5a2232", "#e6a9b5"],
-    ["mono", L("極簡黑白", "Black & white"), "#111111", "#fafafa"],
+    ["navy", L("深藍金線", "Navy & gold", "ネイビー×ゴールド"), "#0e1a33", "#c9b27a"],
+    ["cream", L("奶油紙底", "Cream paper", "クリーム"), "#f4ecdf", "#17284d"],
+    ["dusk", L("粉霧夜空", "Rosy dusk", "ローズ"), "#5a2232", "#e6a9b5"],
+    ["mono", L("極簡黑白", "Black & white", "モノクロ"), "#111111", "#fafafa"],
   ];
-  const FIGS = [["mf", L("男女", "Man & woman")], ["mm", L("男男", "Two men")], ["ff", L("女女", "Two women")], ["none", L("不放人物", "No figures")]];
-  const FMTS = [["phone", L("手機桌布", "Phone wallpaper")], ["a4", L("A4 直式（可列印）", "A4 portrait (printable)")], ["square", L("IG 正方形", "Square (Instagram)")]];
+  const FIGS = [["mf", L("男女", "Man & woman", "男女")], ["mm", L("男男", "Two men", "男性ふたり")], ["ff", L("女女", "Two women", "女性ふたり")], ["none", L("不放人物", "No figures", "人物なし")]];
+  const FMTS = [["phone", L("手機桌布", "Phone wallpaper", "スマホ壁紙")], ["a4", L("A4 直式（可列印）", "A4 portrait (printable)", "A4 縦（印刷用）")], ["square", L("IG 正方形", "Square (Instagram)", "正方形（Instagram）")]];
   const DEVS = [   // 跟手機桌布產生器同一份清單
     ["ip17pm", "iPhone 17 Pro Max／16 Pro Max", 1320, 2868], ["ip17p", "iPhone 17／17 Pro／16 Pro", 1206, 2622], ["ipair", "iPhone Air", 1260, 2736],
     ["ip16pl", "iPhone 16 Plus／15 Plus／15 Pro Max", 1290, 2796], ["ip16", "iPhone 16／15／15 Pro／14 Pro", 1179, 2556], ["ip13", "iPhone 12／13／14／16e", 1170, 2532],
@@ -213,7 +242,8 @@
   const now = new Date();
   const DEF = {
     occ: "anniv", date: `${now.getFullYear() - 1}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`, time: "20:00",
-    place: EN ? { n: "New York", area: "United States", lat: 40.71, lng: -74.01, tz: "America/New_York" } : { n: "台北", area: "台北市", lat: 25.03, lng: 121.57, tz: "Asia/Taipei" },
+    place: EN ? { n: "New York", area: "United States", lat: 40.71, lng: -74.01, tz: "America/New_York" } : JA ? { n: "東京", area: "東京都", lat: 35.68, lng: 139.69, tz: "Asia/Tokyo" } : { n: "台北", area: "台北市", lat: 25.03, lng: 121.57, tz: "Asia/Taipei" },
+    pname: "",
     fmt: "phone", dev: "auto", theme: "navy", fig: "mf", title: "", sub: "", lines: 1, labels: 0, planets: 1, coords: 1, clock: 1,
   };
   let S = JSON.parse(JSON.stringify(DEF)), hadSaved = false, fromLink = false;
@@ -233,10 +263,11 @@
   const titleNow = () => (S.title.trim() || occ()[2]);
   function dateTxt() {
     const [y, m, d] = S.date.split("-");
+    if (JA) return `${y}年${+m}月${+d}日`;
     if (!EN) return `${y}.${m}.${d}`;
     return new Date(Date.UTC(+y, +m - 1, +d)).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
   }
-  const placeName = () => S.place.n || L("自訂地點", "Custom location");
+  const placeName = () => (S.pname || "").trim() || S.place.n || L("自訂地點", "Custom location", "指定した場所");
   function coordTxt() {
     const la = S.place.lat, lo = S.place.lng;
     return `${Math.abs(la).toFixed(2)}°${la >= 0 ? "N" : "S"}  ${Math.abs(lo).toFixed(2)}°${lo >= 0 ? "E" : "W"}`;
@@ -255,8 +286,9 @@
     return P[theme] || P.navy;
   }
   const hasCJK = (s) => /[　-鿿＀-￯]/.test(s);
-  const titleFont = (txt, px) => hasCJK(txt) ? `700 ${px}px "Noto Serif TC", serif` : `italic 500 ${px}px "Bodoni Moda", "Noto Serif TC", serif`;
-  const subFont = (px) => `500 ${px}px "Noto Sans TC", system-ui, sans-serif`;
+  const SERIF = JA ? '"Noto Serif JP", "Noto Serif TC"' : '"Noto Serif TC"', SANS = JA ? '"Noto Sans JP", "Noto Sans TC"' : '"Noto Sans TC"';
+  const titleFont = (txt, px) => hasCJK(txt) ? `700 ${px}px ${SERIF}, serif` : `italic 500 ${px}px "Bodoni Moda", ${SERIF}, serif`;
+  const subFont = (px) => `500 ${px}px ${SANS}, system-ui, sans-serif`;
 
   function fitText(ctx, txt, font, maxW, px) {   // 字太長就縮小
     let size = px;
@@ -264,39 +296,24 @@
     return size;
   }
 
-  /* 通用小人物（背影，示意版：正式版換成 Alison 畫的插畫） */
-  function drawPerson(ctx, x, y, h, hair, wear, col) {
-    const s = h / 100;
-    ctx.fillStyle = col;
-    // 頭
-    ctx.beginPath(); ctx.ellipse(x, y - 88 * s, 8.6 * s, 9.6 * s, 0, 0, Math.PI * 2); ctx.fill();
-    // 頭髮
-    ctx.beginPath();
-    if (hair === "long") { ctx.moveTo(x - 9.5 * s, y - 92 * s); ctx.quadraticCurveTo(x - 12 * s, y - 70 * s, x - 8 * s, y - 58 * s); ctx.lineTo(x + 8 * s, y - 58 * s); ctx.quadraticCurveTo(x + 12 * s, y - 70 * s, x + 9.5 * s, y - 92 * s); ctx.closePath(); ctx.fill(); }
-    else if (hair === "bob") { ctx.moveTo(x - 10.5 * s, y - 92 * s); ctx.quadraticCurveTo(x - 12 * s, y - 80 * s, x - 9 * s, y - 75 * s); ctx.lineTo(x + 9 * s, y - 75 * s); ctx.quadraticCurveTo(x + 12 * s, y - 80 * s, x + 10.5 * s, y - 92 * s); ctx.closePath(); ctx.fill(); }
-    // 脖子＋身體
-    ctx.fillRect(x - 3 * s, y - 80 * s, 6 * s, 6 * s);
-    ctx.beginPath();
-    if (wear === "dress") {
-      ctx.moveTo(x - 9 * s, y - 75 * s); ctx.quadraticCurveTo(x, y - 78 * s, x + 9 * s, y - 75 * s);
-      ctx.lineTo(x + 8 * s, y - 50 * s); ctx.quadraticCurveTo(x + 17 * s, y - 25 * s, x + 19 * s, y - 6 * s); ctx.lineTo(x - 19 * s, y - 6 * s); ctx.quadraticCurveTo(x - 17 * s, y - 25 * s, x - 8 * s, y - 50 * s);
-      ctx.closePath(); ctx.fill();
-      ctx.fillRect(x - 7 * s, y - 7 * s, 4 * s, 7 * s); ctx.fillRect(x + 3 * s, y - 7 * s, 4 * s, 7 * s);
-    } else {
-      ctx.moveTo(x - 12 * s, y - 72 * s); ctx.quadraticCurveTo(x, y - 79 * s, x + 12 * s, y - 72 * s);
-      ctx.lineTo(x + 11 * s, y - 40 * s); ctx.lineTo(x - 11 * s, y - 40 * s); ctx.closePath(); ctx.fill();
-      ctx.fillRect(x - 10 * s, y - 42 * s, 9.2 * s, 42 * s); ctx.fillRect(x + 0.8 * s, y - 42 * s, 9.2 * s, 42 * s);
-    }
+  /* 人物剪影：PNG（白色＋透明），畫的時候換成風格的顏色；寬高比照圖片 */
+  const FIG = {};
+  const figReady = Promise.all(["mf", "mm", "ff"].map((k) => new Promise((res) => {
+    const im = new Image(); im.onload = () => { FIG[k] = im; res(); }; im.onerror = () => res(); im.src = `/assets/star-map/fig-${k}.png?v=1`;
+  })));
+  const tinted = {};
+  function figCanvas(kind, col) {
+    const im = FIG[kind]; if (!im) return null;
+    const key = kind + col; if (tinted[key]) return tinted[key];
+    const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
+    const x = c.getContext("2d"); x.drawImage(im, 0, 0); x.globalCompositeOperation = "source-in"; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height);
+    return (tinted[key] = c);
   }
   function drawCouple(ctx, cx, footY, h, kind, col) {
     if (kind === "none") return;
-    const P = { mf: [["short", "pants", 1], ["long", "dress", 0.93]], mm: [["short", "pants", 1], ["short", "pants", 0.96]], ff: [["long", "dress", 0.95], ["bob", "dress", 0.93]] }[kind] || [];
-    const gap = h * 0.17, xs = [cx - gap, cx + gap];
-    P.forEach(([hair, wear, k], i) => drawPerson(ctx, xs[i], footY, h * k, hair, wear, col));
-    // 牽手
-    const s = h / 100, hy = footY - 50 * s;
-    ctx.strokeStyle = col; ctx.lineWidth = 5.5 * s; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(xs[0] + 10 * s, footY - 68 * s); ctx.quadraticCurveTo(cx, hy + 4 * s, xs[1] - 9 * s, footY - 68 * s * P[1][2]); ctx.stroke();
+    const c = figCanvas(kind, col); if (!c) return;
+    const w = h * c.width / c.height;
+    ctx.drawImage(c, cx - w / 2, footY - h, w, h);
   }
 
   /* 主畫圖：所有尺寸共用（預覽用小圖、存檔用原尺寸） */
@@ -370,20 +387,20 @@
       // 星座名稱（只標比較大的星座）
       if (S.labels) {
         ctx.fillStyle = C.label; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.font = `500 ${Math.round(u * 8.5)}px "Noto Sans TC", system-ui, sans-serif`;
+        ctx.font = `500 ${Math.round(u * 8.5)}px ${SANS}, system-ui, sans-serif`;
         for (const id in SKY.names) {
           const [zh, en, ra, dec, rank] = SKY.names[id];
           if (rank > 2) continue;
           const [alt, az] = sky.h(ra, dec);
           if (alt < 8) continue;
           const [x, y] = proj(alt, az);
-          ctx.fillText(EN ? en : zh, x, y);
+          ctx.fillText(LANG === "zh" ? zh : JA ? JA_CON[id] || en : en, x, y);
         }
       }
       // 行星與月亮
       if (S.planets) {
         const PC = { mercury: "#d9d2c5", venus: "#fff6dc", mars: "#f0a07a", jupiter: "#f5e6c4", saturn: "#e9d9a6" };
-        const PN = { mercury: L("水星", "Mercury"), venus: L("金星", "Venus"), mars: L("火星", "Mars"), jupiter: L("木星", "Jupiter"), saturn: L("土星", "Saturn") };
+        const PN = { mercury: L("水星", "Mercury", "水星"), venus: L("金星", "Venus", "金星"), mars: L("火星", "Mars", "火星"), jupiter: L("木星", "Jupiter", "木星"), saturn: L("土星", "Saturn", "土星") };
         const PS = { mercury: 1.1, venus: 2.0, mars: 1.4, jupiter: 1.8, saturn: 1.5 };
         sky.planets.forEach((p) => {
           if (p.alt < 0) return;
@@ -392,7 +409,7 @@
           g.addColorStop(0, "rgba(255,240,210,.4)"); g.addColorStop(1, "rgba(255,240,210,0)");
           ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 3.5, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = PC[p.n]; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-          if (S.labels) { ctx.fillStyle = C.label; ctx.font = `500 ${Math.round(u * 7.5)}px "Noto Sans TC", system-ui, sans-serif`; ctx.textAlign = "left"; ctx.fillText(PN[p.n], x + r * 2, y); }
+          if (S.labels) { ctx.fillStyle = C.label; ctx.font = `500 ${Math.round(u * 7.5)}px ${SANS}, system-ui, sans-serif`; ctx.textAlign = "left"; ctx.fillText(PN[p.n], x + r * 2, y); }
         });
         const mo = sky.moon;
         if (mo.alt > -0.5) {
@@ -408,12 +425,12 @@
           const ex = r * Math.abs(1 - 2 * mo.k);
           ctx.ellipse(0, 0, Math.max(ex, 0.01), r, 0, Math.PI / 2, mo.k < 0.5 ? -Math.PI / 2 : Math.PI * 1.5, mo.k < 0.5);
           ctx.fill(); ctx.restore();
-          if (S.labels) { ctx.fillStyle = C.label; ctx.font = `500 ${Math.round(u * 7.5)}px "Noto Sans TC", system-ui, sans-serif`; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(L("月亮", "Moon"), x + r * 1.6, y); }
+          if (S.labels) { ctx.fillStyle = C.label; ctx.font = `500 ${Math.round(u * 7.5)}px ${SANS}, system-ui, sans-serif`; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(L("月亮", "Moon", "月"), x + r * 1.6, y); }
         }
       }
     }
     // 地面與人物
-    const figH = round ? R * 0.30 : H * 0.085;
+    const figH = round ? R * 0.42 : H * 0.135;   // 腳埋進山丘一點，寬的剪影（女女）兩側才不會懸空
     const hillTop = round ? cy + R * 0.80 : H * 0.80;
     ctx.fillStyle = round ? C.ground === "#efe4d3" ? "#0b1530" : C.ground : C.ground;
     if (S.fig !== "none" || !round) {
@@ -424,7 +441,7 @@
       ctx.lineTo(right, base); ctx.closePath(); ctx.fill();
     }
     ctx.restore();   // 解除圓形裁切
-    drawCouple(ctx, cx, hillTop + (round ? R * 0.015 : H * 0.004), figH, S.fig, round ? (C.ground === "#efe4d3" ? "#0b1530" : C.ground) : C.fig);
+    drawCouple(ctx, cx, hillTop + (round ? R * 0.07 : H * 0.022), figH, S.fig, round ? (C.ground === "#efe4d3" ? "#0b1530" : C.ground) : C.fig);
     if (round) { ctx.strokeStyle = C.ring; ctx.lineWidth = Math.max(2, R * 0.006); ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke(); }
     // 方位（只有圓形版）
     if (round) {
@@ -484,7 +501,7 @@
       const ctx = cv.getContext("2d"); ctx.setTransform(cv.width / W, 0, 0, cv.width / W, 0, 0);
       paint(cv, W, H, currentSky());
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      $("#sm-dim").textContent = L(`輸出尺寸 ${W} × ${H} px`, `Output size ${W} × ${H} px`) + (S.fmt === "a4" ? L("（300 dpi 可印 A4）", " (A4 at 300 dpi)") : "");
+      $("#sm-dim").textContent = L(`輸出尺寸 ${W} × ${H} px`, `Output size ${W} × ${H} px`, `出力サイズ ${W} × ${H} px`) + (S.fmt === "a4" ? L("（300 dpi 可印 A4）", " (A4 at 300 dpi)", "（300 dpi で A4 印刷）") : "");
       $("#sm-clk").hidden = !(S.fmt === "phone" && S.clock);
       $("#sm-clock-row").hidden = S.fmt !== "phone";
       skyNote();
@@ -493,11 +510,11 @@
   function skyNote() {
     const sky = skyCache, el = $("#sm-note");
     if (!sky || !el) return;
-    const vis = sky.planets.filter((p) => p.alt > 0).map((p) => ({ mercury: L("水星", "Mercury"), venus: L("金星", "Venus"), mars: L("火星", "Mars"), jupiter: L("木星", "Jupiter"), saturn: L("土星", "Saturn") }[p.n]));
+    const vis = sky.planets.filter((p) => p.alt > 0).map((p) => ({ mercury: L("水星", "Mercury", "水星"), venus: L("金星", "Venus", "金星"), mars: L("火星", "Mars", "火星"), jupiter: L("木星", "Jupiter", "木星"), saturn: L("土星", "Saturn", "土星") }[p.n]));
     const pct = Math.round(sky.moon.k * 100);
-    const moon = sky.moon.alt > 0 ? L(`月亮在天上（亮了 ${pct}%）`, `the Moon is up (${pct}% lit)`) : L("月亮還在地平線下", "the Moon is below the horizon");
-    const day = sky.sunAlt > -6 ? L("⚠️ 那個時間天還亮著，真實的天空看不到星星；圖上照樣畫出星星的位置。", "⚠️ The sun is still up (or just set) at that time, so you couldn't actually see stars. The map still shows where they were.") : "";
-    el.innerHTML = esc(L(`那一刻：${moon}`, `That moment: ${moon}`) + (vis.length ? L(`，看得到${vis.join("、")}`, `; visible planets: ${vis.join(", ")}`) : "") + L("。", ".")) + (day ? `<br>${esc(day)}` : "");
+    const moon = sky.moon.alt > 0 ? L(`月亮在天上（亮了 ${pct}%）`, `the Moon is up (${pct}% lit)`, `月が出ています（輝面 ${pct}%）`) : L("月亮還在地平線下", "the Moon is below the horizon", "月はまだ地平線の下");
+    const day = sky.sunAlt > -6 ? L("⚠️ 那個時間天還亮著，真實的天空看不到星星；圖上照樣畫出星星的位置。", "⚠️ The sun is still up (or just set) at that time, so you couldn't actually see stars. The map still shows where they were.", "⚠️ その時刻はまだ空が明るく、実際には星は見えません。図には星の位置をそのまま描いています。") : "";
+    el.innerHTML = esc(L(`那一刻：${moon}`, `That moment: ${moon}`, `その時刻：${moon}`) + (vis.length ? L(`，看得到${vis.join("、")}`, `; visible planets: ${vis.join(", ")}`, `。見える惑星：${vis.join("、")}`) : "") + L("。", ".", "。")) + (day ? `<br>${esc(day)}` : "");
   }
   function changed(what) { touch(); persist(); render(); if (what) syncUI(); }
 
@@ -514,7 +531,7 @@
   chips($("#sm-theme"), THEMES, "theme");
   chips($("#sm-fig"), FIGS, "fig");
   const devSel = $("#sm-dev");
-  devSel.innerHTML = (AUTO ? `<option value="auto">${esc(L(`這支手機（${AUTO[0]} × ${AUTO[1]}）`, `This phone (${AUTO[0]} × ${AUTO[1]})`))}</option>` : "") + DEVS.map((d) => `<option value="${d[0]}">${esc(d[1])}（${d[2]} × ${d[3]}）</option>`).join("");
+  devSel.innerHTML = (AUTO ? `<option value="auto">${esc(L(`這支手機（${AUTO[0]} × ${AUTO[1]}）`, `This phone (${AUTO[0]} × ${AUTO[1]})`, `この端末（${AUTO[0]} × ${AUTO[1]}）`))}</option>` : "") + DEVS.map((d) => `<option value="${d[0]}">${esc(d[1])}（${d[2]} × ${d[3]}）</option>`).join("");
   if (S.dev === "auto" && !AUTO) S.dev = "ip16";
   on(devSel, "change", () => { S.dev = devSel.value; changed(); });
 
@@ -526,7 +543,8 @@
     devSel.value = S.dev; $("#sm-dev-row").hidden = S.fmt !== "phone";
     $("#sm-date").value = S.date; $("#sm-time").value = S.time;
     $("#sm-place").value = S.place.n || "";
-    $("#sm-place-sel").textContent = `📍 ${placeName()}${S.place.area ? "，" + S.place.area : ""}・${coordTxt()}`;
+    $("#sm-place-sel").textContent = L("星空的位置：", "Sky calculated for: ", "星空の計算地点：") + `${S.place.n || L("自訂地點", "Custom location", "指定した場所")}${S.place.area ? L("，", ", ", "、") + S.place.area : ""}・${coordTxt()}`;
+    $("#sm-pname").value = S.pname || ""; $("#sm-pname").placeholder = S.place.n || "";
     $("#sm-lat").value = S.place.lat; $("#sm-lng").value = S.place.lng;
     $("#sm-title").placeholder = occ()[2]; $("#sm-title").value = S.title;
     $("#sm-sub").placeholder = subNow(); $("#sm-sub").value = S.sub;
@@ -546,15 +564,25 @@
   const fold = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/臺/g, "台");
   async function search(q) {
     const f = fold(q.trim()); if (!f) { list.hidden = true; return; }
-    const zh = EN ? [] : ZH_PLACES.filter((p) => fold(p.n).includes(f) || fold(p.area).includes(f));
+    const zh = (EN ? [] : JA ? JA_PLACES : ZH_PLACES).filter((p) => fold(p.n).includes(f) || fold(p.area).includes(f));
     const cs = await loadCities();
     const world = cs.filter((c) => fold(c[0]).startsWith(f) || (f.length > 2 && fold(c[0]).includes(f)) || (f.length > 3 && fold(c[2]).startsWith(f)))
       .slice(0, 12).map((c) => ({ n: c[0], area: [c[1], c[2]].filter(Boolean).join(", "), lat: c[3], lng: c[4], tz: c[5] }));
     hits = zh.concat(world).slice(0, 12);
     list.innerHTML = hits.length ? hits.map((p, i) => `<li><button type="button" data-i="${i}"><b>${esc(p.n)}</b><small>${esc(p.area || "")}</small></button></li>`).join("")
-      : `<li class="none">${esc(L("找不到這個地方。試試附近的大城市，或在下面直接填經緯度。", "No match. Try a nearby larger city, or enter coordinates below."))}</li>`;
+      : `<li class="none">${esc(L("找不到這個地方。先選附近的城市（星空幾乎一樣），再到下面「圖上寫的地名」自己寫；或在「直接填經緯度」輸入。", "No match. Pick a nearby city (the sky is almost identical), then type your own place name below, or enter coordinates.", "見つかりません。近くの都市を選んでから（星空はほぼ同じです）、下の「図に入れる地名」に自由に書いてください。緯度経度の入力もできます。"))}</li>`;
     list.hidden = false;
   }
+  // 搜尋框按 Enter：有結果就選第一個；沒有就把打的字當成圖上的地名（星空先用目前的位置）
+  on(placeIn, "keydown", async (e) => {
+    if (e.key !== "Enter") return; e.preventDefault(); clearTimeout(pT); await search(placeIn.value);
+    if (hits.length) { const p = hits[0]; S.place = { n: p.n, area: p.area, lat: p.lat, lng: p.lng, tz: p.tz }; list.hidden = true; changed(true); return; }
+    const t = placeIn.value.trim().slice(0, 30); if (!t) return;
+    S.pname = t; list.hidden = true; changed(true);
+    toast(L(`圖上會寫「${t}」；星空先用 ${S.place.n} 的位置，可以再選附近的城市`, `"${t}" will be printed; the sky uses ${S.place.n} until you pick a nearby city`, `図には「${t}」と入ります。星空は ${S.place.n} の位置で計算中です`));
+  });
+  let nT = 0;
+  on("#sm-pname", "input", (e) => { S.pname = e.target.value.slice(0, 30); clearTimeout(nT); nT = setTimeout(async () => { await fontsFor(titleNow()); changed(); }, 250); });
   on(placeIn, "input", () => { clearTimeout(pT); pT = setTimeout(() => search(placeIn.value), 160); });
   on(placeIn, "focus", () => { loadCities(); if (placeIn.value && placeIn.value !== S.place.n) search(placeIn.value); });
   on(list, "click", (e) => {
@@ -564,27 +592,27 @@
   });
   document.addEventListener("click", (e) => { if (!e.target.closest(".sm-place")) list.hidden = true; });
   on("#sm-geo", "click", () => {
-    if (!navigator.geolocation) { toast(L("這個瀏覽器不能抓位置，請用搜尋", "Location isn't available here. Please search instead.")); return; }
+    if (!navigator.geolocation) { toast(L("這個瀏覽器不能抓位置，請用搜尋", "Location isn't available here. Please search instead.", "このブラウザでは現在地を取得できません。検索してください。")); return; }
     navigator.geolocation.getCurrentPosition((pos) => {
       let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { /* 沒有就用 +8 */ }
-      S.place = { n: L("我現在的位置", "My location"), area: "", lat: +pos.coords.latitude.toFixed(2), lng: +pos.coords.longitude.toFixed(2), tz };
+      S.place = { n: L("我現在的位置", "My location", "現在地"), area: "", lat: +pos.coords.latitude.toFixed(2), lng: +pos.coords.longitude.toFixed(2), tz };
       changed(true);
-    }, () => toast(L("沒有拿到位置，請用搜尋", "Couldn't get your location. Please search instead.")), { timeout: 10000, maximumAge: 600000 });
+    }, () => toast(L("沒有拿到位置，請用搜尋", "Couldn't get your location. Please search instead.", "現在地を取得できませんでした。検索してください。")), { timeout: 10000, maximumAge: 600000 });
   });
   on("#sm-coord-apply", "click", () => {
     const la = parseFloat($("#sm-lat").value), lo = parseFloat($("#sm-lng").value), off = parseFloat($("#sm-off").value);
-    if (!(la >= -90 && la <= 90 && lo >= -180 && lo <= 180)) { toast(L("緯度要在 -90～90、經度在 -180～180", "Latitude must be -90 to 90 and longitude -180 to 180")); return; }
-    S.place = { n: $("#sm-cname").value.trim() || L("自訂地點", "Custom location"), area: "", lat: la, lng: lo, tz: "", off: Math.round((isFinite(off) ? off : 8) * 60) };
+    if (!(la >= -90 && la <= 90 && lo >= -180 && lo <= 180)) { toast(L("緯度要在 -90～90、經度在 -180～180", "Latitude must be -90 to 90 and longitude -180 to 180", "緯度は -90〜90、経度は -180〜180 で入力してください")); return; }
+    S.place = { n: L("自訂地點", "Custom location", "指定した場所"), area: "", lat: la, lng: lo, tz: "", off: Math.round((isFinite(off) ? off : 8) * 60) };
     changed(true);
   });
   const offSel = $("#sm-off");
-  offSel.innerHTML = Array.from({ length: 53 }, (_, i) => -12 + i * 0.5).map((h) => `<option value="${h}"${h === 8 ? " selected" : ""}>UTC${h >= 0 ? "+" : "−"}${Math.floor(Math.abs(h))}${Math.abs(h) % 1 ? ":30" : ""}</option>`).join("");
+  offSel.innerHTML = Array.from({ length: 53 }, (_, i) => -12 + i * 0.5).map((h) => `<option value="${h}"${h === (JA ? 9 : 8) ? " selected" : ""}>UTC${h >= 0 ? "+" : "−"}${Math.floor(Math.abs(h))}${Math.abs(h) % 1 ? ":30" : ""}</option>`).join("");
 
   /* ── 存圖：手機叫出分享選單（存到照片），不支援就顯示圖片讓人長按；電腦直接下載 ── */
   let busy = false;
   function fileName() { const [W, H] = sizeOf(S); return `knittinghiyori-star-map-${S.date}-${W}x${H}.png`; }
   async function makeBlob() {
-    await skyReady; await fontsFor(titleNow());
+    await skyReady; await figReady; await fontsFor(titleNow());
     const [W, H] = sizeOf(S), c = document.createElement("canvas");
     c.width = W; c.height = H; paint(c, W, H, currentSky());
     return new Promise((res) => c.toBlob((b) => res(b), "image/png"));
@@ -602,15 +630,15 @@
       const name = fileName(); let file = null;
       try { file = new File([blob], name, { type: "image/png" }); } catch (e) { /* 舊瀏覽器 */ }
       if (TOUCH && file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file], title: L("星空紀念圖", "Night sky map"), text: L("用編織日和的星空紀念圖做的 ", "Made with Knitting Hiyori's night sky map ") + SELF }); exported("share"); toast(L("做好了！", "Done!")); return; }
+        try { await navigator.share({ files: [file], title: L("星空紀念圖", "Night sky map", "星空マップ"), text: L("用編織日和的星空紀念圖做的 ", "Made with Knitting Hiyori's night sky map ", "Knitting Hiyori の星空マップで作りました ") + SELF }); exported("share"); toast(L("做好了！", "Done!", "できました！")); return; }
         catch (e) { if (e && e.name === "AbortError") { track("share_cancel", { method: "native", content_type: "result" }); return; } }
       }
       const url = URL.createObjectURL(blob);
       if (TOUCH) { $("#sm-img").src = url; openDlg($("#sm-idlg")); exported("long_press"); return; }
       const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
-      exported("download"); toast(L("已下載 ", "Downloaded ") + name);
-    } catch (e) { if (window.console) console.warn("[star-map] 存圖失敗", e); toast(L("存圖失敗，請再試一次", "Couldn't save. Please try again.")); }
+      exported("download"); toast(L("已下載 ", "Downloaded ", "ダウンロードしました ") + name);
+    } catch (e) { if (window.console) console.warn("[star-map] 存圖失敗", e); toast(L("存圖失敗，請再試一次", "Couldn't save. Please try again.", "保存できませんでした。もう一度お試しください。")); }
     finally { busy = false; btns.forEach((b) => { b.disabled = false; }); }
   }
   $$(".sm-save").forEach((b) => on(b, "click", saveImg));
@@ -627,15 +655,16 @@
     }
   }
   on("#sm-shareset", "click", async () => {
-    const url = shareLink(), txt = L("我用這組設定做了星空紀念圖：", "Here's my night sky map: ");
-    if (navigator.share && TOUCH) { try { await navigator.share({ title: L("星空紀念圖", "Night sky map"), text: txt, url }); track("share", { method: "native", content_type: "result" }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
-    const ok = await copy(txt + url); toast(ok ? L("已複製連結", "Link copied") : L("複製失敗", "Couldn't copy")); track("share", { method: "copy_text", content_type: "result" });
+    const url = shareLink(), txt = L("我用這組設定做了星空紀念圖：", "Here's my night sky map: ", "この設定で星空マップを作りました：");
+    if (navigator.share && TOUCH) { try { await navigator.share({ title: L("星空紀念圖", "Night sky map", "星空マップ"), text: txt, url }); track("share", { method: "native", content_type: "result" }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+    const ok = await copy(txt + url); toast(ok ? L("已複製連結", "Link copied", "リンクをコピーしました") : L("複製失敗", "Couldn't copy", "コピーできませんでした")); track("share", { method: "copy_text", content_type: "result" });
   });
   function quoteHref() {
-    const subj = L("詢問：星空圖＋似顏繪", "Inquiry: Night sky map + illustrated portrait");
+    const subj = L("詢問：星空圖＋似顏繪", "Inquiry: Night sky map + illustrated portrait", "お問い合わせ：星空マップ＋似顔絵");
     const body = L(
       `你好，我想詢問「星空圖＋似顏繪」（NT$2,200）。\n\n我在網站上做的星空圖設定：\n${shareLink()}\n\n紀念的是：${occ()[1]}\n想要的尺寸：${FMTS.find((f) => f[0] === S.fmt)[1]}\n\n我們的照片我會另外附上（正面、看得清楚臉的照片各 1～2 張）。\n希望什麼時候拿到：\n其他想說的：\n`,
-      `Hi! I'd like to ask about the "night sky map + illustrated portrait" (US$69).\n\nMy star map settings:\n${shareLink()}\n\nOccasion: ${occ()[1]}\nSize: ${FMTS.find((f) => f[0] === S.fmt)[1]}\n\nI'll attach 1–2 clear front-facing photos of each of us.\nWhen I'd like it by:\nAnything else:\n`);
+      `Hi! I'd like to ask about the "night sky map + illustrated portrait" (US$69).\n\nMy star map settings:\n${shareLink()}\n\nOccasion: ${occ()[1]}\nSize: ${FMTS.find((f) => f[0] === S.fmt)[1]}\n\nI'll attach 1–2 clear front-facing photos of each of us.\nWhen I'd like it by:\nAnything else:\n`,
+      `星空マップ＋似顔絵（US$69）について問い合わせです。\n\nサイトで作った星空マップの設定：\n${shareLink()}\n\n記念するもの：${occ()[1]}\nサイズ：${FMTS.find((f) => f[0] === S.fmt)[1]}\n\nふたりの写真（顔がはっきり写った正面の写真を各 1〜2 枚）を添付します。\n希望の納期：\nそのほか：\n`);
     return `mailto:${MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
   }
   $$("[data-sm-quote]").forEach((a) => on(a, "click", () => { a.href = quoteHref(); }));
@@ -652,6 +681,6 @@
 
   syncUI();
   render();
-  Promise.all([skyReady, fontsFor(titleNow())]).then(render);
+  Promise.all([skyReady, figReady, fontsFor(titleNow())]).then(render);
   if (fromLink) { touch(); }
 })();

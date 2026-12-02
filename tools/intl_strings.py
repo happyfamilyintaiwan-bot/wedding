@@ -15,7 +15,7 @@ S["en"] = dict(
     title="Illustrated Wedding Invitation & Couple Portrait | Custom Digital Wedding Website | Knitting Hiyori",
     desc="Hand-drawn full-body couple portrait turned into a mobile wedding invitation website with RSVP, map, countdown and dress code. US${bundle}, 100% digital, worldwide. Pay by Wise or PayPal.",
     og_title="Illustrated Wedding Invitation & Couple Portrait",
-    site="Illustrated Wedding", nav=["Prices", "Invitations", "Payment", "FAQ"], nav_cta="Get a quote", nav_tool='<a href="/en/seating/" data-cta="seat_nav" data-cta-type="wedding">Seating planner</a>',  # 座位小工具英文版（2026-12-02）
+    site="Illustrated Wedding", nav=["Prices", "Invitations", "Payment", "FAQ"], nav_cta="Get a quote", nav_tool='<a href="/en/seating/" data-cta="seat_nav" data-cta-type="wedding">Seating planner</a><a href="/en/star-map/" data-cta="star_nav" data-cta-type="wedding">Star map</a>',  # 座位小工具英文版、星空圖（2026-12-02）
     vert="Couple portrait · Web invitation",
     h1="Your love story, <b>hand-drawn</b>,<br>turned into a wedding invitation website",
     lead="We draw a full-body color portrait of the two of you, then build it into a mobile wedding invitation your guests open with one tap. Every couple is welcome.",
@@ -88,7 +88,7 @@ S["ja"] = dict(
     title="似顔絵ウェディング招待状｜ふたりの似顔絵とWeb招待状をオーダー｜Knitting Hiyori",
     desc="ふたりの全身カラー似顔絵を描いて、スマホで開くWeb招待状に。出欠フォーム、地図、カウントダウン、ドレスコード付き。似顔絵＋Web招待状でUS${bundle}。すべてデータ納品、海外からもOK。Wise・PayPalでお支払い。",
     og_title="似顔絵ウェディング招待状とふたりの似顔絵",
-    site="似顔絵ウェディング", nav=["料金", "招待状", "お支払い", "よくある質問"], nav_cta="見積もり",
+    site="似顔絵ウェディング", nav=["料金", "招待状", "お支払い", "よくある質問"], nav_cta="見積もり", nav_tool='<a href="/ja/seating/" data-cta="seat_nav" data-cta-type="wedding">席次表ツール</a><a href="/ja/star-map/" data-cta="star_nav" data-cta-type="wedding">星空マップ</a>',  # 座位小工具日文版、星空圖（2026-12-02）
     vert="似顔絵・Web招待状",
     h1="ふたりを<b>似顔絵</b>に描いて、<br>Web招待状に仕立てます",
     lead="おふたりの全身カラー似顔絵を描き、ゲストがスマホでワンタップで開けるWeb招待状にします。どんなカップルも大歓迎です。",
