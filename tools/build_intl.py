@@ -204,7 +204,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{{cookie_doma
 <header class="top">
   <div class="wrap">
     <a class="kh-brand" href="{url}" data-google-vignette="false" data-cta="brand_hub" data-cta-type="wedding"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt="">Knitting Hiyori<span class="site"> · {t['site']}</span></a>
-    <nav class="nav" aria-label="{t['lang_label']}"><a href="#menu">{t['nav'][0]}</a><a href="#web">{t['nav'][1]}</a><a href="#pay">{t['nav'][2]}</a><a href="#faq">{t['nav'][3]}</a><span class="langs">{langs}</span><a class="pill" href="#quote" data-cta="hero_quote" data-cta-type="wedding">{t['nav_cta']} <span class="arr">→</span></a></nav>
+    <nav class="nav" aria-label="{t['lang_label']}"><a href="#menu">{t['nav'][0]}</a><a href="#web">{t['nav'][1]}</a><a href="#pay">{t['nav'][2]}</a><a href="#faq">{t['nav'][3]}</a>{t.get('nav_tool', '')}<span class="langs">{langs}</span><a class="pill" href="#quote" data-cta="hero_quote" data-cta-type="wedding">{t['nav_cta']} <span class="arr">→</span></a></nav>
   </div>
 </header>
 

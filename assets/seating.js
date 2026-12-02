@@ -4,13 +4,20 @@
 (() => {
   "use strict";
   const KEY = "hy-seating:v1";
-  const URL_SELF = "https://wedding.knittinghiyori.com/seating/";
-  const CREDIT = "由編織日和・婚禮座位小工具製作 " + URL_SELF;
+  /* 英文版（/en/seating/，2026-12-02）：同一支程式，看 <html lang> 切換文字。資料裡的關係一律存「男方／女方／共同」、主桌存「主桌」，只有顯示時翻譯 */
+  const EN = /^en/i.test(document.documentElement.lang);
+  const L = (zh, en) => (EN ? en : zh);
+  const URL_SELF = "https://wedding.knittinghiyori.com" + L("/seating/", "/en/seating/");
+  const CREDIT = L("由編織日和・婚禮座位小工具製作 ", "Made with Knitting Hiyori Wedding Seating Planner ") + URL_SELF;
+  const SIDE_EN = { "男方": "Groom", "女方": "Bride", "共同": "Both" };
+  const sideTxt = (s) => (EN ? SIDE_EN[s] || s : s);
+  const normSide = (v) => { const s = String(v || "").trim(); return /^(男|groom)/i.test(s) ? "男方" : /^(女|bride)/i.test(s) ? "女方" : /^(共同|both|mutual|shared)/i.test(s) ? "共同" : s; };
+  const noDiet = (d) => !d || /^(葷|regular|standard|none|no)$/i.test(String(d).trim());
   const DBG = /[?]hy_debug=1/.test(location.search);
   const $ = (s, r) => (r || document).querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[<>"']/g, (c) => ({ "<": "\x26lt;", ">": "\x26gt;", '"': "\x26quot;", "'": "\x26#39;" }[c])).replace(/\x26(?!lt;|gt;|quot;|#39;)/g, "\x26amp;");
   const uid = (() => { let n = 0; return (p) => p + Date.now().toString(36) + (n++).toString(36); })();
-  const collator = new Intl.Collator("zh-Hant-TW-u-co-stroke");
+  const collator = new Intl.Collator(EN ? "en" : "zh-Hant-TW-u-co-stroke");
 
   /* ── GA4：只送固定代碼與數字，不送名字（core §3-1 第 4 條） ── */
   let started = false, resulted = false;
@@ -30,7 +37,13 @@
   function save() { if (S.demo) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 私密瀏覽等情況存不了，工具照常可用 */ } }
 
   /* 範例名單：第一次來（沒有存過名單）先看排好的樣子；不存、不算 tool_result；上傳或手動加就換掉 */
-  const DEMO = [
+  const DEMO = EN ? [
+    ["Groom's parents", 2, "男方", "Family", "主桌"], ["Grandma Rose", 1, "男方", "Family", "主桌"], ["Bride's parents", 2, "女方", "Family", "主桌", "", "", 0, "Vegetarian"], ["Grandpa & Grandma Lee", 2, "女方", "Family", "主桌"],
+    ["Uncle Mike's family", 4, "男方", "Relatives"], ["Aunt Susan's family", 3, "男方", "Relatives", "", "", "", 1], ["Jake", 1, "男方", "College friends"], ["Ryan + girlfriend", 2, "男方", "College friends"], ["Tom", 1, "男方", "College friends"],
+    ["Mr. Davis", 1, "男方", "Coworkers"], ["Emily", 1, "男方", "Coworkers"], ["Kevin", 1, "男方", "Coworkers"],
+    ["Uncle Dan's family", 4, "女方", "Relatives", "", "", "", 1], ["Aunt Kate + Paul", 2, "女方", "Relatives"], ["Sophie", 1, "女方", "College friends", "", "", "", 0, "Vegetarian"], ["Chloe + boyfriend", 2, "女方", "College friends", "", "", "Megan"], ["Megan", 1, "女方", "College friends"],
+    ["Hannah", 1, "女方", "Old job"], ["Grace", 1, "女方", "Old job"], ["Lily + husband", 2, "女方", "Old job"], ["Alex", 1, "共同", "Grad school"], ["Sam", 1, "共同", "Grad school"],
+  ] : [
     ["新郎爸媽", 2, "男方", "家人", "主桌"], ["新郎奶奶", 1, "男方", "家人", "主桌"], ["新娘爸媽", 2, "女方", "家人", "主桌", "", "", 0, "素"], ["外公外婆", 2, "女方", "家人", "主桌"],
     ["大伯一家", 4, "男方", "親戚"], ["姑姑一家", 3, "男方", "親戚", "", "", "", 1], ["阿翔", 1, "男方", "大學同學"], ["小凱＋女友", 2, "男方", "大學同學"], ["志明", 1, "男方", "大學同學"],
     ["王經理", 1, "男方", "公司同事"], ["佳玲", 1, "男方", "公司同事"], ["俊豪", 1, "男方", "公司同事"],
@@ -46,7 +59,7 @@
 
   const total = (gs) => (gs || S.guests).reduce((a, g) => a + g.n, 0);
   const tableOf = (id) => S.tables.find((t) => t.id === id);
-  const label = (t) => (t.no === "主桌" ? (t.name || "主桌") : "第 " + t.no + " 桌" + (t.name ? "・" + t.name : ""));
+  const label = (t) => (t.no === "主桌" ? (t.name || L("主桌", "Head table")) : L("第 " + t.no + " 桌", "Table " + t.no) + (t.name ? L("・", " · ") + t.name : ""));
   const inTable = (t) => S.guests.filter((g) => g.t === t.id);
   const nameKey = (s) => String(s || "").replace(/\s+/g, "").toLowerCase();
 
@@ -139,23 +152,23 @@
     const out = [];
     S.tables.forEach((t) => {
       const here = inTable(t), n = total(here);
-      if (n > t.seats) out.push(label(t) + " 坐了 " + n + " 位，超過 " + t.seats + " 個座位。");
+      if (n > t.seats) out.push(L(label(t) + " 坐了 " + n + " 位，超過 " + t.seats + " 個座位。", label(t) + " has " + n + " guests but only " + t.seats + " seats."));
       const seen = new Set();
       here.forEach((g) => here.forEach((h) => {
         const k = [g.id, h.id].sort().join("|");
-        if (g !== h && !seen.has(k) && (g.avoid.includes(nameKey(h.name)) || h.avoid.includes(nameKey(g.name)))) { seen.add(k); out.push(label(t) + "：" + g.name + " 和 " + h.name + " 標了不要同桌。"); }
+        if (g !== h && !seen.has(k) && (g.avoid.includes(nameKey(h.name)) || h.avoid.includes(nameKey(g.name)))) { seen.add(k); out.push(L(label(t) + "：" + g.name + " 和 " + h.name + " 標了不要同桌。", label(t) + ": " + g.name + " and " + h.name + " should not sit together.")); }
       }));
     });
     const wait = S.guests.filter((g) => !g.t);
-    if (wait.length && S.tables.length) out.push("還有 " + wait.length + " 組（" + total(wait) + " 位）沒排到桌，可以加桌或手動放。");
+    if (wait.length && S.tables.length) out.push(L("還有 " + wait.length + " 組（" + total(wait) + " 位）沒排到桌，可以加桌或手動放。", wait.length + " parties (" + total(wait) + " guests) are not seated yet. Add tables or place them by hand."));
     return out;
   }
 
   /* ── 讀 Excel／CSV ── */
   const ALIAS = {
-    name: ["姓名", "名字", "賓客", "賓客姓名", "name", "guest"], n: ["人數", "位數", "人", "count", "guests"], side: ["關係", "男女方", "side"],
-    group: ["群組", "分組", "group"], fix: ["指定桌", "指定桌號", "fixedtable"], seat: ["排到的桌", "座位桌", "table"], tog: ["要同桌", "together"],
-    avoid: ["不要同桌", "avoid"], kids: ["兒童椅", "kids"], diet: ["飲食", "素食", "diet"], note: ["備註", "note"],
+    name: ["姓名", "名字", "賓客", "賓客姓名", "name", "guest", "guestname"], n: ["人數", "位數", "人", "count", "guests", "people", "partysize"], side: ["關係", "男女方", "side"],
+    group: ["群組", "分組", "group"], fix: ["指定桌", "指定桌號", "fixedtable"], seat: ["排到的桌", "座位桌", "table", "assignedtable"], tog: ["要同桌", "together", "sitwith"],
+    avoid: ["不要同桌", "avoid", "dontsitwith"], kids: ["兒童椅", "kids", "highchairs", "highchair"], diet: ["飲食", "素食", "diet"], note: ["備註", "note", "notes"],
   };
   const norm = (h) => String(h || "").replace(/[（(].*?[)）]/g, "").replace(/[\s＊*]/g, "").toLowerCase();
   function headerMap(row) {
@@ -163,8 +176,9 @@
     row.forEach((h, i) => { const k = norm(h); Object.keys(ALIAS).forEach((f) => { if (m[f] == null && ALIAS[f].some((a) => norm(a) === k)) m[f] = i; }); });
     return m;
   }
-  const toNo = (v) => { const raw = String(v || "").trim(); if (/^主桌?$/.test(raw)) return "主桌"; const s = raw.replace(/^第\s*/, "").replace(/\s*桌$/, ""); return s ? (/^\d+$/.test(s) ? String(+s) : s) : ""; };
-  const splitNames = (v) => String(v || "").split(/[、,，;；\/／\n]+/).map(nameKey).filter(Boolean);
+  const toNo = (v) => { const raw = String(v || "").trim(); if (/^主桌?$|^(head|main)(\s*table)?$/i.test(raw)) return "主桌"; const s = raw.replace(/^第\s*/, "").replace(/\s*桌$/, "").replace(/^table\s*/i, ""); return s ? (/^\d+$/.test(s) ? String(+s) : s) : ""; };
+  const splitRaw = (v) => String(v || "").split(/[、,，;；\/／\n]+/).map((x) => x.trim()).filter(Boolean);
+  const splitNames = (v) => splitRaw(v).map(nameKey).filter(Boolean);
 
   function readRows(sheets) {
     const rep = { errors: [], warns: [], guests: [], tables: null };
@@ -173,48 +187,48 @@
     const tryFind = (rows) => { for (let i = 0; i < Math.min(rows.length, 6); i++) { const m = headerMap(rows[i]); if (m.name != null) return [i, m]; } return [-1, null]; };
     if (gName) [head, map] = tryFind(sheets[gName]);
     if (head < 0) for (const n of names) { [head, map] = tryFind(sheets[n]); if (head >= 0) { gName = n; break; } }
-    if (head < 0) { rep.errors.push("找不到「姓名」欄。請用範本，第一列的欄位名稱不要改。"); return rep; }
+    if (head < 0) { rep.errors.push(L("找不到「姓名」欄。請用範本，第一列的欄位名稱不要改。", "Could not find the \"Name\" column. Please use the template and keep the headers in the first row.")); return rep; }
     const seen = {};
     sheets[gName].slice(head + 1).forEach((r, i) => {
       const row = head + i + 2, get = (f) => (map[f] == null ? "" : String(r[map[f]] == null ? "" : r[map[f]]).trim());
       const name = get("name");
-      if (!name || /^範例[：:]/.test(name) || /^[＝=]/.test(name)) return;
-      const nRaw = get("n").replace(/[位人]$/, "");
+      if (!name || /^範例[：:]|^example\s*[:：]/i.test(name) || /^[＝=]/.test(name)) return;
+      const nRaw = get("n").replace(/[位人]$|\s*(guests?|people|pax)$/i, "");
       let n = 1;
-      if (nRaw) { if (!/^\d+(\.0+)?$/.test(nRaw)) { rep.errors.push("第 " + row + " 列（" + name + "）：人數「" + nRaw + "」不是數字。"); return; } n = Math.round(+nRaw); }
-      if (n < 1) { rep.errors.push("第 " + row + " 列（" + name + "）：人數要 1 以上。"); return; }
+      if (nRaw) { if (!/^\d+(\.0+)?$/.test(nRaw)) { rep.errors.push(L("第 " + row + " 列（" + name + "）：人數「" + nRaw + "」不是數字。", "Row " + row + " (" + name + "): count \"" + nRaw + "\" is not a number.")); return; } n = Math.round(+nRaw); }
+      if (n < 1) { rep.errors.push(L("第 " + row + " 列（" + name + "）：人數要 1 以上。", "Row " + row + " (" + name + "): count must be 1 or more.")); return; }
       const kids = parseInt(get("kids"), 10) || 0;
-      const g = { id: uid("g"), name, n, side: get("side"), group: get("group"), fix: toNo(get("fix")), seatNo: toNo(get("seat")), tog: get("tog"), avoid: splitNames(get("avoid")), kids, diet: get("diet"), note: get("note"), t: null };
+      const g = { id: uid("g"), name, n, side: normSide(get("side")), group: get("group"), fix: toNo(get("fix")), seatNo: toNo(get("seat")), tog: get("tog"), avoid: splitNames(get("avoid")), avoidRaw: splitRaw(get("avoid")), kids, diet: get("diet"), note: get("note"), t: null };
       const k = nameKey(name);
-      if (seen[k]) rep.warns.push("第 " + row + " 列：「" + name + "」和第 " + seen[k] + " 列重複了（兩筆都會匯入）。");
+      if (seen[k]) rep.warns.push(L("第 " + row + " 列：「" + name + "」和第 " + seen[k] + " 列重複了（兩筆都會匯入）。", "Row " + row + ": \"" + name + "\" also appears in row " + seen[k] + " (both will be imported)."));
       else seen[k] = row;
       rep.guests.push(g);
     });
     const all = new Set(rep.guests.map((g) => nameKey(g.name)));
-    rep.guests.forEach((g) => g.avoid.forEach((a) => { if (!all.has(a)) rep.warns.push("「" + g.name + "」的不要同桌寫了「" + a + "」，名單裡找不到這個名字。"); }));
-    const tName = names.find((n) => /桌次/.test(n));
+    rep.guests.forEach((g) => g.avoidRaw.splice(0).forEach((a) => { if (!all.has(nameKey(a))) rep.warns.push(L("「" + g.name + "」的不要同桌寫了「" + a + "」，名單裡找不到這個名字。", "\"" + g.name + "\" has \"" + a + "\" under Avoid, but that name is not on the list.")); }));
+    const tName = names.find((n) => /桌次|^tables?$/i.test(n));
     if (tName) {
       const rows = sheets[tName];
       let h = -1, m = {};
-      for (let i = 0; i < Math.min(rows.length, 4); i++) { const r = rows[i].map(norm); if (r.includes("桌號")) { h = i; m = { no: r.indexOf("桌號"), name: r.indexOf("桌名"), seats: r.indexOf("座位數") }; break; } }
+      for (let i = 0; i < Math.min(rows.length, 4); i++) { const r = rows[i].map(norm), at = (...a) => r.findIndex((x) => a.includes(x)); if (at("桌號", "tableno", "table") >= 0) { h = i; m = { no: at("桌號", "tableno", "table"), name: at("桌名", "tablename", "name"), seats: at("座位數", "seats") }; break; } }
       if (h >= 0) {
         const ts = [];
         rows.slice(h + 1).forEach((r, i) => {
-          const no = toNo(r[m.no]); if (!no || /^[（(]|^範例/.test(no)) return;
+          const no = toNo(r[m.no]); if (!no || /^[（(]|^範例|^example/i.test(no)) return;
           const seats = parseInt(r[m.seats], 10);
-          if (!(seats > 0)) { rep.warns.push("桌次設定第 " + (h + i + 2) + " 列：座位數空白，先用每桌 " + S.seats + " 位。"); }
+          if (!(seats > 0)) { rep.warns.push(L("桌次設定第 " + (h + i + 2) + " 列：座位數空白，先用每桌 " + S.seats + " 位。", "Tables row " + (h + i + 2) + ": seats is blank, using " + S.seats + " per table.")); }
           ts.push({ id: uid("t"), no, name: m.name >= 0 ? String(r[m.name] || "").trim() : "", seats: seats > 0 ? seats : S.seats });
         });
         if (ts.length) rep.tables = ts;
       }
     }
-    if (!rep.guests.length) rep.errors.push("名單裡沒有客人（灰色的範例列會自動略過）。");
+    if (!rep.guests.length) rep.errors.push(L("名單裡沒有客人（灰色的範例列會自動略過）。", "No guests found (the grey example rows are skipped)."));
     const seats = (rep.tables || []).reduce((a, t) => a + t.seats, 0), n = total(rep.guests);
     if (rep.tables && n > seats) {
       const each = (rep.tables.find((t) => t.no !== "主桌") || { seats: S.seats }).seats;
       let last = Math.max(0, ...rep.tables.map((t) => parseInt(t.no, 10) || 0)), add = 0, have = seats;
       while (have < n * 1.1) { last++; add++; have += each; rep.tables.push({ id: uid("t"), no: String(last), name: "", seats: each }); }
-      rep.warns.push("共 " + n + " 位，桌次設定只有 " + seats + " 個座位，已自動加 " + add + " 桌（每桌 " + each + " 位），可以在第 2 步調整。");
+      rep.warns.push(L("共 " + n + " 位，桌次設定只有 " + seats + " 個座位，已自動加 " + add + " 桌（每桌 " + each + " 位），可以在第 2 步調整。", n + " guests but only " + seats + " seats in Tables, so " + add + " tables (" + each + " seats each) were added. You can change this in step 2."));
     }
     return rep;
   }
@@ -352,43 +366,44 @@
 
   let avoiders = new Set();
   function chip(g) {
-    const tags = (avoiders.has(g.id) ? '<i class="no" title="有不要同桌的人">🚫</i>' : "") + (g.diet && g.diet !== "葷" ? '<i title="飲食">' + esc(g.diet) + "</i>" : "") + (g.kids ? '<i title="兒童椅">童椅' + g.kids + "</i>" : "");
-    return '<button type="button" class="seat-chip' + (picked === g.id ? " on" : "") + (g.side === "女方" ? " f" : g.side === "男方" ? " m" : "") + '" draggable="true" data-g="' + g.id + '" title="' + esc([g.name, g.side, g.group, g.note].filter(Boolean).join("・")) + '"><span class="nm">' + esc(g.name) + "</span>" + (g.n > 1 ? " <b>×" + g.n + "</b>" : "") + tags + "</button>";
+    const tags = (avoiders.has(g.id) ? '<i class="no" title="' + L("有不要同桌的人", "Has someone to avoid") + '">🚫</i>' : "") + (!noDiet(g.diet) ? '<i title="' + L("飲食", "Diet") + '">' + esc(g.diet) + "</i>" : "") + (g.kids ? '<i title="' + L("兒童椅", "High chairs") + '">' + L("童椅", "Chair ") + g.kids + "</i>" : "");
+    return '<button type="button" class="seat-chip' + (picked === g.id ? " on" : "") + (g.side === "女方" ? " f" : g.side === "男方" ? " m" : "") + '" draggable="true" data-g="' + g.id + '" title="' + esc([g.name, sideTxt(g.side), g.group, g.note].filter(Boolean).join("・")) + '"><span class="nm">' + esc(g.name) + "</span>" + (g.n > 1 ? " <b>×" + g.n + "</b>" : "") + tags + "</button>";
   }
 
   function renderGuests() {
     const gs = S.guests;
     el.demo.hidden = !S.demo;
-    if (!gs.length) { el.guests.innerHTML = '<p class="seat-empty">還沒有名單。下載範本填好上傳，或在上面手動加一組。</p>'; return; }
+    if (!gs.length) { el.guests.innerHTML = '<p class="seat-empty">' + L("還沒有名單。下載範本填好上傳，或在上面手動加一組。", "No guests yet. Fill in the template and upload it, or add a party above.") + "</p>"; return; }
     const by = (s) => total(gs.filter((g) => (g.side || "") === s));
-    const sum = "共 " + gs.length + " 組、<b>" + total() + "</b> 位" + ["男方", "女方", "共同"].filter((s) => by(s)).map((s) => "｜" + s + " " + by(s)).join("") + (by("") ? "｜未分 " + by("") : "");
+    const sum = L("共 " + gs.length + " 組、<b>" + total() + "</b> 位", gs.length + " parties, <b>" + total() + "</b> guests") + ["男方", "女方", "共同"].filter((s) => by(s)).map((s) => L("｜", " | ") + sideTxt(s) + " " + by(s)).join("") + (by("") ? L("｜未分 ", " | No side ") + by("") : "");
     const wasOpen = !!(el.guests.querySelector(".seat-list") || {}).open;
-    el.guests.innerHTML = '<p class="seat-sum">' + sum + '</p><details class="seat-list"' + (wasOpen ? " open" : "") + '><summary>看完整名單</summary><div class="seat-tbl"><table><thead><tr><th>姓名</th><th>人數</th><th>關係</th><th>群組</th><th>刪除</th></tr></thead><tbody>' +
-      gs.map((g) => "<tr><td>" + esc(g.name) + "</td><td>" + g.n + "</td><td>" + esc(g.side) + "</td><td>" + esc(g.group) + '</td><td><button type="button" class="seat-x" data-del="' + g.id + '" aria-label="刪除 ' + esc(g.name) + '">✕ 刪除</button></td></tr>').join("") + "</tbody></table></div></details>";
+    el.guests.innerHTML = '<p class="seat-sum">' + sum + '</p><details class="seat-list"' + (wasOpen ? " open" : "") + '><summary>' + L("看完整名單", "See full list") + '</summary><div class="seat-tbl"><table><thead><tr>' + L(["姓名", "人數", "關係", "群組", "刪除"], ["Name", "Count", "Side", "Group", "Delete"]).map((x) => "<th>" + x + "</th>").join("") + "</tr></thead><tbody>" +
+      gs.map((g) => "<tr><td>" + esc(g.name) + "</td><td>" + g.n + "</td><td>" + esc(sideTxt(g.side)) + "</td><td>" + esc(g.group) + '</td><td><button type="button" class="seat-x" data-del="' + g.id + '" aria-label="' + L("刪除 ", "Delete ") + esc(g.name) + '">' + L("✕ 刪除", "✕ Delete") + "</button></td></tr>").join("") + "</tbody></table></div></details>";
   }
 
   function renderBoard() {
     el.seats.value = S.seats; el.main.checked = S.main; el.mainSeats.value = S.mainSeats; el.mainSeats.disabled = !S.main;
     el.count.value = S.tables.filter((t) => t.no !== "主桌").length || suggest();
-    $("#s-suggest").textContent = S.guests.length ? "（" + total() + " 位，建議 " + suggest() + " 桌）" : "";
+    $("#s-suggest").textContent = S.guests.length ? L("（" + total() + " 位，建議 " + suggest() + " 桌）", "(" + total() + " guests, we suggest " + suggest() + " tables)") : "";
     const wait = S.guests.filter((g) => !g.t || !tableOf(g.t));
-    el.pool.innerHTML = '<div class="seat-pool-h">還沒排（' + total(wait) + " 位）</div>" + (wait.length ? wait.map(chip).join("") : '<span class="seat-empty">全部排好了 ✓</span>');
+    el.pool.innerHTML = '<div class="seat-pool-h">' + L("還沒排（" + total(wait) + " 位）", "Not seated (" + total(wait) + ")") + "</div>" + (wait.length ? wait.map(chip).join("") : '<span class="seat-empty">' + L("全部排好了 ✓", "Everyone is seated ✓") + "</span>");
     el.board.innerHTML = S.tables.map((t) => {
       const here = inTable(t), n = total(here), over = n > t.seats;
-      return '<div class="seat-table' + (over ? " over" : "") + (t.no === "主桌" ? " main" : "") + '" data-t="' + t.id + '"><div class="seat-table-h"><b>' + esc(label(t)) + '</b><span>' + n + "／" + t.seats + "</span></div>" + here.map(chip).join("") + "</div>";
-    }).join("") || '<p class="seat-empty">先在第 2 步設定桌數。</p>';
+      return '<div class="seat-table' + (over ? " over" : "") + (t.no === "主桌" ? " main" : "") + '" data-t="' + t.id + '"><div class="seat-table-h"><b>' + esc(label(t)) + '</b><span>' + n + L("／", " / ") + t.seats + "</span></div>" + here.map(chip).join("") + "</div>";
+    }).join("") || '<p class="seat-empty">' + L("先在第 2 步設定桌數。", "Set the number of tables in step 2 first.") + "</p>";
     const ws = warnings();
     el.warn.innerHTML = ws.length ? "<ul>" + ws.map((w) => "<li>" + esc(w) + "</li>").join("") + "</ul>" : "";
-    el.hint.textContent = picked ? "已選「" + (S.guests.find((g) => g.id === picked) || {}).name + "」，點要去的桌子（點「還沒排」可以拿下來）。" : "點一下名字，再點要去的桌子；電腦可以直接拖拉。";
+    const pn = (S.guests.find((g) => g.id === picked) || {}).name;
+    el.hint.textContent = picked ? L("已選「" + pn + "」，點要去的桌子（點「還沒排」可以拿下來）。", "\"" + pn + "\" selected. Tap a table to move them (tap \"Not seated\" to take them off).") : L("點一下名字，再點要去的桌子；電腦可以直接拖拉。", "Tap a name, then tap a table. On a computer you can drag and drop.");
     $("#s-export").classList.toggle("off", !S.guests.length);
   }
   function renderAvoid() {
     const ps = pairs(), opts = S.guests.slice().sort((a, b) => collator.compare(a.name, b.name)).map((g) => '<option value="' + g.id + '">' + esc(g.name) + "</option>").join("");
     const keepA = el.avoidA.value, keepB = el.avoidB.value;
-    el.avoidA.innerHTML = '<option value="">選一位</option>' + opts; el.avoidB.innerHTML = '<option value="">選另一位</option>' + opts;
+    el.avoidA.innerHTML = '<option value="">' + L("選一位", "Pick a guest") + "</option>" + opts; el.avoidB.innerHTML = '<option value="">' + L("選另一位", "Pick another") + "</option>" + opts;
     el.avoidA.value = keepA; el.avoidB.value = keepB;
-    el.avoidN.textContent = ps.length ? "（" + ps.length + " 組）" : "";
-    el.avoidList.innerHTML = ps.length ? ps.map((p, i) => "<li><span>" + esc(p.a.name) + " ✕ " + (p.b ? esc(p.b.name) : esc(p.raw) + "（名單裡找不到）") + '</span><button type="button" class="seat-x" data-unpair="' + i + '" aria-label="取消這組">✕ 取消</button></li>').join("") : '<li class="seat-empty">還沒有設定。例：前任、吵過架的親戚、不熟的兩家長輩。</li>';
+    el.avoidN.textContent = ps.length ? L("（" + ps.length + " 組）", "(" + ps.length + ")") : "";
+    el.avoidList.innerHTML = ps.length ? ps.map((p, i) => "<li><span>" + esc(p.a.name) + " ✕ " + (p.b ? esc(p.b.name) : esc(p.raw) + L("（名單裡找不到）", " (not on the list)")) + '</span><button type="button" class="seat-x" data-unpair="' + i + '" aria-label="' + L("取消這組", "Remove this pair") + '">' + L("✕ 取消", "✕ Remove") + "</button></li>").join("") : '<li class="seat-empty">' + L("還沒有設定。例：前任、吵過架的親戚、不熟的兩家長輩。", "Nothing yet. For example: exes, relatives who are not on speaking terms.") + "</li>";
   }
   function renderBoardAll() { avoiders = new Set(); pairs().forEach((p) => { avoiders.add(p.a.id); if (p.b) avoiders.add(p.b.id); }); renderBoard(); }
   function render() { renderGuests(); renderAvoid(); renderBoardAll(); }
@@ -401,11 +416,11 @@
   }
 
   function doAuto() {
-    if (!S.guests.length) { toast("先放名單喔"); return; }
+    if (!S.guests.length) { toast(L("先放名單喔", "Add your guest list first")); return; }
     if (!S.tables.length) { buildTables(suggest(), S.seats, S.main, S.mainSeats); }
     autoSeat(); render();
     if (!resulted && !S.demo) { resulted = true; track("tool_result", { item_count: S.tables.length }); }
-    toast("排好了，可以再拖拉微調");
+    toast(L("排好了，可以再拖拉微調", "Done! Move guests around to fine-tune"));
   }
 
   function move(gid, tid) {
@@ -417,19 +432,19 @@
   async function onFile(file) {
     if (!file) return;
     touch();
-    el.report.hidden = false; el.report.innerHTML = "<p>讀取中⋯⋯</p>";
+    el.report.hidden = false; el.report.innerHTML = "<p>" + L("讀取中⋯⋯", "Reading…") + "</p>";
     let rep;
     try { rep = readRows(await readFile(file)); }
     catch (e) {
-      const why = e.message === "big" ? "檔案超過 2 MB，請確認是不是選錯檔案。" : e.message === "old" ? "這個瀏覽器太舊，讀不了 Excel。請更新瀏覽器，或把檔案另存成 CSV 再上傳。" : "讀不了這個檔案。請上傳 .xlsx 或 .csv（Numbers、Google 試算表都可以匯出成這兩種）。";
+      const why = e.message === "big" ? L("檔案超過 2 MB，請確認是不是選錯檔案。", "The file is over 2 MB. Please check you picked the right file.") : e.message === "old" ? L("這個瀏覽器太舊，讀不了 Excel。請更新瀏覽器，或把檔案另存成 CSV 再上傳。", "This browser is too old to read Excel files. Please update it, or save the file as CSV and upload that.") : L("讀不了這個檔案。請上傳 .xlsx 或 .csv（Numbers、Google 試算表都可以匯出成這兩種）。", "Could not read this file. Please upload .xlsx or .csv (Numbers and Google Sheets can export both).");
       el.report.innerHTML = '<div class="seat-rep err"><b>❌ ' + why + "</b></div>"; track("seat_import", { result: "error", item_count: 0 }); return;
     }
     const n = total(rep.guests);
     let h = '<div class="seat-rep' + (rep.errors.length ? " err" : "") + '">';
-    if (rep.errors.length) h += "<b>❌ 有 " + rep.errors.length + " 個地方要先在 Excel 改好，再重新上傳：</b><ul>" + rep.errors.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>";
-    else h += "<b>✓ 讀到 " + rep.guests.length + " 組、" + n + " 位" + (rep.tables ? "，桌次 " + rep.tables.length + " 桌" : "") + "</b>";
-    if (rep.warns.length) h += '<p class="seat-rep-w">⚠️ 提醒（可以照樣匯入）：</p><ul>' + rep.warns.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>";
-    if (!rep.errors.length) h += '<div class="seat-acts">' + (S.guests.length && !S.demo ? '<button type="button" class="pill" data-imp="replace">取代目前名單</button><button type="button" class="pill ghost" data-imp="append">加在目前名單後面</button>' : '<button type="button" class="pill" data-imp="replace">匯入並自動排桌 <span class="arr">→</span></button>') + "</div>";
+    if (rep.errors.length) h += "<b>❌ " + L("有 " + rep.errors.length + " 個地方要先在 Excel 改好，再重新上傳：", rep.errors.length + " thing(s) to fix in the spreadsheet before uploading again:") + "</b><ul>" + rep.errors.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>";
+    else h += "<b>✓ " + L("讀到 " + rep.guests.length + " 組、" + n + " 位" + (rep.tables ? "，桌次 " + rep.tables.length + " 桌" : ""), "Found " + rep.guests.length + " parties, " + n + " guests" + (rep.tables ? ", " + rep.tables.length + " tables" : "")) + "</b>";
+    if (rep.warns.length) h += '<p class="seat-rep-w">⚠️ ' + L("提醒（可以照樣匯入）：", "Heads-up (you can still import):") + "</p><ul>" + rep.warns.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>";
+    if (!rep.errors.length) h += '<div class="seat-acts">' + (S.guests.length && !S.demo ? '<button type="button" class="pill" data-imp="replace">' + L("取代目前名單", "Replace current list") + '</button><button type="button" class="pill ghost" data-imp="append">' + L("加在目前名單後面", "Add to current list") + "</button>" : '<button type="button" class="pill" data-imp="replace">' + L("匯入並自動排桌", "Import and auto-seat") + ' <span class="arr">→</span></button>') + "</div>";
     el.report.innerHTML = h + "</div>";
     el.report.onclick = (e) => {
       const b = e.target.closest("[data-imp]"); if (!b) return;
@@ -452,54 +467,55 @@
     const byNo = {}; S.tables.forEach((t) => { byNo[t.no] = t; });
     const placed = rep.guests.filter((g) => g.seatNo && byNo[g.seatNo]);
     placed.forEach((g) => { g.t = byNo[g.seatNo].id; });
-    rep.guests.forEach((g) => { delete g.seatNo; });
-    if (placed.length) { save(); render(); toast("已照檔案裡的桌號放好" + (skipped ? "，同名的 " + skipped + " 組沒有重複加入" : "")); }
-    else { doAuto(); if (skipped) toast("排好了；同名的 " + skipped + " 組沒有重複加入"); }
+    rep.guests.forEach((g) => { delete g.seatNo; delete g.avoidRaw; });
+    if (placed.length) { save(); render(); toast(L("已照檔案裡的桌號放好" + (skipped ? "，同名的 " + skipped + " 組沒有重複加入" : ""), "Seated by the tables in your file" + (skipped ? "; " + skipped + " duplicate name(s) skipped" : ""))); }
+    else { doAuto(); if (skipped) toast(L("排好了；同名的 " + skipped + " 組沒有重複加入", "Done; " + skipped + " duplicate name(s) skipped")); }
     $("#s-board-card").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   /* 匯出 */
-  function seatName(g) { const t = g.t ? tableOf(g.t) : null; return t ? (t.no === "主桌" ? "主桌" : t.no) : ""; }
+  function seatName(g) { const t = g.t ? tableOf(g.t) : null; return t ? (t.no === "主桌" ? L("主桌", "Head table") : t.no) : ""; }
   function tableRows() {
     return S.tables.map((t) => {
-      const here = inTable(t), veg = here.filter((g) => g.diet && g.diet !== "葷"), kids = here.reduce((a, g) => a + (g.kids || 0), 0);
-      return { t, here, n: total(here), extra: [veg.length ? veg.map((g) => g.diet + (g.n > 1 ? "（" + g.name + "）" : "")).join("、") : "", kids ? "兒童椅 " + kids : ""].filter(Boolean).join("；") };
+      const here = inTable(t), veg = here.filter((g) => !noDiet(g.diet)), kids = here.reduce((a, g) => a + (g.kids || 0), 0);
+      return { t, here, n: total(here), extra: [veg.length ? veg.map((g) => g.diet + (g.n > 1 ? L("（" + g.name + "）", " (" + g.name + ")") : "")).join(L("、", ", ")) : "", kids ? L("兒童椅 ", "High chairs ") + kids : ""].filter(Boolean).join(L("；", "; ")) };
     });
   }
   function exportXlsx() {
     const T = tableRows(), stamp = new Date().toISOString().slice(0, 10);
-    const result = [["桌", "桌名", "人數", "座位數", "飲食與兒童椅", "賓客"]].concat(T.map((r) => [label(r.t), r.t.name, r.n, r.t.seats, r.extra, r.here.map((g) => g.name + (g.n > 1 ? "×" + g.n : "")).join("、")]));
+    const SEP = L("、", ", "), WAIT = L("還沒排", "Not seated"), fixTxt = (v) => (v === "主桌" ? L("主桌", "Head table") : v);
+    const result = [L(["桌", "桌名", "人數", "座位數", "飲食與兒童椅", "賓客"], ["Table", "Table name", "Guests", "Seats", "Diet & high chairs", "Who"])].concat(T.map((r) => [label(r.t), r.t.name, r.n, r.t.seats, r.extra, r.here.map((g) => g.name + (g.n > 1 ? "×" + g.n : "")).join(SEP)]));
     const wait = S.guests.filter((g) => !g.t);
-    if (wait.length) result.push(["還沒排", "", total(wait), "", "", wait.map((g) => g.name).join("、")]);
+    if (wait.length) result.push([WAIT, "", total(wait), "", "", wait.map((g) => g.name).join(SEP)]);
     result.push([], [CREDIT]);
-    const index = [["姓名", "人數", "桌"]].concat(S.guests.slice().sort((a, b) => collator.compare(a.name, b.name)).map((g) => [g.name, g.n, g.t ? label(tableOf(g.t)) : "還沒排"]));
-    const guests = [["姓名", "人數", "關係", "群組", "指定桌", "要同桌", "不要同桌", "兒童椅", "飲食", "備註", "排到的桌"]].concat(S.guests.map((g) => [g.name, g.n, g.side, g.group, g.fix, g.tog, g.avoid.join("、"), g.kids || "", g.diet, g.note, seatName(g)]));
-    const tables = [["桌號", "桌名", "座位數"]].concat(S.tables.map((t) => [t.no === "主桌" ? "主桌" : +t.no || t.no, t.name, t.seats]));
+    const index = [L(["姓名", "人數", "桌"], ["Name", "Count", "Table"])].concat(S.guests.slice().sort((a, b) => collator.compare(a.name, b.name)).map((g) => [g.name, g.n, g.t ? label(tableOf(g.t)) : WAIT]));
+    const guests = [L(["姓名", "人數", "關係", "群組", "指定桌", "要同桌", "不要同桌", "兒童椅", "飲食", "備註", "排到的桌"], ["Name", "Count", "Side", "Group", "Fixed table", "Sit with", "Avoid", "High chairs", "Diet", "Notes", "Assigned table"])].concat(S.guests.map((g) => [g.name, g.n, sideTxt(g.side), g.group, fixTxt(g.fix), g.tog, g.avoid.map((k) => (S.guests.find((h) => nameKey(h.name) === k) || { name: k }).name).join(SEP), g.kids || "", g.diet, g.note, seatName(g)]));
+    const tables = [L(["桌號", "桌名", "座位數"], ["Table no", "Table name", "Seats"])].concat(S.tables.map((t) => [t.no === "主桌" ? L("主桌", "Head table") : +t.no || t.no, t.name, t.seats]));
     const blob = HYX.write([
-      { name: "座位結果", rows: result, widths: [14, 12, 7, 8, 22, 70] },
-      { name: "查座位（依姓名）", rows: index, widths: [22, 7, 16] },
-      { name: "賓客名單", rows: guests, widths: [22, 7, 9, 14, 9, 9, 18, 8, 9, 20, 10] },
-      { name: "桌次設定", rows: tables, widths: [8, 16, 8] },
+      { name: L("座位結果", "Seating chart"), rows: result, widths: [14, 12, 7, 8, 22, 70] },
+      { name: L("查座位（依姓名）", "Find your seat (A-Z)"), rows: index, widths: [22, 7, 16] },
+      { name: L("賓客名單", "Guest list"), rows: guests, widths: [22, 7, 9, 14, 11, 9, 18, 11, 11, 20, 14] },
+      { name: L("桌次設定", "Tables"), rows: tables, widths: [11, 16, 8] },
     ]);
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "wedding-seating-" + stamp + ".xlsx";
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
     track("export", { method: "xlsx" });
-    toast("已下載。下次可以直接上傳這份接著排");
+    toast(L("已下載。下次可以直接上傳這份接著排", "Downloaded. Upload this file next time to pick up where you left off"));
   }
   function plainText() {
     const T = tableRows();
-    return "婚禮座位表（" + S.tables.length + " 桌、" + total() + " 位）\n\n" + T.map((r) => label(r.t) + "：" + r.n + " 位" + (r.extra ? "（" + r.extra + "）" : "") + "\n" + r.here.map((g) => g.name + (g.n > 1 ? "×" + g.n : "")).join("、")).join("\n\n") + "\n\n" + CREDIT;
+    return L("婚禮座位表（" + S.tables.length + " 桌、" + total() + " 位）", "Wedding seating chart (" + S.tables.length + " tables, " + total() + " guests)") + "\n\n" + T.map((r) => label(r.t) + L("：" + r.n + " 位" + (r.extra ? "（" + r.extra + "）" : ""), ": " + r.n + " guests" + (r.extra ? " (" + r.extra + ")" : "")) + "\n" + r.here.map((g) => g.name + (g.n > 1 ? "×" + g.n : "")).join(L("、", ", "))).join("\n\n") + "\n\n" + CREDIT;
   }
   async function copyText() {
     const s = plainText();
     try { await navigator.clipboard.writeText(s); }
     catch (e) { const ta = document.createElement("textarea"); ta.value = s; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (x) { /* 不支援時就算了 */ } ta.remove(); }
-    track("export", { method: "copy_text" }); toast("已複製，可以貼給餐廳或家人");
+    track("export", { method: "copy_text" }); toast(L("已複製，可以貼給餐廳或家人", "Copied! Paste it to your venue or family"));
   }
   function printIt() {
     const T = tableRows();
-    el.print.innerHTML = '<h1>婚禮座位表</h1><p class="p-sum">' + S.tables.length + " 桌・" + total() + ' 位</p><div class="p-grid">' + T.map((r) => '<div class="p-t"><b>' + esc(label(r.t)) + "</b><small>" + r.n + "／" + r.t.seats + (r.extra ? "・" + esc(r.extra) : "") + "</small><ul>" + r.here.map((g) => "<li>" + esc(g.name) + (g.n > 1 ? " ×" + g.n : "") + "</li>").join("") + "</ul></div>").join("") + "</div>" +
-      '<h2>查座位（依姓名）</h2><ol class="p-idx">' + S.guests.slice().sort((a, b) => collator.compare(a.name, b.name)).map((g) => "<li><span>" + esc(g.name) + "</span><b>" + esc(g.t ? label(tableOf(g.t)) : "還沒排") + "</b></li>").join("") + '</ol><p class="p-credit">' + esc(CREDIT) + "</p>";
+    el.print.innerHTML = "<h1>" + L("婚禮座位表", "Wedding Seating Chart") + '</h1><p class="p-sum">' + L(S.tables.length + " 桌・" + total() + " 位", S.tables.length + " tables · " + total() + " guests") + '</p><div class="p-grid">' + T.map((r) => '<div class="p-t"><b>' + esc(label(r.t)) + "</b><small>" + r.n + L("／", " / ") + r.t.seats + (r.extra ? L("・", " · ") + esc(r.extra) : "") + "</small><ul>" + r.here.map((g) => "<li>" + esc(g.name) + (g.n > 1 ? " ×" + g.n : "") + "</li>").join("") + "</ul></div>").join("") + "</div>" +
+      "<h2>" + L("查座位（依姓名）", "Find your seat (A-Z)") + '</h2><ol class="p-idx">' + S.guests.slice().sort((a, b) => collator.compare(a.name, b.name)).map((g) => "<li><span>" + esc(g.name) + "</span><b>" + esc(g.t ? label(tableOf(g.t)) : L("還沒排", "Not seated")) + "</b></li>").join("") + '</ol><p class="p-credit">' + esc(CREDIT) + "</p>";
     track("export", { method: "print" });
     window.print();
   }
@@ -516,33 +532,33 @@
     if (S.demo) { leaveDemo(); buildTables(1, S.seats, S.main, S.mainSeats); }
     S.guests.push({ id: uid("g"), name, n: Math.max(1, parseInt(f.elements.n.value, 10) || 1), side: f.elements.side.value, group: f.elements.group.value.trim(), fix: "", tog: "", avoid: [], kids: 0, diet: "", note: "", t: null });
     f.elements.name.value = ""; f.elements.n.value = "1"; f.elements.name.focus();
-    save(); render(); toast("加好了，排桌時按「自動排桌」或手動放");
+    save(); render(); toast(L("加好了，排桌時按「自動排桌」或手動放", "Added. Click \"Auto-seat\" or place them by hand"));
   });
   el.guests.addEventListener("click", (e) => {
     const b = e.target.closest("[data-del]"); if (!b) return;
     const g = S.guests.find((x) => x.id === b.dataset.del); if (!g) return;
-    if (!confirm("確定要刪除「" + g.name + "」（" + g.n + " 位）嗎？\n刪除後要重新上傳或手動加回來。")) return;
-    S.guests = S.guests.filter((x) => x.id !== g.id); save(); render(); toast("已刪除「" + g.name + "」");
+    if (!confirm(L("確定要刪除「" + g.name + "」（" + g.n + " 位）嗎？\n刪除後要重新上傳或手動加回來。", "Delete \"" + g.name + "\" (" + g.n + (g.n > 1 ? " guests" : " guest") + ")?\nYou will need to upload or add them again."))) return;
+    S.guests = S.guests.filter((x) => x.id !== g.id); save(); render(); toast(L("已刪除「" + g.name + "」", "Deleted \"" + g.name + "\""));
   });
   el.main.addEventListener("change", () => { el.mainSeats.disabled = !el.main.checked; });
-  $("#s-apply").addEventListener("click", () => { touch(); applyTables(); toast("桌次更新了"); });
+  $("#s-apply").addEventListener("click", () => { touch(); applyTables(); toast(L("桌次更新了", "Tables updated")); });
   $("#s-auto").addEventListener("click", () => { touch(); doAuto(); });
   $("#s-avoid-add").addEventListener("click", () => {
     touch();
     const g = S.guests.find((x) => x.id === el.avoidA.value), h = S.guests.find((x) => x.id === el.avoidB.value);
-    if (!g || !h) { toast("請選兩位"); return; }
-    if (g === h) { toast("請選兩位不同的人"); return; }
+    if (!g || !h) { toast(L("請選兩位", "Pick two guests")); return; }
+    if (g === h) { toast(L("請選兩位不同的人", "Pick two different guests")); return; }
     if (!g.avoid.includes(nameKey(h.name)) && !h.avoid.includes(nameKey(g.name))) g.avoid.push(nameKey(h.name));
     const same = g.t && g.t === h.t;
     el.avoidA.value = ""; el.avoidB.value = ""; save(); render();
-    toast(same ? "他們現在同一桌，按「自動排桌」重排，或手動換桌" : "記下了，自動排桌時不會排在一起");
+    toast(same ? L("他們現在同一桌，按「自動排桌」重排，或手動換桌", "They are at the same table now. Click \"Auto-seat\" or move one of them") : L("記下了，自動排桌時不會排在一起", "Saved. Auto-seat will keep them apart"));
   });
   el.avoidList.addEventListener("click", (e) => {
     const b = e.target.closest("[data-unpair]"); if (!b) return;
     const p = pairs()[+b.dataset.unpair]; if (!p) return;
     const who = p.a.name + " ✕ " + (p.b ? p.b.name : p.raw);
-    if (!confirm("確定要取消「" + who + "」嗎？\n取消後，自動排桌可能會把他們排在同一桌。")) return;
-    unpair(p.a, p.b, p.raw); save(); render(); toast("已取消「" + who + "」");
+    if (!confirm(L("確定要取消「" + who + "」嗎？\n取消後，自動排桌可能會把他們排在同一桌。", "Remove \"" + who + "\"?\nAuto-seat may then put them at the same table."))) return;
+    unpair(p.a, p.b, p.raw); save(); render(); toast(L("已取消「" + who + "」", "Removed \"" + who + "\""));
   });
   $("#s-clear-seats").addEventListener("click", () => { S.guests.forEach((g) => { g.t = null; }); save(); renderBoard(); });
 
@@ -566,7 +582,7 @@
   $("#s-copy").addEventListener("click", copyText);
   $("#s-printbtn").addEventListener("click", printIt);
   $("#s-reset").addEventListener("click", () => {
-    if (!confirm("確定清除這台裝置上的名單和座位？清除前可以先下載座位表 Excel 備份。")) return;
+    if (!confirm(L("確定清除這台裝置上的名單和座位？清除前可以先下載座位表 Excel 備份。", "Clear the guest list and seating on this device? You can download the Excel file first as a backup."))) return;
     S = Object.assign(blank(), { noDemo: true }); picked = null; save(); render();
   });
   $("#s-demo-clear").addEventListener("click", () => { touch(); leaveDemo(); picked = null; buildTables(1, S.seats, S.main, S.mainSeats); save(); render(); $("#s-list-card").scrollIntoView({ behavior: "smooth", block: "start" }); });

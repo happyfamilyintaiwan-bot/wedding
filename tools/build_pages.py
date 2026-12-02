@@ -30,6 +30,8 @@ PAGES = [  # (網址, 選單文字)
 
 # 「婚禮籌備」下拉選單：文章與免費小工具（Alison 2026-12-01）
 TOOLS_URLS = ["/seating/"]
+# 有英文版的頁面：hreflang 與語言切換（2026-12-02 座位小工具英文版）
+ALTS = {u: [("zh-Hant", "/seating/"), ("en", "/en/seating/"), ("x-default", "/seating/")] for u in ("/seating/", "/en/seating/")}
 PLAN_MENU = [("/blog/", "籌備文章"), ("/seating/", "婚禮座位小工具")]
 
 idx_path = os.path.join(ROOT, "index.html")
@@ -53,6 +55,8 @@ def nav(cur):
                  '<a href="/en/" hreflang="en" data-cta="lang_switch" data-cta-type="wedding">EN</a>'
                  '<a href="/ja/" hreflang="ja" data-cta="lang_switch" data-cta-type="wedding">日本語</a>'
                  '<a href="/es/" hreflang="es" data-cta="lang_switch" data-cta-type="wedding">ES</a></span>')
+    elif cur in ALTS:   # 有英文版的分頁（例：座位小工具）：中文／EN 切換
+        langs = '<span class="langs">' + "".join(f'<a href="{u}" hreflang="{h}"{here if u == cur else ""} data-cta="lang_switch" data-cta-type="wedding">{"中文" if h == "zh-Hant" else "EN"}</a>' for h, u in ALTS[cur] if h != "x-default") + "</span>"
     quote = "#quote" if cur == "/" else "/#quote"
     desk = (f'<nav class="nav" aria-label="網站選單">{links}{langs}'
             f'<a class="pill" href="{quote}" data-cta="hero_quote" data-cta-type="wedding">估價 <span class="arr">→</span></a></nav>')
@@ -288,6 +292,7 @@ def crumbs_ld(url, name):
 
 
 def page(url, name, title, desc, ga_title, body, ld=(), robots="index, follow, max-image-preview:large", extra_js="", og_image="/assets/og.jpg", og_alt="", article=None):
+    alts = "".join(f'\n<link rel="alternate" hreflang="{h}" href="{SITE}{u}">' for h, u in ALTS.get(url, []))
     graph = {"@context": "https://schema.org", "@graph": [crumbs_ld(url, name), *ld]}
     alt_tag = f'\n<meta property="og:image:alt" content="{html.escape(og_alt)}">' if og_alt else ""
     art_tags = (f'\n<meta property="article:published_time" content="{article[0]}">'
@@ -299,7 +304,7 @@ def page(url, name, title, desc, ga_title, body, ld=(), robots="index, follow, m
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{SITE}{url}">
+<link rel="canonical" href="{SITE}{url}">{alts}
 <meta property="og:type" content="{'article' if article else 'website'}">
 <meta property="og:site_name" content="編織日和">
 <meta property="og:title" content="{html.escape(title.rsplit('｜', 1)[0])}">
@@ -856,7 +861,218 @@ seat_ld = [{"@type": "WebApplication", "name": "婚禮座位表小工具", "url"
 built.append(page("/seating/", "婚禮座位小工具", "婚禮座位表小工具｜Excel 名單上傳、自動排桌、免費使用｜編織日和",
                   "免費的婚禮座位表小工具：下載 Excel 範本填好賓客名單，上傳後依男方、女方與群組自動分桌，手機點一下就能換桌。排好可下載 Excel、列印依姓名查座位，名單只存在你的瀏覽器，不會上傳。",
                   "喜帖|座位小工具|婚禮座位表自動排桌", seat_body, seat_ld,
-                  extra_js='<script src="/assets/seating.js?v=6" defer></script>\n'))
+                  extra_js='<script src="/assets/seating.js?v=7" defer></script>\n'))
+
+# ── 座位小工具英文版 /en/seating/（2026-12-02 Alison）：同一支 seating.js（看 <html lang> 切換），範本 en/seating/template.xlsx ──
+SEAT_FAQ_EN = [
+    ("Is my guest list uploaded anywhere?", "No. The list is read and saved only in your browser. It is never sent to us or any server. Google Analytics only records which buttons are used, never any names."),
+    ("Can I use Google Sheets or Numbers?", "Yes. Open the template in Google Sheets or Numbers, fill it in, then download it as Excel (.xlsx) or CSV and upload it here."),
+    ("How do I add a family or a plus-one?", "Put a family or a couple on one row and enter the total in \"Count\". They will always be seated together. To seat different rows at the same table, give them the same code in \"Sit with\" (for example A1)."),
+    ("Can I keep certain guests apart?", "Yes. In step 3, open \"Keep apart\", pick two guests and click Add. Or type the other guest's name in the \"Avoid\" column of the template (separate several names with commas). Auto-seat will never put them at the same table, and you will see a warning if you move them together by hand."),
+    ("Will my seating chart still be there on another device?", "The list is saved in the browser of the device you used. Before switching, click \"Download Excel\", then upload that file on the new device to continue with the same tables."),
+    ("Does it work on a phone?", "Yes. Tap a name, then tap a table to move them. On a computer you can drag and drop."),
+]
+EN_TOP = """<header class="top">
+  <div class="wrap">
+    <a class="kh-brand" href="/en/" data-google-vignette="false" data-cta="brand_hub" data-cta-type="wedding"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt="">Knitting Hiyori<span class="site"> · Illustrated Wedding</span></a>
+    <nav class="nav" aria-label="Menu"><a href="/en/#menu">Prices</a><a href="/en/#web">Invitations</a><a href="/en/seating/" aria-current="page">Seating planner</a><span class="langs"><a href="/seating/" hreflang="zh-Hant" data-cta="lang_switch" data-cta-type="wedding">中文</a><a href="/en/seating/" hreflang="en" aria-current="page" data-cta="lang_switch" data-cta-type="wedding">EN</a></span><a class="pill" href="/en/#quote" data-cta="hero_quote" data-cta-type="wedding">Quote <span class="arr">→</span></a></nav>
+  </div>
+</header>"""
+_en_home = open(os.path.join(ROOT, "en", "index.html"), encoding="utf-8").read()
+EN_FOOT = _en_home[_en_home.index('<footer class="end">'):_en_home.index("</footer>") + 9].replace('href="#quote"', 'href="/en/#quote"').replace(' aria-current="page"', "")
+EN_CSS = """<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root { --serif: "Bodoni Moda", serif; --sans: "Inter", system-ui, sans-serif; } .nav .langs a { display: inline-block !important; } .langs a[aria-current] { background: var(--blush); color: var(--wine); font-weight: 700; } @media (max-width: 420px) { .top .pill { display: none; } }</style>"""
+
+seat_body_en = f"""  <section class="page-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="/en/">Illustrated Wedding</a> › Wedding seating planner</p>
+      <h1>Wedding Seating Chart Maker<br>Upload your list, get tables in seconds</h1>
+      <p class="lead">Download the Excel template, fill it in with your partner and parents, then upload it. Guests are grouped by side (groom, bride or both) and by group, and you can fine-tune with a tap or drag. Download as Excel, print it, or copy it as text for your venue. Free, and your list stays in your browser.</p>
+      <div class="acts"><a class="pill" href="#tool">Start seating <span class="arr">→</span></a><a class="pill ghost" href="/en/seating/template.xlsx" download data-cta="seat_template_hero" data-cta-type="wedding">⬇ Excel template</a></div>
+    </div>
+  </section>
+  <link rel="stylesheet" href="/assets/seating.css?v=4">
+  <section class="seat-sec" id="tool">
+    <div class="wrap">
+      <div class="seat-app">
+        <ol class="seat-steps" aria-label="Steps"><li><a href="#s-list-card">① Guests</a></li><li><a href="#s-tables-card">② Tables</a></li><li><a href="#s-board-card">③ Seating</a></li><li><a href="#s-export">④ Export</a></li></ol>
+
+        <div class="seat-card" id="s-list-card">
+          <span class="kicker">Step 1</span>
+          <h2>Add your guest list</h2>
+          <p>One row per party (a family goes on one row). The template has dropdowns and instructions. Save it and upload it here.</p>
+          <div class="seat-demo" id="s-demo" hidden><b>👀 This is a sample list</b> so you can see how it works (tap names to move them, or try downloading and printing). Upload your own list or add a party and the sample is replaced.<button type="button" id="s-demo-clear">Clear the sample and start fresh</button></div>
+          <div class="seat-acts">
+            <a class="pill ghost" href="/en/seating/template.xlsx" download data-cta="seat_template" data-cta-type="wedding">⬇ Download Excel template</a>
+            <label class="pill">⬆ Upload guest list<input type="file" id="s-file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden></label>
+          </div>
+          <div class="seat-drop" id="s-drop">On a computer you can also drop an .xlsx or .csv file here</div>
+          <div id="s-report" hidden aria-live="polite"></div>
+          <details class="seat-add">
+            <summary>＋ Add a party</summary>
+            <form id="s-add" class="seat-form" autocomplete="off">
+              <label>Name<input name="name" required maxlength="40" placeholder="e.g. The Smith family"></label>
+              <label>Count<input name="n" type="number" min="1" max="30" value="1" inputmode="numeric"></label>
+              <label>Side<select name="side"><option value="">(none)</option><option value="男方">Groom</option><option value="女方">Bride</option><option value="共同">Both</option></select></label>
+              <label>Group<input name="group" maxlength="20" placeholder="e.g. College friends"></label>
+              <button class="pill" type="submit">Add</button>
+            </form>
+          </details>
+          <div id="s-guests"></div>
+        </div>
+
+        <div class="seat-card" id="s-tables-card">
+          <span class="kicker">Step 2</span>
+          <h2>Set up tables</h2>
+          <p>Round tables usually seat 8 to 10. If your Excel file has a filled-in "Tables" sheet, those settings are used.</p>
+          <div class="seat-set">
+            <label>Seats per table<input id="s-seats" type="number" min="1" max="30" value="10" inputmode="numeric"></label>
+            <label>Tables (excl. head)<input id="s-count" type="number" min="1" max="200" value="1" inputmode="numeric"></label>
+            <label class="chk"><input id="s-main" type="checkbox" checked>Head table</label>
+            <label>Head table seats<input id="s-main-seats" type="number" min="1" max="30" value="12" inputmode="numeric"></label>
+            <button class="pill ghost" type="button" id="s-apply">Apply</button>
+          </div>
+          <p class="seat-hint" id="s-suggest"></p>
+        </div>
+
+        <div class="seat-card" id="s-board-card">
+          <span class="kicker">Step 3</span>
+          <h2>Seat and fine-tune</h2>
+          <div class="seat-acts">
+            <button class="pill" type="button" id="s-auto">Auto-seat <span class="arr">→</span></button>
+            <button class="pill ghost" type="button" id="s-clear-seats">Unseat everyone</button>
+          </div>
+          <details class="seat-avoid" open>
+            <summary>🚫 Keep apart <span id="s-avoid-n"></span></summary>
+            <div class="seat-avoid-row">
+              <select id="s-avoid-a" aria-label="First guest"></select><span class="x">✕</span>
+              <select id="s-avoid-b" aria-label="Second guest"></select>
+              <button class="pill ghost" type="button" id="s-avoid-add">Add</button>
+            </div>
+            <ul id="s-avoid-list"></ul>
+          </details>
+          <p class="seat-hint" id="s-hint"></p>
+          <div class="seat-legend"><span class="m">Groom</span><span class="f">Bride</span></div>
+          <div class="seat-warn" id="s-warn" aria-live="polite"></div>
+          <div class="seat-pool" id="s-pool"></div>
+          <div class="seat-board" id="s-board"></div>
+        </div>
+
+        <div class="seat-card" id="s-export">
+          <span class="kicker">Step 4</span>
+          <h2>Export your seating chart</h2>
+          <p>The Excel file has the seating chart (for your venue), "Find your seat" sorted by name (for the welcome table) and a guest list you can upload again.</p>
+          <div class="seat-acts">
+            <button class="pill" type="button" id="s-xlsx">⬇ Download Excel</button>
+            <button class="pill ghost" type="button" id="s-printbtn">🖨 Print / save PDF</button>
+            <button class="pill ghost" type="button" id="s-copy">Copy as text</button>
+          </div>
+        </div>
+
+        <p class="seat-privacy"><span>🔒 Your list is saved only in this browser and never uploaded.</span><button type="button" id="s-reset">Clear the list on this device</button></p>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="chapter"><span class="no">✦</span><div><span class="kicker">How to</span><h2>Seating in 3 steps</h2></div></div>
+      <div class="seat-how">
+        <div><span class="n">1</span><b>Fill in the list together</b><p>Share the Excel template with your partner and parents so each side can add their guests. A family goes on one row with the total count.</p></div>
+        <div><span class="n">2</span><b>Upload and auto-seat</b><p>Guests in the same group sit together where possible. Anyone you mark as "keep apart" is never seated together, and head table guests are placed first.</p></div>
+        <div><span class="n">3</span><b>Fine-tune and export</b><p>Tap a name, then a table, to move them. Download the Excel file for your venue, or print "Find your seat" for the welcome table.</p></div>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="bundle" style="grid-template-columns:1fr">
+        <div><span class="kicker">Illustrated wedding</span><h3>Seating done. How about your invitation?</h3><p>We draw you as a full-body illustrated couple portrait and turn it into a mobile wedding invitation website with RSVP, map and countdown. 100% digital, worldwide.</p></div>
+        <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill" href="/en/#menu" data-cta="seat_service" data-cta-type="wedding">See prices <span class="arr">→</span></a><a class="pill ghost" href="/en/#portfolio" data-cta="seat_caricature" data-cta-type="wedding">See portraits</a></div>
+      </div>
+    </div>
+  </section>
+  <section id="faq">
+    <div class="wrap">
+      <div class="chapter"><span class="no">✦</span><div><span class="kicker">FAQ</span><h2>Questions</h2></div></div>
+      {faq_html(SEAT_FAQ_EN)}
+    </div>
+  </section>
+  <div class="seat-print" id="s-print" aria-hidden="true"></div>
+  <div class="seat-toast" id="s-toast" role="status" hidden></div>"""
+
+
+def page_en(url, title, desc, ga_title, body, ld, crumbs, extra_js):
+    alts = "".join(f'\n<link rel="alternate" hreflang="{h}" href="{SITE}{u}">' for h, u in ALTS.get(url, []))
+    graph = {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]}, *ld]}
+    doc = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{SITE}{url}">{alts}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Knitting Hiyori">
+<meta property="og:title" content="{html.escape(title.rsplit(' | ', 1)[0])}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{SITE}{url}">
+<meta property="og:image" content="{SITE}/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE}/assets/og.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large">
+{icons_fonts}
+{styles}
+{PAGE_CSS}
+{EN_CSS}
+<!-- wedding 子網域：不放 Travelpayouts、不放 Google 廣告（core §1） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQZHTYTRMQ"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){{dataLayer.push(arguments);}}
+gtag("js",new Date());
+gtag("set",{{content_group:"wedding",page_lang:"en",page_title:"{ga_title}"}});
+gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{{cookie_domain:".knittinghiyori.com",debug_mode:true}}:{{cookie_domain:".knittinghiyori.com"}});
+</script>
+<script type="application/ld+json">
+{json.dumps(graph, ensure_ascii=False, indent=1)}
+</script>
+<meta name="spec-version" content="{SPEC}">
+</head>
+<body>
+{EN_TOP}
+
+<main>
+{body}
+</main>
+
+{EN_FOOT}
+
+{ANIM}
+{extra_js}{track}
+</body>
+</html>
+"""
+    out = os.path.join(ROOT, url.strip("/"))
+    os.makedirs(out, exist_ok=True)
+    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(doc)
+    return url, True
+
+
+seat_ld_en = [{"@type": "WebApplication", "name": "Wedding Seating Chart Maker", "url": SITE + "/en/seating/", "applicationCategory": "UtilitiesApplication",
+               "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": True, "publisher": PROVIDER,
+               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+               "description": "Upload an Excel guest list and auto-seat your wedding by side and group, keep certain guests apart, fine-tune by drag and drop, and export to Excel or print. Your list stays in your browser."},
+              {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SEAT_FAQ_EN]}]
+built.append(page_en("/en/seating/", "Free Wedding Seating Chart Maker | Excel Upload & Auto-Seat | Knitting Hiyori",
+                     "Free wedding seating chart maker: fill in the Excel template, upload it and guests are seated by side and group automatically. Keep certain guests apart, tap or drag to fine-tune, then download Excel or print. Your list never leaves your browser.",
+                     "喜帖|座位小工具|英文版婚禮座位表", seat_body_en, seat_ld_en,
+                     [("Illustrated Wedding", "/en/"), ("Wedding seating planner", "/en/seating/")],
+                     '<script src="/assets/seating.js?v=7" defer></script>\n'))
 
 # ── 部落格文章與首頁（輔助函式在上面「部落格共用」） ──
 AUTHOR = [{"@type": "Person", "name": "Zoe"}, {"@type": "Person", "name": "Alison"}]
@@ -929,7 +1145,8 @@ sm = open(sm_path, encoding="utf-8").read()
 sm = re.sub(r"  <!--HY-PAGES-->.*?<!--/HY-PAGES-->\n", "", sm, flags=re.S)
 LASTMOD = {post_url(P): P["modified"] for P in POSTS}
 LASTMOD["/blog/"] = max(LASTMOD.values(), default=TODAY)
-LASTMOD["/seating/"] = "2026-12-01"
+LASTMOD["/seating/"] = "2026-12-02"
+LASTMOD["/en/seating/"] = "2026-12-02"
 LASTMOD["/blog/"] = max(LASTMOD["/blog/"], "2026-12-01")
 rows = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{max(TODAY, LASTMOD.get(u, TODAY))}</lastmod></url>\n" for u, ok in built if ok)
 sm = sm.replace("</urlset>", f"  <!--HY-PAGES-->\n{rows}  <!--/HY-PAGES-->\n</urlset>")
