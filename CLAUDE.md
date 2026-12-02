@@ -16,7 +16,7 @@
 - **季節配色**（Alison 2026-11-24）：A 加 `sakura` 春櫻、`sea` 夏海、`maple` 秋楓（冬天用 C 雪景）。季節感先用配色做；同一種新風格有 3 位以上客人問，再做新版型。
 
 - **婚禮座位小工具**（Alison 2026-11-30，Alison 負責）：`/seating/` 由 `tools/build_pages.py` 產生（在上方「婚禮籌備」選單裡），程式 `assets/seating.js`、樣式 `assets/seating.css`、範本 `seating/template.xlsx`。名單只存瀏覽器、GA4 不送名字；Excel 讀寫是自己寫的 `HYX`，不要換成外部套件。改 JS／CSS 時把頁面上的 `?v=` 加一。進度看 knittinghiyori-specs `progress/wedding-seating.md`。
-  - **英文版** `/en/seating/`（Alison 2026-12-02）：同一支 `seating.js`，看 `<html lang>` 切換文字（`L("中文", "English")`）；頁面在 `build_pages.py` 的 `seat_body_en`／`page_en()`，範本 `en/seating/template.xlsx`。資料一律存中文代碼（關係「男方／女方／共同」、主桌「主桌」），只在畫面與匯出時翻譯，所以中英文版的檔案可以互相上傳。改中文版功能時，英文字串要一起加。英文首頁選單的 Seating planner 連結在 `intl_strings.py` 的 `nav_tool`。
+  - **英文版** `/en/seating/`、**日文版** `/ja/seating/`（Alison 2026-12-02）：同一支 `seating.js`，看 `<html lang>` 切換文字（`L("中文", "English", "日本語")`，三個都要寫）；頁面在 `build_pages.py` 的 `seat_body_en`、`seat_body_ja`，共用 `page_intl()`（頁首頁尾字型在 `INTL`），範本 `en/seating/template.xlsx`、`ja/seating/template.xlsx`。資料一律存中文代碼（關係「男方／女方／共同」、主桌「主桌」），只在畫面與匯出時翻譯，所以中英日三版的檔案可以互相上傳。改中文版功能時，英文、日文字串要一起加。英日首頁選單的連結在 `intl_strings.py` 的 `nav_tool`。
 
 - **上方選單「婚禮籌備」**（Alison 2026-12-01）：原本的「部落格」改名，網址仍是 `/blog/`。電腦版滑過去展開「籌備文章」「婚禮座位小工具」（`build_pages.py` 的 `PLAN_MENU`）；手機版直接連 `/blog/`。`/blog/` 首頁最上面是「免費小工具」（`TOOLS`），新工具加在 `TOOLS`、`TOOLS_URLS`、`PLAN_MENU` 三處。文章分類 `planning` 改叫「婚禮流程與細節」，避免和選單同名。GA4 page_title 仍是 `喜帖|部落格|…`，不要改（報表要接得上）。
 
