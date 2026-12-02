@@ -139,6 +139,7 @@ T = {
         ("Can we use the certificate for marriage registration in Taiwan?", "It is designed in the marriage certificate format used for household registration in Taiwan. For the documents and steps you need, please follow the rules of the Household Registration Office."),
         ("How long does it take?", "Usually 4 to 5 weeks. Please contact us at least 2 months before your wedding. Less than 4 weeks is a rush order: an extra 30% of the total, and only if our schedule allows."),
         ("Do you work with same-sex couples?", "Yes. The certificate uses the matching legal wording."),
+        ("Is there a tool for the reception seating plan?", 'Yes, our free <a href="/en/seating/">wedding seating chart maker</a>. Fill in the Excel template, upload it and guests are seated by side and group. It works for every couple, and your guest list stays in your browser.'),
     ],
     end_h="Let's draw <span>your day.</span>", end_p=f"Illustrations and contact: Zoe @KnittingHiyori<br>Email only: {MAIL}", end_cta="Ask about the package",
     other=("Only need one item?", "See single-item prices", "/en/"),
