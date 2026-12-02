@@ -1592,7 +1592,7 @@ built.append(page_intl("ja", "/ja/star-map/", "スターマップ作成（無料
 # ── 結婚吉日曆（2026-12-02 Alison；程式 assets/wedding-dates.js、樣式 assets/wedding-dates.css、資料 assets/wedding-dates/days.json）──
 # 第一版只有中文（英日要換成當地的選日標準，不是翻譯）。資料由 alison-agent 100_Todo/projects/wedding-tools/wedding-dates/make_data.js 產生。
 # 「資料從哪裡來」要跟產生器一致：換資料或規則就改 WD_SRC。SEO 陪跑：alison-agent 100_Todo/projects/wedding-tools/ 的吉日曆 SEO 檔。
-WD_V = 1   # 改 JS／CSS 時加一
+WD_V = 2   # 改 JS／CSS 時加一
 WD_JS = f'<script src="/assets/wedding-dates.js?v={WD_V}" defer></script>\n'
 WD_TOOL = f"""  <link rel="stylesheet" href="/assets/wedding-dates.css?v={WD_V}">
   <section class="wd-sec" id="tool">

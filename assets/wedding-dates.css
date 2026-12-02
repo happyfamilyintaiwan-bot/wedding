@@ -22,7 +22,7 @@
 .wd-yn { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
 .wd-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; color: var(--muted); margin: 10px 0 0; padding: 0; list-style: none; }
 .wd-legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 5px; border: 1px solid var(--line); }
-.wd-legend .k-ok { background: #d9ecd9; border-color: #5b8a5b; }
+.wd-legend .k-ok { background: #ece3f6; border-color: #8a6bb3; }
 .wd-legend .k-near { background: #fff; border: 1.5px dashed #a9a39d; }
 .wd-legend .k-hol { background: #fff; border-color: var(--rose-d); }
 .near-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; border: 1.5px dashed #a9a39d; margin-right: 6px; }
@@ -33,7 +33,7 @@
 .wd-m { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
 .wd-m h3 { font-family: var(--serif); color: var(--wine); font-size: 18px; margin: 0 0 8px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .wd-m h3 small { font: 400 12.5px var(--sans); color: var(--muted); }
-.wd-m h3 .cnt { margin-left: auto; font: 700 12.5px var(--sans); color: #3f6e3f; }
+.wd-m h3 .cnt { margin-left: auto; font: 700 12.5px var(--sans); color: #6a4a94; }
 .wd-g { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
 .wd-w { text-align: center; font-size: 12px; color: var(--muted); padding: 2px 0; }
 .wd-w.we { color: var(--rose-d); }
@@ -42,8 +42,8 @@
 .wd-d small { font-size: 10.5px; white-space: nowrap; overflow: hidden; max-width: 100%; }
 .wd-d.off b { color: var(--rose-d); opacity: .55; }
 .wd-d.hol small { color: var(--rose-d); }
-.wd-d.ok { background: #d9ecd9; border-color: #5b8a5b; color: #2f4f2f; }
-.wd-d.ok b { font-weight: 700; color: #234423; opacity: 1; }
+.wd-d.ok { background: #ece3f6; border-color: #8a6bb3; color: #4b3270; }
+.wd-d.ok b { font-weight: 700; color: #3e2563; opacity: 1; }
 .wd-d.ok.off b { color: #8f2f45; }
 .wd-d.near { border: 1.5px dashed #a9a39d; color: #6d6466; }
 .wd-d.near b { opacity: 1; color: #6d6466; }
@@ -74,7 +74,7 @@
 .wd-lunar { margin: 2px 0 8px; color: var(--muted); font-size: 14px; }
 .wd-notes { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 4px; font-size: 14.5px; }
 .wd-notes li::before { content: "・"; color: var(--muted); }
-.wd-notes .good { color: #2f5f2f; font-weight: 700; }
+.wd-notes .good { color: #5a3d85; font-weight: 700; }
 .wd-notes .good::before { content: "✓ "; }
 .wd-notes .bad { color: #8f2f45; }
 .wd-notes .bad::before { content: "✕ "; }
