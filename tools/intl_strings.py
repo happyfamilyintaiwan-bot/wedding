@@ -15,7 +15,7 @@ S["en"] = dict(
     title="Illustrated Wedding Invitation & Couple Portrait | Custom Digital Wedding Website | Knitting Hiyori",
     desc="Hand-drawn full-body couple portrait turned into a mobile wedding invitation website with RSVP, map, countdown and dress code. US${bundle}, 100% digital, worldwide. Pay by Wise or PayPal.",
     og_title="Illustrated Wedding Invitation & Couple Portrait",
-    site="Illustrated Wedding", nav=["Prices", "Invitations", "Payment", "FAQ"], nav_cta="Get a quote",
+    site="Illustrated Wedding", nav=["Prices", "Invitations", "Payment", "FAQ"], nav_cta="Get a quote", nav_tool='<a href="/en/seating/" data-cta="seat_nav" data-cta-type="wedding">Seating planner</a>',  # 座位小工具英文版（2026-12-02）
     vert="Couple portrait · Web invitation",
     h1="Your love story, <b>hand-drawn</b>,<br>turned into a wedding invitation website",
     lead="We draw a full-body color portrait of the two of you, then build it into a mobile wedding invitation your guests open with one tap. Every couple is welcome.",
