@@ -29,7 +29,7 @@ PAGES = [  # (網址, 選單文字)
 ]
 
 # 「婚禮籌備」下拉選單：文章與免費小工具（Alison 2026-12-01）
-TOOLS_URLS = ["/seating/", "/star-map/"]
+TOOLS_URLS = ["/seating/", "/wedding-dates/", "/star-map/"]
 GIFT_URLS = ["/star-map/"]   # 「紀念與送禮」類的小工具：麵包屑寫「免費小工具」，不是「婚禮籌備」（Alison 2026-12-02）
 # 有英文版的頁面：hreflang 與語言切換（2026-12-02 座位小工具英文版）
 ALTS = {u: [("zh-Hant", "/seating/"), ("en", "/en/seating/"), ("ja", "/ja/seating/"), ("x-default", "/seating/")] for u in ("/seating/", "/en/seating/", "/ja/seating/")}
@@ -40,7 +40,7 @@ LANG_NAME = {"zh-Hant": "中文", "en": "EN", "ja": "日本語"}
 def lang_links(cur):
     """有多語版本的頁面：中文／EN／日本語 切換"""
     return '<span class="langs">' + "".join(f'<a href="{u}" hreflang="{h}"{' aria-current="page"' if u == cur else ""} data-cta="lang_switch" data-cta-type="wedding">{LANG_NAME[h]}</a>' for h, u in ALTS[cur] if h != "x-default") + "</span>"
-PLAN_MENU = [("/blog/", "籌備文章"), ("/seating/", "婚禮座位小工具"), ("/star-map/", "星空紀念圖")]
+PLAN_MENU = [("/blog/", "籌備文章"), ("/wedding-dates/", "結婚吉日曆"), ("/seating/", "婚禮座位小工具"), ("/star-map/", "星空紀念圖")]
 
 idx_path = os.path.join(ROOT, "index.html")
 zh = open(idx_path, encoding="utf-8").read()
@@ -1589,6 +1589,100 @@ built.append(page_intl("ja", "/ja/star-map/", "スターマップ作成（無料
                              ["日付・時刻・場所から本物の星空を計算", "月の満ち欠けと 5 つの惑星", "スマホ壁紙・A4 印刷・正方形", "4 つのデザイン", "地名は自由入力", "データはブラウザの外に出ない"]),
                        [("似顔絵ウェディング", "/ja/"), ("星空マップ", "/ja/star-map/")], SM_JS, tool_id="wedding_star_map"))
 
+# ── 結婚吉日曆（2026-12-02 Alison；程式 assets/wedding-dates.js、樣式 assets/wedding-dates.css、資料 assets/wedding-dates/days.json）──
+# 第一版只有中文（英日要換成當地的選日標準，不是翻譯）。資料由 alison-agent 100_Todo/projects/wedding-tools/wedding-dates/make_data.js 產生。
+# 「資料從哪裡來」要跟產生器一致：換資料或規則就改 WD_SRC。SEO 陪跑：alison-agent 100_Todo/projects/wedding-tools/ 的吉日曆 SEO 檔。
+WD_V = 1   # 改 JS／CSS 時加一
+WD_JS = f'<script src="/assets/wedding-dates.js?v={WD_V}" defer></script>\n'
+WD_TOOL = f"""  <link rel="stylesheet" href="/assets/wedding-dates.css?v={WD_V}">
+  <section class="wd-sec" id="tool">
+    <div class="wrap">
+      <div class="wd-app loading" id="wd-app">
+        <div class="wd-main">
+          <div class="wd-card">
+            <h2><span class="wd-step">1</span>哪一年、看什麼</h2>
+            <div class="wd-chips" id="wd-year" role="group" aria-label="年份"></div>
+            <div class="wd-chips" id="wd-mode" role="group" aria-label="看結婚或訂婚" style="margin-top:10px"></div>
+          </div>
+          <div class="wd-card">
+            <h3 class="t"><span class="wd-step">2</span>兩位新人的生肖（選填）</h3>
+            <div class="wd-row">
+              <label class="wd-field">新人 A<select class="wd-in" id="wd-a"></select></label>
+              <label class="wd-field">新人 B<select class="wd-in" id="wd-b"></select></label>
+            </div>
+            <p class="wd-hint">填了就會避開「沖」到你們的日子。生肖照農曆年算：1、2 月出生的人，要看生日在不在農曆新年以前。</p>
+          </div>
+          <div class="wd-card">
+            <h3 class="t"><span class="wd-step">3</span>篩選</h3>
+            <label class="wd-tg"><input type="checkbox" id="wd-wk">只看週六、週日和國定假日</label>
+            <label class="wd-tg"><input type="checkbox" id="wd-ghost">避開農曆七月</label>
+            <label class="wd-tg"><input type="checkbox" id="wd-m39">也避開農曆三月、九月</label>
+          </div>
+          <div class="wd-card">
+            <div class="wd-viewbar"><h2 style="margin:0"><span class="wd-step">4</span>挑日子</h2><div class="wd-chips" id="wd-view" role="group" aria-label="看法"></div></div>
+            <div class="wd-sum" id="wd-sum" aria-live="polite" style="margin-top:10px">日曆載入中⋯</div>
+            <ul class="wd-legend"><li><i class="k-ok"></i>符合條件</li><li><i class="k-near"></i>宜，但沖到其中一位</li><li><i class="k-hol"></i>粉紅字＝週末、國定假日</li><li>★ 好記的日子</li><li>♥ 已收藏</li></ul>
+          </div>
+          <div class="wd-cal" id="wd-cal"></div>
+          <div id="wd-list" hidden></div>
+        </div>
+        <aside id="wd-side" class="wd-main">
+          <div class="wd-card">
+            <div class="wd-det" id="wd-det"></div>
+            <p class="wd-det-empty">👆 點月曆上的任何一天，這裡會出現那天的農曆、宜忌和沖煞。</p>
+          </div>
+          <div class="wd-card">
+            <h3 class="t">♥ 我們的候選日</h3>
+            <div id="wd-fav"></div>
+            <div class="wd-fav-acts"><button class="pill wd-fav-act" type="button" id="wd-ics">加到行事曆（.ics）</button><button class="pill ghost wd-fav-act" type="button" id="wd-copy">複製清單</button></div>
+          </div>
+          <p class="wd-privacy">🔒 生肖和收藏的日子只存在你的瀏覽器，不會上傳。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <dialog class="wd-dlg" id="wd-dlg" aria-label="這一天的詳細資料"><button class="x" type="button" id="wd-dclose" aria-label="關閉">×</button><div id="wd-dlg-body"></div></dialog>
+  <div class="wd-toast" id="wd-toast" role="status" hidden></div>"""
+WD_HOW = [("選年份", "2027、2028、2029 三年都有。看結婚選「宜嫁娶」，看訂婚、提親選「宜納采或訂盟」。"),
+          ("填兩位的生肖", "會幫你避開沖到新人的日子；只想先看全年有哪些好日子，可以不填。"),
+          ("篩選、收藏", "只看週末、避開農曆七月，點日子看宜忌，喜歡就收藏，最後加到行事曆或複製給家人。")]
+WD_SRC = [("農曆、節氣、干支", "開源曆法程式庫 lunar-javascript 1.7.8（6tail，MIT 授權）計算，每一天都在瀏覽器外先算好，存成資料檔"),
+          ("每日宜忌、沖煞", "同一個程式庫依傳統擇日規則（建除十二神、黃道黑道、神煞）推算，再換成台灣常用字（例「納采」「訂盟」）。「宜嫁娶」的判斷：宜的項目有嫁娶、忌的項目沒有嫁娶"),
+          ("國定假日與補假", "依《紀念日及節日實施條例》的放假日與補假規則推算（週六放假前一天補、週日放假後一天補，春節遇週末往後補）。2027 年已和行政院核定的 116 年辦公日曆表對過：3 天以上連假 9 個、全年放假 121 天都一致。2028、2029 年人事行政總處還沒公告，以公告為準；不含「調整放假」"),
+          ("無春年、雙春年、閏月", "用農曆新年和立春的日期比較算出來：2027 丁未年、2029 己酉年沒有立春，2028 戊申年有兩個立春和閏五月"),
+          ("★ 好記的日子", "我們自己挑的：情人節、520、521、月日同數（例 7/7、11/11）和七夕，跟吉凶無關")]
+WD_FAQ = [
+    ("2027 年是無春年，可以結婚嗎？", "可以。2027 年 2 月 6 日起的丁未羊年剛好沒有立春，民間俗稱「無春年」或「寡婦年」，但這是年份的俗稱，不是擇日的規則；擇日看的是每一天的宜忌和生肖沖煞。2027 年照樣有 130 天宜嫁娶。家裡長輩介意的話，可以把日子挑在 2027 年 2 月 5 日以前（還是丙午馬年），或 2028 年的戊申年（有兩個立春，俗稱雙春年）。"),
+    ("2027 年有幾天適合結婚？週末有幾天？", "依這個工具的資料，2027 年宜嫁娶的日子有 130 天；避開農曆七月後剩 118 天，其中落在週六、週日或國定假日的只有 45 天（週六 20 天）。熱門的週末好日子，宴客場地通常一年前就被訂走，越早挑越好。"),
+    ("沖到生肖是什麼意思？沖到怎麼辦？", "每一天都會「沖」一個生肖，例如沖羊的日子，屬羊的人傳統上會避開辦大事。新人自己沖到，多數人會換一天；如果是長輩或伴娘伴郎沖到，常見的做法是請他們在迎娶、拜別、新娘進門那一刻迴避一下，不一定要換日子。"),
+    ("為什麼跟我家的農民曆不太一樣？", "各家農民曆用的擇日流派和神煞不同，同一天的宜忌偶爾會不一樣。這個工具適合先把範圍縮小，挑出幾個候選日；真正決定前，建議再請熟悉的老師或長輩看看兩個人的八字。"),
+    ("訂婚、提親要看哪一項？", "訂婚（文定）一般看「納采」或「訂盟」，結婚迎娶看「嫁娶」。在步驟 1 切換「訂婚、提親」，月曆就會改成標出宜納采或訂盟的日子。"),
+    ("農曆七月真的不能結婚嗎？", "法律上當然可以，只是農曆七月俗稱鬼月，很多長輩會介意，所以預設會避開。兩家都不介意的話，可以把「避開農曆七月」關掉，場地通常也比較好訂、比較便宜。"),
+    ("2028、2029 年的連假準嗎？", "2028、2029 年的國定假日是依法規推算的，人事行政總處還沒公告當年的辦公日曆表，可能會有調整放假或補班，請以正式公告為準。2027 年的連假已經和官方公告核對過。"),
+    ("生肖和日期會被上傳嗎？", "不會。生肖、篩選條件和收藏的日子都只存在你的瀏覽器裡；GA4 只記錄看結婚或訂婚、符合的天數這類數字，不會記錄你挑的日期。"),
+]
+wd_src = sm_block("Data", "資料從哪裡來", '      <p class="wd-hint" style="margin:0 0 12px">每一天的農曆、宜忌、沖煞都是用公開的曆法規則算出來的，不是抄某一本農民曆。下面是每一項的來源：</p>\n      <div class="wd-src"><table>' +
+                  "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in WD_SRC) + '</table></div>\n      <p class="wd-hint">提醒：各家農民曆的擇日流派不同，同一天的宜忌偶爾會不一樣。重要的日子，建議再請熟悉的老師或長輩看雙方八字。</p>').replace('<section style="padding-top:0">', '<section style="padding-top:0" id="data">', 1)
+wd_how = sm_block("How to", "3 步驟挑好結婚日子", '      <div class="wd-how">' + "".join(f'<div><span class="n">{i + 1}</span><b>{b}</b><p>{p}</p></div>' for i, (b, p) in enumerate(WD_HOW)) + "</div>")
+wd_next = """  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="bundle" style="grid-template-columns:1fr">
+        <div><span class="kicker">Next</span><h3>日子挑好了，接下來？</h3><p>把日子寫進喜帖：我們把你們畫成似顏繪，做成電子喜帖或紙本喜帖。也可以先用免費的座位表小工具排桌，或把婚禮那晚的星空做成紀念圖。</p></div>
+        <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill" href="/?all=1#quote" data-cta="wd_service" data-cta-type="wedding">估價喜帖全套 <span class="arr">→</span></a><a class="pill ghost" href="/web-invitation/" data-cta="wd_invite" data-cta-type="wedding">看電子喜帖</a><a class="pill ghost" href="/seating/" data-cta="related_link" data-cta-type="wedding">座位表小工具</a><a class="pill ghost" href="/star-map/" data-cta="related_link" data-cta-type="wedding">星空紀念圖</a></div>
+      </div>
+    </div>
+  </section>
+"""
+wd_body = hero('<a href="/blog/">婚禮籌備</a> › 結婚吉日曆', "2027～2029 結婚好日子<br>宜嫁娶吉日曆",
+               "一次看 2027、2028、2029 三年宜嫁娶的日子：填兩位新人的生肖就會避開沖煞，可以只看週末和國定假日、避開農曆七月，點一天就看到農曆、宜忌和沖煞。免費、不用註冊，資料只存在你的瀏覽器。",
+               '<a class="pill" href="#tool">開始挑日子 <span class="arr">→</span></a><a class="pill ghost" href="#data">資料從哪裡來</a>') + "\n" + WD_TOOL + "\n" + wd_how + "\n" + wd_src + "\n" + wd_next + faq_sec(WD_FAQ)
+built.append(page("/wedding-dates/", "結婚吉日曆", "2027～2029 結婚好日子查詢｜宜嫁娶吉日曆，生肖沖煞、週末連假一次看｜編織日和",
+                  "免費的結婚吉日曆：一次看 2027、2028、2029 年宜嫁娶、宜訂婚的好日子。填兩位新人的生肖自動避開沖煞，可以只看週末與國定假日、避開農曆七月，點日子就有農曆、宜忌、沖煞，收藏候選日加到行事曆。2027 無春年、2028 雙春年也一次說明。",
+                  "喜帖|小工具|結婚吉日曆", wd_body,
+                  sm_ld("/wedding-dates/", "結婚吉日曆", "zh-Hant-TW", "TWD", "查詢 2027～2029 年宜嫁娶、宜訂婚的日子，依新人生肖避開沖煞，篩選週末、國定假日並避開農曆七月，收藏候選日匯出行事曆。", WD_FAQ,
+                        ["2027～2029 年每日農曆、宜忌、沖煞", "結婚（嫁娶）與訂婚（納采、訂盟）", "依兩位新人生肖避開沖煞", "只看週末與國定假日", "避開農曆七月、三月、九月", "收藏候選日，匯出 .ics 行事曆", "資料只存在瀏覽器"]),
+                  extra_js=WD_JS, tool_id="wedding_dates"))
+
 # ── 部落格文章與首頁（輔助函式在上面「部落格共用」） ──
 AUTHOR = [{"@type": "Person", "name": "Zoe"}, {"@type": "Person", "name": "Alison"}]
 for P in POSTS:
@@ -1636,6 +1730,7 @@ by_cat = [(c, n, d, sorted((P for P in POSTS if P["cat"] == c), key=lambda x: x[
 by_cat = [x for x in by_cat if x[3]]
 TOOLS = [  # (網址, 名稱, 一句說明, 分類)：婚禮籌備首頁的「免費小工具」；分類「婚禮籌備」「紀念與送禮」（Alison 2026-12-02）
     ("/seating/", "🪑 婚禮座位表小工具", "下載 Excel 範本填賓客名單，上傳後依雙方親友和群組自動排桌，手機點一下就能換桌，排好可下載 Excel 或列印。同性、異性伴侶都適用。", "婚禮籌備"),
+    ("/wedding-dates/", "📅 結婚吉日曆", "2027～2029 宜嫁娶、宜訂婚的好日子，填兩位的生肖避開沖煞，只看週末、避開農曆七月，收藏候選日加到行事曆。", "婚禮籌備"),
     ("/star-map/", "🌙 星空紀念圖", "選週年、求婚或婚禮那晚的日期和地點，算出真實的星空，做成手機桌布或 A4 列印。", "紀念與送禮"),
 ]
 blog_body = hero("婚禮籌備", "婚禮籌備",
@@ -1664,6 +1759,7 @@ LASTMOD["/blog/"] = max(LASTMOD.values(), default=TODAY)
 LASTMOD["/seating/"] = "2026-12-02"
 LASTMOD["/en/seating/"] = "2026-12-02"
 LASTMOD["/ja/seating/"] = "2026-12-02"
+LASTMOD["/wedding-dates/"] = "2026-12-02"
 for _u in ("/star-map/", "/en/star-map/", "/ja/star-map/"):
     LASTMOD[_u] = "2026-12-02"
 LASTMOD["/blog/"] = max(LASTMOD["/blog/"], "2026-12-01")
