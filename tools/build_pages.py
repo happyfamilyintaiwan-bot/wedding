@@ -31,7 +31,13 @@ PAGES = [  # (網址, 選單文字)
 # 「婚禮籌備」下拉選單：文章與免費小工具（Alison 2026-12-01）
 TOOLS_URLS = ["/seating/"]
 # 有英文版的頁面：hreflang 與語言切換（2026-12-02 座位小工具英文版）
-ALTS = {u: [("zh-Hant", "/seating/"), ("en", "/en/seating/"), ("x-default", "/seating/")] for u in ("/seating/", "/en/seating/")}
+ALTS = {u: [("zh-Hant", "/seating/"), ("en", "/en/seating/"), ("ja", "/ja/seating/"), ("x-default", "/seating/")] for u in ("/seating/", "/en/seating/", "/ja/seating/")}
+LANG_NAME = {"zh-Hant": "中文", "en": "EN", "ja": "日本語"}
+
+
+def lang_links(cur):
+    """有多語版本的頁面：中文／EN／日本語 切換"""
+    return '<span class="langs">' + "".join(f'<a href="{u}" hreflang="{h}"{' aria-current="page"' if u == cur else ""} data-cta="lang_switch" data-cta-type="wedding">{LANG_NAME[h]}</a>' for h, u in ALTS[cur] if h != "x-default") + "</span>"
 PLAN_MENU = [("/blog/", "籌備文章"), ("/seating/", "婚禮座位小工具")]
 
 idx_path = os.path.join(ROOT, "index.html")
@@ -56,7 +62,7 @@ def nav(cur):
                  '<a href="/ja/" hreflang="ja" data-cta="lang_switch" data-cta-type="wedding">日本語</a>'
                  '<a href="/es/" hreflang="es" data-cta="lang_switch" data-cta-type="wedding">ES</a></span>')
     elif cur in ALTS:   # 有英文版的分頁（例：座位小工具）：中文／EN 切換
-        langs = '<span class="langs">' + "".join(f'<a href="{u}" hreflang="{h}"{here if u == cur else ""} data-cta="lang_switch" data-cta-type="wedding">{"中文" if h == "zh-Hant" else "EN"}</a>' for h, u in ALTS[cur] if h != "x-default") + "</span>"
+        langs = lang_links(cur)
     quote = "#quote" if cur == "/" else "/#quote"
     desk = (f'<nav class="nav" aria-label="網站選單">{links}{langs}'
             f'<a class="pill" href="{quote}" data-cta="hero_quote" data-cta-type="wedding">估價 <span class="arr">→</span></a></nav>')
@@ -861,7 +867,7 @@ seat_ld = [{"@type": "WebApplication", "name": "婚禮座位表小工具", "url"
 built.append(page("/seating/", "婚禮座位小工具", "婚禮座位表小工具｜Excel 名單上傳、自動排桌、免費使用｜編織日和",
                   "免費的婚禮座位表小工具：下載 Excel 範本填好賓客名單，上傳後依男方、女方與群組自動分桌，手機點一下就能換桌。排好可下載 Excel、列印依姓名查座位，名單只存在你的瀏覽器，不會上傳。",
                   "喜帖|座位小工具|婚禮座位表自動排桌", seat_body, seat_ld,
-                  extra_js='<script src="/assets/seating.js?v=7" defer></script>\n'))
+                  extra_js='<script src="/assets/seating.js?v=8" defer></script>\n'))
 
 # ── 座位小工具英文版 /en/seating/（2026-12-02 Alison）：同一支 seating.js（看 <html lang> 切換），範本 en/seating/template.xlsx ──
 SEAT_FAQ_EN = [
@@ -872,16 +878,31 @@ SEAT_FAQ_EN = [
     ("Will my seating chart still be there on another device?", "The list is saved in the browser of the device you used. Before switching, click \"Download Excel\", then upload that file on the new device to continue with the same tables."),
     ("Does it work on a phone?", "Yes. Tap a name, then tap a table to move them. On a computer you can drag and drop."),
 ]
-EN_TOP = """<header class="top">
+# 海外版頁面（英文、日文）的頁首、頁尾、字型；頁尾取自各語言首頁
+INTL = {
+    "en": dict(html="en", og_locale="en_US", page_lang="en", site=" · Illustrated Wedding", menu="Menu",
+               nav=[("/en/#menu", "Prices"), ("/en/#web", "Invitations"), ("/en/seating/", "Seating planner")], quote="Quote",
+               fonts="family=Inter:wght@400;500;700", serif='"Bodoni Moda", serif', sans='"Inter", system-ui, sans-serif'),
+    "ja": dict(html="ja", og_locale="ja_JP", page_lang="ja", site=" · 似顔絵ウェディング", menu="メニュー",
+               nav=[("/ja/#menu", "料金"), ("/ja/#web", "招待状"), ("/ja/seating/", "席次表ツール")], quote="見積もり",
+               fonts="family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700", serif='"Noto Serif JP", serif', sans='"Noto Sans JP", system-ui, sans-serif'),
+}
+for _lg, _t in INTL.items():
+    _home = open(os.path.join(ROOT, _lg, "index.html"), encoding="utf-8").read()
+    _t["foot"] = _home[_home.index('<footer class="end">'):_home.index("</footer>") + 9].replace('href="#quote"', f'href="/{_lg}/#quote"').replace(' aria-current="page"', "")
+    _t["css"] = (f'<link href="https://fonts.googleapis.com/css2?{_t["fonts"]}&display=swap" rel="stylesheet">\n'
+                 f'<style>:root {{ --serif: {_t["serif"]}; --sans: {_t["sans"]}; }} .nav .langs a {{ display: inline-block !important; }} .langs a[aria-current] {{ background: var(--blush); color: var(--wine); font-weight: 700; }} @media (max-width: 420px) {{ .top .pill {{ display: none; }} }}</style>')
+
+
+def intl_top(lg, cur):
+    t = INTL[lg]
+    links = "".join(f'<a href="{u}"{' aria-current="page"' if u == cur else ""}>{n}</a>' for u, n in t["nav"])
+    return f"""<header class="top">
   <div class="wrap">
-    <a class="kh-brand" href="/en/" data-google-vignette="false" data-cta="brand_hub" data-cta-type="wedding"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt="">Knitting Hiyori<span class="site"> · Illustrated Wedding</span></a>
-    <nav class="nav" aria-label="Menu"><a href="/en/#menu">Prices</a><a href="/en/#web">Invitations</a><a href="/en/seating/" aria-current="page">Seating planner</a><span class="langs"><a href="/seating/" hreflang="zh-Hant" data-cta="lang_switch" data-cta-type="wedding">中文</a><a href="/en/seating/" hreflang="en" aria-current="page" data-cta="lang_switch" data-cta-type="wedding">EN</a></span><a class="pill" href="/en/#quote" data-cta="hero_quote" data-cta-type="wedding">Quote <span class="arr">→</span></a></nav>
+    <a class="kh-brand" href="/{lg}/" data-google-vignette="false" data-cta="brand_hub" data-cta-type="wedding"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt="">Knitting Hiyori<span class="site">{t['site']}</span></a>
+    <nav class="nav" aria-label="{t['menu']}">{links}{lang_links(cur)}<a class="pill" href="/{lg}/#quote" data-cta="hero_quote" data-cta-type="wedding">{t['quote']} <span class="arr">→</span></a></nav>
   </div>
 </header>"""
-_en_home = open(os.path.join(ROOT, "en", "index.html"), encoding="utf-8").read()
-EN_FOOT = _en_home[_en_home.index('<footer class="end">'):_en_home.index("</footer>") + 9].replace('href="#quote"', 'href="/en/#quote"').replace(' aria-current="page"', "")
-EN_CSS = """<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-<style>:root { --serif: "Bodoni Moda", serif; --sans: "Inter", system-ui, sans-serif; } .nav .langs a { display: inline-block !important; } .langs a[aria-current] { background: var(--blush); color: var(--wine); font-weight: 700; } @media (max-width: 420px) { .top .pill { display: none; } }</style>"""
 
 seat_body_en = f"""  <section class="page-hero">
     <div class="wrap">
@@ -1001,12 +1022,13 @@ seat_body_en = f"""  <section class="page-hero">
   <div class="seat-toast" id="s-toast" role="status" hidden></div>"""
 
 
-def page_en(url, title, desc, ga_title, body, ld, crumbs, extra_js):
+def page_intl(lg, url, title, desc, ga_title, body, ld, crumbs, extra_js):
+    t = INTL[lg]
     alts = "".join(f'\n<link rel="alternate" hreflang="{h}" href="{SITE}{u}">' for h, u in ALTS.get(url, []))
     graph = {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]}, *ld]}
     doc = f"""<!doctype html>
-<html lang="en">
+<html lang="{t['html']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1015,27 +1037,27 @@ def page_en(url, title, desc, ga_title, body, ld, crumbs, extra_js):
 <link rel="canonical" href="{SITE}{url}">{alts}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Knitting Hiyori">
-<meta property="og:title" content="{html.escape(title.rsplit(' | ', 1)[0])}">
+<meta property="og:title" content="{html.escape(re.sub(r'( \| |｜)[^|｜]*$', '', title))}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{SITE}{url}">
 <meta property="og:image" content="{SITE}/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="{t['og_locale']}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{SITE}/assets/og.jpg">
 <meta name="robots" content="index, follow, max-image-preview:large">
 {icons_fonts}
 {styles}
 {PAGE_CSS}
-{EN_CSS}
+{t['css']}
 <!-- wedding 子網域：不放 Travelpayouts、不放 Google 廣告（core §1） -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQZHTYTRMQ"></script>
 <script>
 window.dataLayer=window.dataLayer||[];
 function gtag(){{dataLayer.push(arguments);}}
 gtag("js",new Date());
-gtag("set",{{content_group:"wedding",page_lang:"en",page_title:"{ga_title}"}});
+gtag("set",{{content_group:"wedding",page_lang:"{t['page_lang']}",page_title:"{ga_title}"}});
 gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{{cookie_domain:".knittinghiyori.com",debug_mode:true}}:{{cookie_domain:".knittinghiyori.com"}});
 </script>
 <script type="application/ld+json">
@@ -1044,13 +1066,13 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{{cookie_doma
 <meta name="spec-version" content="{SPEC}">
 </head>
 <body>
-{EN_TOP}
+{intl_top(lg, url)}
 
 <main>
 {body}
 </main>
 
-{EN_FOOT}
+{t['foot']}
 
 {ANIM}
 {extra_js}{track}
@@ -1068,11 +1090,147 @@ seat_ld_en = [{"@type": "WebApplication", "name": "Wedding Seating Chart Maker",
                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
                "description": "Upload an Excel guest list and auto-seat your wedding by side and group, keep certain guests apart, fine-tune by drag and drop, and export to Excel or print. Your list stays in your browser."},
               {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SEAT_FAQ_EN]}]
-built.append(page_en("/en/seating/", "Free Wedding Seating Chart Maker | Excel Upload & Auto-Seat | Knitting Hiyori",
+built.append(page_intl("en", "/en/seating/", "Free Wedding Seating Chart Maker | Excel Upload & Auto-Seat | Knitting Hiyori",
                      "Free wedding seating chart maker: fill in the Excel template, upload it and guests are seated by side and group automatically. Keep certain guests apart, tap or drag to fine-tune, then download Excel or print. Your list never leaves your browser.",
                      "喜帖|座位小工具|英文版婚禮座位表", seat_body_en, seat_ld_en,
                      [("Illustrated Wedding", "/en/"), ("Wedding seating planner", "/en/seating/")],
-                     '<script src="/assets/seating.js?v=7" defer></script>\n'))
+                     '<script src="/assets/seating.js?v=8" defer></script>\n'))
+
+# ── 座位小工具日文版 /ja/seating/（2026-12-02 Alison）：同一支 seating.js，範本 ja/seating/template.xlsx ──
+SEAT_FAQ_JA = [
+    ("ゲストリストはどこかにアップロードされますか？", "されません。リストはお使いのブラウザの中だけで読み込み・保存され、私たちやほかのサーバーには送られません。Google アナリティクスで記録するのはボタンの利用状況だけで、名前は一切記録しません。"),
+    ("Google スプレッドシートや Numbers でも使えますか？", "使えます。テンプレートを Google スプレッドシートや Numbers で開いて記入し、Excel（.xlsx）か CSV でダウンロードしてから、このページでアップロードしてください。"),
+    ("家族やカップルはどう書けばいいですか？", "家族やカップルは 1 行にまとめ、「人数」に合計を入れます。同じ組は必ず同じテーブルになります。別の行の人を同じテーブルにしたいときは、「同じテーブル」に同じ記号（例：A1）を入れてください。"),
+    ("同じテーブルにしたくない人を設定できますか？", "できます。ステップ 3 の「別テーブルにしたい人」で 2 人を選んで「追加」を押すか、テンプレートの「別テーブル」の列に相手の名前を入れます（複数なら「、」で区切ります）。自動配席では同じテーブルにならず、手動で同じテーブルに動かしたときはお知らせが出ます。"),
+    ("別のスマホやパソコンでも続きから作れますか？", "リストは使った端末のブラウザに保存されます。端末を変える前に「Excel をダウンロード」を押し、新しい端末でそのファイルをアップロードすれば、同じテーブル配置のまま続けられます。"),
+    ("スマホでも使えますか？", "使えます。名前をタップしてから移動先のテーブルをタップすると席を移せます。パソコンならドラッグでも動かせます。"),
+]
+seat_body_ja = f"""  <section class="page-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="/ja/">似顔絵ウェディング</a> › 席次表ツール</p>
+      <h1>無料のウェディング席次表ツール<br>リストを入れるだけで自動配席</h1>
+      <p class="lead">Excel テンプレートをダウンロードして、パートナーやご両親と一緒にゲストを記入。アップロードすると、新郎側・新婦側とグループごとに自動でテーブルを分けます。あとはタップやドラッグで調整するだけ。Excel のダウンロード、印刷、会場に送るテキストのコピーもできます。無料で、リストはブラウザの中だけに保存されます。</p>
+      <div class="acts"><a class="pill" href="#tool">席次表を作る <span class="arr">→</span></a><a class="pill ghost" href="/ja/seating/template.xlsx" download data-cta="seat_template_hero" data-cta-type="wedding">⬇ テンプレート</a></div>
+    </div>
+  </section>
+  <link rel="stylesheet" href="/assets/seating.css?v=4">
+  <section class="seat-sec" id="tool">
+    <div class="wrap">
+      <div class="seat-app">
+        <ol class="seat-steps" aria-label="ステップ"><li><a href="#s-list-card">① ゲスト</a></li><li><a href="#s-tables-card">② テーブル</a></li><li><a href="#s-board-card">③ 配席</a></li><li><a href="#s-export">④ 書き出し</a></li></ol>
+
+        <div class="seat-card" id="s-list-card">
+          <span class="kicker">Step 1</span>
+          <h2>ゲストリストを入れる</h2>
+          <p>1 行に 1 組（家族は 1 行にまとめます）。テンプレートにはプルダウンと記入方法が入っています。保存してからアップロードしてください。</p>
+          <div class="seat-demo" id="s-demo" hidden><b>👀 下はサンプルのリストです</b>。どんなふうに配席されるか試してみてください（名前をタップして移動、ダウンロードや印刷も試せます）。お二人のリストをアップロードするか 1 組追加すると、サンプルは自動で消えます。<button type="button" id="s-demo-clear">サンプルを消して最初から作る</button></div>
+          <div class="seat-acts">
+            <a class="pill ghost" href="/ja/seating/template.xlsx" download data-cta="seat_template" data-cta-type="wedding">⬇ Excel テンプレートをダウンロード</a>
+            <label class="pill">⬆ ゲストリストをアップロード<input type="file" id="s-file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden></label>
+          </div>
+          <div class="seat-drop" id="s-drop">パソコンなら .xlsx や .csv ファイルをここにドロップしても OK</div>
+          <div id="s-report" hidden aria-live="polite"></div>
+          <details class="seat-add">
+            <summary>＋ 1 組追加する</summary>
+            <form id="s-add" class="seat-form" autocomplete="off">
+              <label>名前<input name="name" required maxlength="40" placeholder="例：山田さん一家"></label>
+              <label>人数<input name="n" type="number" min="1" max="30" value="1" inputmode="numeric"></label>
+              <label>関係<select name="side"><option value="">（なし）</option><option value="男方">新郎側</option><option value="女方">新婦側</option><option value="共同">共通</option></select></label>
+              <label>グループ<input name="group" maxlength="20" placeholder="例：大学の友人"></label>
+              <button class="pill" type="submit">追加</button>
+            </form>
+          </details>
+          <div id="s-guests"></div>
+        </div>
+
+        <div class="seat-card" id="s-tables-card">
+          <span class="kicker">Step 2</span>
+          <h2>テーブルを設定する</h2>
+          <p>丸テーブルは 1 卓 8〜10 名が目安です。アップロードした Excel の「テーブル設定」シートに記入があれば、その設定を使います。</p>
+          <div class="seat-set">
+            <label>1 テーブルの席数<input id="s-seats" type="number" min="1" max="30" value="10" inputmode="numeric"></label>
+            <label>テーブル数（メイン以外）<input id="s-count" type="number" min="1" max="200" value="1" inputmode="numeric"></label>
+            <label class="chk"><input id="s-main" type="checkbox" checked>メインテーブルあり</label>
+            <label>メインテーブルの席数<input id="s-main-seats" type="number" min="1" max="30" value="12" inputmode="numeric"></label>
+            <button class="pill ghost" type="button" id="s-apply">反映する</button>
+          </div>
+          <p class="seat-hint" id="s-suggest"></p>
+        </div>
+
+        <div class="seat-card" id="s-board-card">
+          <span class="kicker">Step 3</span>
+          <h2>配席と微調整</h2>
+          <div class="seat-acts">
+            <button class="pill" type="button" id="s-auto">自動配席 <span class="arr">→</span></button>
+            <button class="pill ghost" type="button" id="s-clear-seats">全員を外してやり直す</button>
+          </div>
+          <details class="seat-avoid" open>
+            <summary>🚫 別テーブルにしたい人 <span id="s-avoid-n"></span></summary>
+            <div class="seat-avoid-row">
+              <select id="s-avoid-a" aria-label="1 人目"></select><span class="x">✕</span>
+              <select id="s-avoid-b" aria-label="2 人目"></select>
+              <button class="pill ghost" type="button" id="s-avoid-add">追加</button>
+            </div>
+            <ul id="s-avoid-list"></ul>
+          </details>
+          <p class="seat-hint" id="s-hint"></p>
+          <div class="seat-legend"><span class="m">新郎側</span><span class="f">新婦側</span></div>
+          <div class="seat-warn" id="s-warn" aria-live="polite"></div>
+          <div class="seat-pool" id="s-pool"></div>
+          <div class="seat-board" id="s-board"></div>
+        </div>
+
+        <div class="seat-card" id="s-export">
+          <span class="kicker">Step 4</span>
+          <h2>席次表を書き出す</h2>
+          <p>Excel には「席次表」（会場向け）、「名前で席を探す」（受付向け）、もう一度アップロードできるゲストリストが入っています。</p>
+          <div class="seat-acts">
+            <button class="pill" type="button" id="s-xlsx">⬇ Excel をダウンロード</button>
+            <button class="pill ghost" type="button" id="s-printbtn">🖨 印刷／PDF 保存</button>
+            <button class="pill ghost" type="button" id="s-copy">テキストでコピー</button>
+          </div>
+        </div>
+
+        <p class="seat-privacy"><span>🔒 リストはこの端末のブラウザにだけ保存され、アップロードされません。</span><button type="button" id="s-reset">この端末のリストを消す</button></p>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="chapter"><span class="no">✦</span><div><span class="kicker">How to</span><h2>3 ステップで席次表</h2></div></div>
+      <div class="seat-how">
+        <div><span class="n">1</span><b>みんなでリストを記入</b><p>Excel テンプレートをパートナーやご両親に送り、新郎側・新婦側それぞれで記入。家族は 1 行にまとめて合計人数を入れるだけ。</p></div>
+        <div><span class="n">2</span><b>アップロードで自動配席</b><p>同じグループの人はできるだけ同じテーブルに。「別テーブルにしたい人」は同じテーブルにならず、メインテーブル指定の人は先に配置されます。</p></div>
+        <div><span class="n">3</span><b>調整して書き出し</b><p>名前をタップしてからテーブルをタップで移動。完成したら Excel を会場に送ったり、「名前で席を探す」を印刷して受付に置いたり。</p></div>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="bundle" style="grid-template-columns:1fr">
+        <div><span class="kicker">Illustrated wedding</span><h3>席次が決まったら、招待状は？</h3><p>お二人を全身カラーの似顔絵に描いて、出欠フォーム・地図・カウントダウン付きの Web 招待状に仕上げます。すべてデータ納品なので、海外からもご依頼いただけます。</p></div>
+        <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill" href="/ja/#menu" data-cta="seat_service" data-cta-type="wedding">料金を見る <span class="arr">→</span></a><a class="pill ghost" href="/ja/#portfolio" data-cta="seat_caricature" data-cta-type="wedding">似顔絵を見る</a></div>
+      </div>
+    </div>
+  </section>
+  <section id="faq">
+    <div class="wrap">
+      <div class="chapter"><span class="no">✦</span><div><span class="kicker">FAQ</span><h2>よくある質問</h2></div></div>
+      {faq_html(SEAT_FAQ_JA)}
+    </div>
+  </section>
+  <div class="seat-print" id="s-print" aria-hidden="true"></div>
+  <div class="seat-toast" id="s-toast" role="status" hidden></div>"""
+seat_ld_ja = [{"@type": "WebApplication", "name": "ウェディング席次表ツール", "url": SITE + "/ja/seating/", "applicationCategory": "UtilitiesApplication",
+               "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": True, "publisher": PROVIDER,
+               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+               "description": "Excel のゲストリストをアップロードすると、新郎側・新婦側とグループごとに自動で配席。別テーブルにしたい人の指定、ドラッグでの調整、Excel 書き出しと印刷ができます。リストはブラウザの中だけに保存。"},
+              {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SEAT_FAQ_JA]}]
+built.append(page_intl("ja", "/ja/seating/", "無料のウェディング席次表ツール｜Excel アップロードで自動配席｜Knitting Hiyori",
+                       "無料で使えるウェディング席次表ツール。Excel テンプレートにゲストを記入してアップロードすると、新郎側・新婦側とグループごとに自動でテーブル分け。別テーブルにしたい人の指定、タップやドラッグでの調整、Excel ダウンロードや印刷も。リストはブラウザの外に出ません。",
+                       "喜帖|座位小工具|日文版婚禮座位表", seat_body_ja, seat_ld_ja,
+                       [("似顔絵ウェディング", "/ja/"), ("席次表ツール", "/ja/seating/")],
+                       '<script src="/assets/seating.js?v=8" defer></script>\n'))
 
 # ── 部落格文章與首頁（輔助函式在上面「部落格共用」） ──
 AUTHOR = [{"@type": "Person", "name": "Zoe"}, {"@type": "Person", "name": "Alison"}]
@@ -1147,6 +1305,7 @@ LASTMOD = {post_url(P): P["modified"] for P in POSTS}
 LASTMOD["/blog/"] = max(LASTMOD.values(), default=TODAY)
 LASTMOD["/seating/"] = "2026-12-02"
 LASTMOD["/en/seating/"] = "2026-12-02"
+LASTMOD["/ja/seating/"] = "2026-12-02"
 LASTMOD["/blog/"] = max(LASTMOD["/blog/"], "2026-12-01")
 rows = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{max(TODAY, LASTMOD.get(u, TODAY))}</lastmod></url>\n" for u, ok in built if ok)
 sm = sm.replace("</urlset>", f"  <!--HY-PAGES-->\n{rows}  <!--/HY-PAGES-->\n</urlset>")
