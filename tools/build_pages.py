@@ -29,10 +29,12 @@ PAGES = [  # (網址, 選單文字)
 ]
 
 # 「婚禮籌備」下拉選單：文章與免費小工具（Alison 2026-12-01）
-TOOLS_URLS = ["/seating/"]
+TOOLS_URLS = ["/seating/", "/star-map/"]
+GIFT_URLS = ["/star-map/"]   # 「紀念與送禮」類的小工具：麵包屑寫「免費小工具」，不是「婚禮籌備」（Alison 2026-12-02）
 # 有英文版的頁面：hreflang 與語言切換（2026-12-02 座位小工具英文版）
 ALTS = {u: [("zh-Hant", "/seating/"), ("en", "/en/seating/"), ("x-default", "/seating/")] for u in ("/seating/", "/en/seating/")}
-PLAN_MENU = [("/blog/", "籌備文章"), ("/seating/", "婚禮座位小工具")]
+ALTS.update({u: [("zh-Hant", "/star-map/"), ("en", "/en/star-map/"), ("x-default", "/star-map/")] for u in ("/star-map/", "/en/star-map/")})
+PLAN_MENU = [("/blog/", "籌備文章"), ("/seating/", "婚禮座位小工具"), ("/star-map/", "星空紀念圖")]
 
 idx_path = os.path.join(ROOT, "index.html")
 zh = open(idx_path, encoding="utf-8").read()
@@ -170,6 +172,7 @@ PAGE_CSS = """<style>
 .post-list span { color: var(--muted); font-size: 15px; }
 .post-list.tools a { border-color: var(--wine); }
 .post-list.tools .go { display: block; margin-top: 8px; color: var(--wine); font-weight: 700; font-size: 14.5px; }
+.tool-grp { font-family: var(--serif); color: var(--wine); font-size: 17px; margin: 18px 0 10px; }
 /* 電子喜帖：範例入口、安心說明、三步驟 */
 .samples { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
 .samples a { display: block; text-decoration: none; background: var(--cream); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; transition: border-color .2s, transform .2s; }
@@ -286,12 +289,12 @@ def faq_ld(qa):
 
 
 def crumbs_ld(url, name):
-    trail = [("似顏繪喜帖", "/")] + ([("婚禮籌備", "/blog/")] if (url.startswith("/blog/") and url != "/blog/") or url in TOOLS_URLS else []) + [(name, url)]
+    trail = [("似顏繪喜帖", "/")] + ([("免費小工具", "/blog/#tools")] if url in GIFT_URLS else [("婚禮籌備", "/blog/")] if (url.startswith("/blog/") and url != "/blog/") or url in TOOLS_URLS else []) + [(name, url)]
     return {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(trail)]}
 
 
-def page(url, name, title, desc, ga_title, body, ld=(), robots="index, follow, max-image-preview:large", extra_js="", og_image="/assets/og.jpg", og_alt="", article=None):
+def page(url, name, title, desc, ga_title, body, ld=(), robots="index, follow, max-image-preview:large", extra_js="", og_image="/assets/og.jpg", og_alt="", article=None, tool_id=""):
     alts = "".join(f'\n<link rel="alternate" hreflang="{h}" href="{SITE}{u}">' for h, u in ALTS.get(url, []))
     graph = {"@context": "https://schema.org", "@graph": [crumbs_ld(url, name), *ld]}
     alt_tag = f'\n<meta property="og:image:alt" content="{html.escape(og_alt)}">' if og_alt else ""
@@ -326,7 +329,7 @@ def page(url, name, title, desc, ga_title, body, ld=(), robots="index, follow, m
 window.dataLayer=window.dataLayer||[];
 function gtag(){{dataLayer.push(arguments);}}
 gtag("js",new Date());
-gtag("set",{{content_group:"wedding",page_lang:"zh-Hant",page_title:"{ga_title}"}});
+gtag("set",{{content_group:"wedding",page_lang:"zh-Hant",page_title:"{ga_title}"{f',tool_id:"{tool_id}"' if tool_id else ""}}});
 gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{{cookie_domain:".knittinghiyori.com",debug_mode:true}}:{{cookie_domain:".knittinghiyori.com"}});
 </script>
 <script type="application/ld+json">
@@ -872,10 +875,13 @@ SEAT_FAQ_EN = [
     ("Will my seating chart still be there on another device?", "The list is saved in the browser of the device you used. Before switching, click \"Download Excel\", then upload that file on the new device to continue with the same tables."),
     ("Does it work on a phone?", "Yes. Tap a name, then tap a table to move them. On a computer you can drag and drop."),
 ]
-EN_TOP = """<header class="top">
+def en_top(cur):   # 英文分頁的頁首：Seating planner、Star map 兩個小工具，目前這頁加 aria-current（2026-12-02 加星空圖）
+    here = ' aria-current="page"'
+    zh_alt = dict((h, u) for h, u in ALTS.get(cur, [])).get("zh-Hant", "/")
+    return f"""<header class="top">
   <div class="wrap">
     <a class="kh-brand" href="/en/" data-google-vignette="false" data-cta="brand_hub" data-cta-type="wedding"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt="">Knitting Hiyori<span class="site"> · Illustrated Wedding</span></a>
-    <nav class="nav" aria-label="Menu"><a href="/en/#menu">Prices</a><a href="/en/#web">Invitations</a><a href="/en/seating/" aria-current="page">Seating planner</a><span class="langs"><a href="/seating/" hreflang="zh-Hant" data-cta="lang_switch" data-cta-type="wedding">中文</a><a href="/en/seating/" hreflang="en" aria-current="page" data-cta="lang_switch" data-cta-type="wedding">EN</a></span><a class="pill" href="/en/#quote" data-cta="hero_quote" data-cta-type="wedding">Quote <span class="arr">→</span></a></nav>
+    <nav class="nav" aria-label="Menu"><a href="/en/#menu">Prices</a><a href="/en/#web">Invitations</a><a href="/en/seating/"{here if cur == "/en/seating/" else ""}>Seating planner</a><a href="/en/star-map/"{here if cur == "/en/star-map/" else ""}>Star map</a><span class="langs"><a href="{zh_alt}" hreflang="zh-Hant" data-cta="lang_switch" data-cta-type="wedding">中文</a><a href="{cur}" hreflang="en" aria-current="page" data-cta="lang_switch" data-cta-type="wedding">EN</a></span><a class="pill" href="/en/#quote" data-cta="hero_quote" data-cta-type="wedding">Quote <span class="arr">→</span></a></nav>
   </div>
 </header>"""
 _en_home = open(os.path.join(ROOT, "en", "index.html"), encoding="utf-8").read()
@@ -1001,7 +1007,7 @@ seat_body_en = f"""  <section class="page-hero">
   <div class="seat-toast" id="s-toast" role="status" hidden></div>"""
 
 
-def page_en(url, title, desc, ga_title, body, ld, crumbs, extra_js):
+def page_en(url, title, desc, ga_title, body, ld, crumbs, extra_js, tool_id=""):
     alts = "".join(f'\n<link rel="alternate" hreflang="{h}" href="{SITE}{u}">' for h, u in ALTS.get(url, []))
     graph = {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]}, *ld]}
@@ -1035,7 +1041,7 @@ def page_en(url, title, desc, ga_title, body, ld, crumbs, extra_js):
 window.dataLayer=window.dataLayer||[];
 function gtag(){{dataLayer.push(arguments);}}
 gtag("js",new Date());
-gtag("set",{{content_group:"wedding",page_lang:"en",page_title:"{ga_title}"}});
+gtag("set",{{content_group:"wedding",page_lang:"en",page_title:"{ga_title}"{f',tool_id:"{tool_id}"' if tool_id else ""}}});
 gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{{cookie_domain:".knittinghiyori.com",debug_mode:true}}:{{cookie_domain:".knittinghiyori.com"}});
 </script>
 <script type="application/ld+json">
@@ -1044,7 +1050,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{{cookie_doma
 <meta name="spec-version" content="{SPEC}">
 </head>
 <body>
-{EN_TOP}
+{en_top(url)}
 
 <main>
 {body}
@@ -1073,6 +1079,227 @@ built.append(page_en("/en/seating/", "Free Wedding Seating Chart Maker | Excel U
                      "喜帖|座位小工具|英文版婚禮座位表", seat_body_en, seat_ld_en,
                      [("Illustrated Wedding", "/en/"), ("Wedding seating planner", "/en/seating/")],
                      '<script src="/assets/seating.js?v=7" defer></script>\n'))
+
+# ── 星空紀念圖（2026-12-02 Alison；程式 assets/star-map.js、樣式 assets/star-map.css、資料 assets/star-map/）──
+# 分類是「紀念與送禮」（不是婚禮籌備）：週年紀念排第一，婚禮只是其中一種情境。中英文同一支 JS（看 <html lang> 切換）。
+SM_V = 1   # 改 JS／CSS 時加一
+
+
+def sm_tool(T):
+    """工具本體（中英共用骨架，T 是文字）"""
+    return f"""  <link rel="stylesheet" href="/assets/star-map.css?v={SM_V}">
+  <section class="sm-sec" id="tool">
+    <div class="wrap">
+      <div class="sm-app" id="sm-app">
+        <div class="sm-card sm-pvc">
+          <div class="sm-pv phone" id="sm-pv">
+            <canvas id="sm-cv" role="img" aria-label="{T['pv']}"></canvas>
+            <div class="sm-clk" id="sm-clk" aria-hidden="true"><span>{T['clk']}</span><b>9:41</b></div>
+          </div>
+          <p class="sm-dim" id="sm-dim"></p>
+          <label class="sm-tg" id="sm-clock-row"><input type="checkbox" id="sm-clock" checked>{T['clock']}</label>
+          <div class="sm-acts"><button class="pill sm-save" type="button">{T['save']} <span class="arr">→</span></button></div>
+          <button class="sm-lnk" id="sm-shareset" type="button">{T['shareset']}</button>
+          <p class="sm-note" id="sm-note" aria-live="polite"></p>
+          <div class="sm-after" id="sm-after" hidden>
+            <b>{T['after_h']}</b>
+            <p>{T['after_p']}</p>
+            <div class="acts"><a class="pill" href="mailto:theperfectmatchfilters@gmail.com" data-sm-quote data-cta="star_quote" data-cta-type="wedding">{T['ask']} <span class="arr">→</span></a><a class="pill ghost" href="{T['folio']}" data-cta="star_caricature" data-cta-type="wedding">{T['see']}</a></div>
+          </div>
+        </div>
+        <div class="sm-opts">
+          <div class="sm-card"><h2><span class="sm-step">1</span>{T['c1']}</h2><div class="sm-chips" id="sm-occ" role="group" aria-label="{T['c1']}"></div></div>
+          <div class="sm-card">
+            <h3><span class="sm-step">2</span>{T['c2']}</h3>
+            <div class="sm-row">
+              <label class="sm-field">{T['date']}<input class="sm-in" type="date" id="sm-date" min="1900-01-01" max="2100-12-31"></label>
+              <label class="sm-field">{T['time']}<input class="sm-in" type="time" id="sm-time" step="60"></label>
+            </div>
+            <div class="sm-place">
+              <label class="sm-field" for="sm-place">{T['place']}</label>
+              <div class="sm-place-row"><input class="sm-in" id="sm-place" type="search" autocomplete="off" placeholder="{T['place_ph']}" aria-controls="sm-place-list"><button class="sm-geo" type="button" id="sm-geo">{T['geo']}</button></div>
+              <ul class="sm-list" id="sm-place-list" hidden></ul>
+              <p class="sm-sel" id="sm-place-sel"></p>
+            </div>
+            <details class="sm-adv">
+              <summary>{T['adv']}</summary>
+              <div class="sm-row">
+                <label class="sm-field">{T['lat']}<input class="sm-in" id="sm-lat" type="number" step="0.01" min="-90" max="90" inputmode="decimal"></label>
+                <label class="sm-field">{T['lng']}<input class="sm-in" id="sm-lng" type="number" step="0.01" min="-180" max="180" inputmode="decimal"></label>
+                <label class="sm-field">{T['cname']}<input class="sm-in" id="sm-cname" maxlength="30" placeholder="{T['cname_ph']}"></label>
+                <label class="sm-field">{T['off']}<select class="sm-in" id="sm-off"></select></label>
+              </div>
+              <button class="pill ghost" type="button" id="sm-coord-apply">{T['apply']}</button>
+            </details>
+            <p class="sm-hint">{T['c2_hint']}</p>
+          </div>
+          <div class="sm-card">
+            <h3><span class="sm-step">3</span>{T['c3']}</h3>
+            <div class="sm-chips" id="sm-fmt" role="group" aria-label="{T['c3']}"></div>
+            <label class="sm-field" id="sm-dev-row" style="margin-top:12px">{T['dev']}<select class="sm-in" id="sm-dev"></select></label>
+          </div>
+          <div class="sm-card"><h3><span class="sm-step">4</span>{T['c4']}</h3><div class="sm-chips" id="sm-theme" role="group" aria-label="{T['c4']}"></div></div>
+          <div class="sm-card"><h3><span class="sm-step">5</span>{T['c5']}</h3><div class="sm-chips" id="sm-fig" role="group" aria-label="{T['c5']}"></div><p class="sm-hint">{T['c5_hint']}</p></div>
+          <div class="sm-card">
+            <h3><span class="sm-step">6</span>{T['c6']}</h3>
+            <label class="sm-field">{T['title']}<input class="sm-in" id="sm-title" maxlength="40"></label>
+            <label class="sm-field" style="margin-top:10px">{T['sub']}<input class="sm-in" id="sm-sub" maxlength="60"></label>
+            <div style="margin-top:10px">
+              <label class="sm-tg"><input type="checkbox" id="sm-lines">{T['t_lines']}</label>
+              <label class="sm-tg"><input type="checkbox" id="sm-labels">{T['t_labels']}</label>
+              <label class="sm-tg"><input type="checkbox" id="sm-planets">{T['t_planets']}</label>
+              <label class="sm-tg"><input type="checkbox" id="sm-coords">{T['t_coords']}</label>
+            </div>
+          </div>
+          <p class="sm-privacy">{T['privacy']}</p>
+        </div>
+      </div>
+    </div>
+  </section>"""
+
+
+def sm_tail():
+    return """
+  <dialog class="sm-dlg" id="sm-idlg" aria-labelledby="sm-i-t"><h3><span id="sm-i-t">{imgT}</span><button class="x" type="button" id="sm-iclose" aria-label="{close}">×</button></h3><img id="sm-img" alt="{imgAlt}"></dialog>
+  <div class="sm-toast" id="sm-toast" role="status" hidden></div>
+  <div class="sm-bar" id="sm-bar"><span>{bar}</span><button type="button" class="lnkb" id="sm-bar-pv">{barPv}</button><button class="pill sm-save" type="button">{save}</button></div>"""
+
+
+SM_ZH = dict(
+    pv="星空紀念圖預覽", clk="1月24日 星期六", clock="預覽鎖定畫面時鐘（不會印在圖上）", save="存到手機／下載", shareset="把這組設定傳給另一半",
+    after_h="想把小人物換成你們嗎？", after_p="我們把你們畫成雙人似顏繪，放進同一片星空，給你列印級的檔案（A4、A3、8×10、12×16 吋）和手機桌布。NT$2,200。",
+    ask="寄信詢問", folio="/caricature/", see="先看似顏繪作品",
+    c1="紀念什麼？", c2="哪一天、幾點、在哪裡", date="日期", time="時間（當地時間）", place="地點", place_ph="搜尋城市或景點，例：淡水、東京", geo="📍 我的位置",
+    adv="找不到地點？直接填經緯度", lat="緯度（北為正）", lng="經度（東為正）", cname="地點名稱（印在圖上）", cname_ph="例：我們家頂樓", off="時區", apply="套用這個地點",
+    c2_hint="填當地時間就好，時區和夏令時間會自動換算。不知道幾點，晚上 8 點是很漂亮的預設。",
+    c3="做成什麼？", dev="你的手機（尺寸自動配合）", c4="風格", c5="星空下的人", c5_hint="小人物是示意，想換成你們兩個人的樣子，可以請我們畫似顏繪。",
+    c6="圖上的字", title="標題（空白就用情境的預設句）", sub="副標（空白就自動寫日期、時間、地點）",
+    t_lines="星座連線", t_labels="星座和行星名稱", t_planets="月亮與行星（照那天真實的位置）", t_coords="印上經緯度",
+    privacy="🔒 日期、地點和文字都只在你的瀏覽器裡計算，不會上傳。",
+)
+SM_EN = dict(
+    pv="Night sky map preview", clk="Saturday, January 24", clock="Preview the lock screen clock (not printed)", save="Save to phone / Download", shareset="Send these settings to your partner",
+    after_h="Want the little figures to look like you two?", after_p="We'll draw you both as an illustrated portrait under the same sky, with print-ready files (A4, A3, 8×10, 12×16 in) and a phone wallpaper. US$69.",
+    ask="Email us", folio="/en/#portfolio", see="See our portraits",
+    c1="What are you celebrating?", c2="Date, time and place", date="Date", time="Time (local time)", place="Place", place_ph="Search a city, e.g. Paris, Tokyo", geo="📍 My location",
+    adv="Can't find the place? Enter coordinates", lat="Latitude (north +)", lng="Longitude (east +)", cname="Place name (printed)", cname_ph="e.g. Our rooftop", off="Time zone", apply="Use this place",
+    c2_hint="Just enter the local time. Time zones and daylight saving are handled for you. Not sure of the time? 8 PM is a lovely default.",
+    c3="Make it a…", dev="Your phone (size matched automatically)", c4="Style", c5="Under the stars", c5_hint="The figures are placeholders. Want them to look like you? We can draw your portrait.",
+    c6="Text on the map", title="Title (leave blank for the default)", sub="Subtitle (leave blank for date, time and place)",
+    t_lines="Constellation lines", t_labels="Constellation and planet names", t_planets="Moon and planets (where they really were)", t_coords="Show coordinates",
+    privacy="🔒 Your date, place and text are calculated in your browser only. Nothing is uploaded.",
+)
+SM_FAQ = [
+    ("星空是真的嗎？", "是真的。依你選的日期、時間和地點，用天文公式算出那一刻約 4,000 顆肉眼看得到的星、月亮和五顆行星的位置。圖是北在上、東在左，跟躺著抬頭看天空的方向一樣。"),
+    ("日期和地點會被上傳嗎？", "不會。星空在你的瀏覽器裡計算和畫出來，日期、地點、文字都不會傳到我們或任何伺服器；GA4 只記錄選了哪種情境和風格。"),
+    ("可以印出來嗎？可以印多大？", "選「A4 直式」會輸出 2480 × 3508 像素，用 300 dpi 印 A4 剛好。想印更大、加框，或要 A3、12×16 吋的檔案，可以詢問「星空圖＋似顏繪」，我們會出列印級的檔案。"),
+    ("在國外結婚或旅行，時間要填哪裡的？", "填當地時間。選了地點之後，工具會依那個地方的時區換算，夏令時間也會算進去。"),
+    ("那個時間天還亮著，怎麼辦？", "工具會提醒你那時候天還亮、其實看不到星星，但圖上照樣會畫出星星真正的位置。想要更像夜晚，可以把時間改到晚上。"),
+    ("小人物可以換成我們嗎？", "可以。這就是「星空圖＋似顏繪」（NT$2,200）：我們照你們的照片畫雙人似顏繪，放進同一片星空。已經在我們這裡訂電子喜帖的新人，可以加購 NT$600，沿用喜帖的似顏繪，喜帖裡也會多一段「相遇那晚的星空」。"),
+    ("可以拿來賣或商用嗎？", "可以當手機桌布、送禮、列印掛在家裡、分享到社群；請不要把圖片本身拿去販售。"),
+]
+SM_FAQ_EN = [
+    ("Is it the real night sky?", "Yes. From your date, time and place we calculate where about 4,000 naked-eye stars, the Moon and five planets were at that moment. North is up and east is on the left, just like looking up at the sky."),
+    ("Are my date and place uploaded?", "No. The sky is calculated and drawn in your browser. Your date, place and text are never sent to us or any server. Google Analytics only records which occasion and style you picked."),
+    ("Can I print it? How big?", "Choose \"A4 portrait\" to get 2480 × 3508 pixels, which prints A4 at 300 dpi. For bigger prints, a frame-ready A3 or 12×16 in file, ask about the night sky map + portrait and we'll prepare print-ready files."),
+    ("We married abroad. Which time should I use?", "Use the local time where it happened. Once you pick the place, the time zone and daylight saving are handled automatically."),
+    ("It was still daylight at that time. Is that OK?", "The tool will let you know the sky was still bright and you couldn't actually see stars, but the map still shows where they really were. For a more night-like map, move the time to the evening."),
+    ("Can the figures look like us?", "Yes. That's our night sky map + illustrated portrait (US$69): we draw you both from your photos and place you under the same sky."),
+    ("Can I sell it or use it commercially?", "Use it as a wallpaper, a gift, a framed print at home or on social media. Please don't sell the image itself."),
+]
+sm_plans_zh = """  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="chapter"><span class="no">✦</span><div><span class="kicker">Keepsake</span><h2>想要更特別一點</h2></div></div>
+      <div class="sm-plans">
+        <div class="sm-plan"><span class="tag">FREE</span><h3>免費星空圖</h3><p class="price">NT$0</p><ul><li>真實星空、月亮與行星</li><li>手機桌布、A4、IG 正方形</li><li>小人物三組任選（男女、男男、女女）</li></ul><a class="pill ghost" href="#tool">現在就做</a></div>
+        <div class="sm-plan main"><span class="tag">MOST LOVED</span><h3>星空圖＋似顏繪</h3><p class="price">NT$2,200</p><ul><li>照片畫成雙人似顏繪，放進那晚的星空</li><li>列印級 PNG＋PDF：A4、A3、8×10、12×16 吋</li><li>手機桌布一起給</li><li>草稿免費改 2 次、排版改 1 次，約 2～3 週</li></ul><a class="pill" href="mailto:theperfectmatchfilters@gmail.com" data-sm-quote data-cta="star_quote" data-cta-type="wedding">寄信詢問 <span class="arr">→</span></a></div>
+        <div class="sm-plan"><span class="tag">ADD-ON</span><h3>喜帖加購：相遇那晚的星空</h3><p class="price">＋NT$600</p><ul><li>給已訂電子喜帖的新人</li><li>沿用喜帖的似顏繪，不用重畫</li><li>喜帖多一段「我們相遇那晚的星空」</li><li>同一張圖的列印檔</li></ul><a class="pill ghost" href="/web-invitation/" data-cta="star_invite" data-cta-type="wedding">看電子喜帖</a></div>
+      </div>
+      <p class="sm-hint" style="text-align:center">只提供數位檔，可以自己拿去印或找相片沖印店；我們不寄實體。</p>
+    </div>
+  </section>"""
+sm_plans_en = """  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="chapter"><span class="no">✦</span><div><span class="kicker">Keepsake</span><h2>Make it truly yours</h2></div></div>
+      <div class="sm-plans">
+        <div class="sm-plan"><span class="tag">FREE</span><h3>Free night sky map</h3><p class="price">US$0</p><ul><li>The real sky, Moon and planets</li><li>Phone wallpaper, A4 or square</li><li>Three pairs of figures to choose from</li></ul><a class="pill ghost" href="#tool">Make one now</a></div>
+        <div class="sm-plan main"><span class="tag">MOST LOVED</span><h3>Night sky map + portrait</h3><p class="price">US$69</p><ul><li>We draw you both from your photos, under that night's sky</li><li>Print-ready PNG + PDF: A4, A3, 8×10, 12×16 in</li><li>Phone wallpaper included</li><li>2 free sketch revisions, about 2–3 weeks</li></ul><a class="pill" href="mailto:theperfectmatchfilters@gmail.com" data-sm-quote data-cta="star_quote" data-cta-type="wedding">Email us <span class="arr">→</span></a></div>
+        <div class="sm-plan"><span class="tag">ADD-ON</span><h3>Add to your web invitation</h3><p class="price">+US$19</p><ul><li>For couples ordering our web invitation</li><li>Uses your invitation portrait, no redraw</li><li>Adds a “the night we met” sky section</li><li>Print-ready file of the same map</li></ul><a class="pill ghost" href="/en/#web" data-cta="star_invite" data-cta-type="wedding">See invitations</a></div>
+      </div>
+      <p class="sm-hint" style="text-align:center">Digital files only. Print them yourself or at any photo lab; we don't ship physical prints.</p>
+    </div>
+  </section>"""
+sm_how_zh = """  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="chapter"><span class="no">✦</span><div><span class="kicker">How to</span><h2>3 步驟做好星空紀念圖</h2></div></div>
+      <div class="sm-how">
+        <div><span class="n">1</span><b>選紀念的日子</b><p>週年、求婚、初次約會、相遇那天或婚禮當晚，選好情境就會帶入一句標題，也可以自己改。</p></div>
+        <div><span class="n">2</span><b>填時間和地點</b><p>搜尋城市或景點（淡水、九份、東京都找得到），算出那一刻頭頂上真正的星星、月亮和行星。</p></div>
+        <div><span class="n">3</span><b>挑風格，存起來</b><p>做成手機桌布、A4 列印或 IG 正方形，四種配色、三組小人物任選，按一下就存到手機。</p></div>
+      </div>
+    </div>
+  </section>"""
+sm_how_en = """  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="chapter"><span class="no">✦</span><div><span class="kicker">How to</span><h2>Make your star map in 3 steps</h2></div></div>
+      <div class="sm-how">
+        <div><span class="n">1</span><b>Pick your moment</b><p>Anniversary, proposal, first date, the night you met or your wedding night. Each comes with a title you can change.</p></div>
+        <div><span class="n">2</span><b>Add the time and place</b><p>Search any city. We calculate the real stars, Moon and planets that were above you at that moment.</p></div>
+        <div><span class="n">3</span><b>Choose a style and save</b><p>Phone wallpaper, A4 print or square post. Four color styles, three pairs of figures, one tap to save.</p></div>
+      </div>
+    </div>
+  </section>"""
+sm_rel_zh = """  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="bundle" style="grid-template-columns:1fr">
+        <div><span class="kicker">Wedding tools</span><h3>正在籌備婚禮？</h3><p>免費的婚禮座位表小工具：Excel 名單上傳，依男方、女方自動排桌，手機點一下就能換桌。</p></div>
+        <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill ghost" href="/seating/" data-cta="related_link" data-cta-type="wedding">婚禮座位表小工具</a><a class="pill ghost" href="/blog/" data-cta="related_link" data-cta-type="wedding">婚禮籌備文章</a></div>
+      </div>
+    </div>
+  </section>
+"""
+sm_body = hero('<a href="/blog/#tools">免費小工具</a> › 星空紀念圖', "星空紀念圖產生器<br>那一晚，頭頂上的星星",
+               "選一個日子、一個地方：週年紀念、求婚、第一次約會，或是婚禮當晚。我們算出那一刻真實的星空、月亮和行星，做成手機桌布、A4 列印或 IG 正方形圖。免費、不用註冊，資料只在你的瀏覽器。",
+               '<a class="pill" href="#tool">開始做 <span class="arr">→</span></a><a class="pill ghost" href="#faq">常見問題</a>') + "\n" + sm_tool(SM_ZH) + "\n" + sm_how_zh + "\n" + sm_plans_zh + "\n" + sm_rel_zh + faq_sec(SM_FAQ) + sm_tail().format(
+    imgT="長按圖片，存到照片", close="關閉", imgAlt="做好的星空紀念圖", bar="星空紀念圖", barPv="看預覽", save="存圖")
+sm_ld = [{"@type": "WebApplication", "name": "星空紀念圖產生器", "url": SITE + "/star-map/", "applicationCategory": "DesignApplication",
+          "operatingSystem": "Any", "inLanguage": "zh-Hant-TW", "isAccessibleForFree": True, "publisher": PROVIDER,
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"},
+          "featureList": ["依日期、時間、地點計算真實星空", "月亮與五顆行星", "手機桌布、A4 列印、IG 正方形", "四種風格", "台灣鄉鎮景點與世界城市搜尋", "資料只在瀏覽器"],
+          "description": "選日期、時間和地點，算出那一刻真實的星空、月亮和行星，做成手機桌布、A4 列印或 IG 正方形的紀念星空圖。適合週年紀念、求婚、初次約會與婚禮。"},
+         {"@type": "Service", "name": "星空圖＋似顏繪", "provider": PROVIDER, "areaServed": "TW", "offers": offer("星空圖＋似顏繪", 2200, "雙人似顏繪放進指定日期地點的星空，列印級數位檔與手機桌布")},
+         faq_ld(SM_FAQ)]
+built.append(page("/star-map/", "星空紀念圖", "星空紀念圖產生器｜週年紀念、求婚、婚禮那晚的真實星空，免費做手機桌布｜編織日和",
+                  "免費的星空紀念圖產生器：選週年紀念、求婚、初次約會或婚禮當晚的日期、時間和地點，算出那一刻真實的星星、月亮和行星，做成手機桌布、A4 列印或 IG 正方形圖。可搜尋台灣鄉鎮景點與世界城市，資料只在你的瀏覽器。",
+                  "喜帖|小工具|星空紀念圖", sm_body, sm_ld, extra_js=f'<script src="/assets/star-map.js?v={SM_V}" defer></script>\n', tool_id="wedding_star_map"))
+
+sm_body_en = f"""  <section class="page-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="/en/">Illustrated Wedding</a> › Night sky map</p>
+      <h1>Night Sky Map Maker<br>The stars above you, that night</h1>
+      <p class="lead">Pick a date and a place: your anniversary, the proposal, your first date or your wedding night. We calculate the real stars, Moon and planets at that moment and turn them into a phone wallpaper, an A4 print or a square post. Free, no sign-up, and nothing leaves your browser.</p>
+      <div class="acts"><a class="pill" href="#tool">Start <span class="arr">→</span></a><a class="pill ghost" href="#faq">FAQ</a></div>
+    </div>
+  </section>
+{sm_tool(SM_EN)}
+{sm_how_en}
+{sm_plans_en}
+  <section id="faq">
+    <div class="wrap">
+      <div class="chapter"><span class="no">✦</span><div><span class="kicker">FAQ</span><h2>Questions</h2></div></div>
+      {faq_html(SM_FAQ_EN)}
+    </div>
+  </section>{sm_tail().format(imgT="Press and hold to save", close="Close", imgAlt="Your night sky map", bar="Night sky map", barPv="Preview", save="Save")}"""
+sm_ld_en = [{"@type": "WebApplication", "name": "Night Sky Map Maker", "url": SITE + "/en/star-map/", "applicationCategory": "DesignApplication",
+             "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": True, "publisher": PROVIDER,
+             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+             "description": "Pick a date, time and place to see the real stars, Moon and planets at that moment, and save it as a phone wallpaper, A4 print or square post. Made for anniversaries, proposals, first dates and weddings."},
+            {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SM_FAQ_EN]}]
+built.append(page_en("/en/star-map/", "Free Night Sky Map Maker | Anniversary, Proposal & Wedding Star Map Wallpaper | Knitting Hiyori",
+                     "Free night sky map maker: choose the date, time and place of your anniversary, proposal, first date or wedding and see the real stars, Moon and planets from that moment. Save it as a phone wallpaper, A4 print or square post. Nothing leaves your browser.",
+                     "喜帖|小工具|英文版星空紀念圖", sm_body_en, sm_ld_en,
+                     [("Illustrated Wedding", "/en/"), ("Night sky map", "/en/star-map/")],
+                     f'<script src="/assets/star-map.js?v={SM_V}" defer></script>\n', tool_id="wedding_star_map"))
 
 # ── 部落格文章與首頁（輔助函式在上面「部落格共用」） ──
 AUTHOR = [{"@type": "Person", "name": "Zoe"}, {"@type": "Person", "name": "Alison"}]
@@ -1119,8 +1346,9 @@ for P in POSTS:
 
 by_cat = [(c, n, d, sorted((P for P in POSTS if P["cat"] == c), key=lambda x: x["modified"], reverse=True)) for c, n, d in CATS]
 by_cat = [x for x in by_cat if x[3]]
-TOOLS = [  # (網址, 名稱, 一句說明)：婚禮籌備首頁的「免費小工具」
-    ("/seating/", "🪑 婚禮座位表小工具", "下載 Excel 範本填賓客名單，上傳後依男方、女方自動排桌，手機點一下就能換桌，排好可下載 Excel 或列印。"),
+TOOLS = [  # (網址, 名稱, 一句說明, 分類)：婚禮籌備首頁的「免費小工具」；分類「婚禮籌備」「紀念與送禮」（Alison 2026-12-02）
+    ("/seating/", "🪑 婚禮座位表小工具", "下載 Excel 範本填賓客名單，上傳後依男方、女方自動排桌，手機點一下就能換桌，排好可下載 Excel 或列印。", "婚禮籌備"),
+    ("/star-map/", "🌙 星空紀念圖", "選週年、求婚或婚禮那晚的日期和地點，算出真實的星空，做成手機桌布或 A4 列印。", "紀念與送禮"),
 ]
 blog_body = hero("婚禮籌備", "婚禮籌備",
                  "結婚登記要帶什麼、書約法條怎麼寫、婚禮歌單怎麼挑、座位怎麼排⋯⋯我們把籌備婚禮時用得到的文章和免費小工具整理在這裡，每篇文章開頭都先給 3 句話結論。",
@@ -1128,7 +1356,7 @@ blog_body = hero("婚禮籌備", "婚禮籌備",
   <section style="padding-top:0">
     <div class="wrap">
       <ul class="cats" aria-label="分類"><li><a href="#tools">免費小工具（{len(TOOLS)}）</a></li>{"".join(f'<li><a href="#{c}">{n}（{len(ps)}）</a></li>' for c, n, _, ps in by_cat)}</ul>
-      <div class="blog-cat" id="tools"><h2>免費小工具</h2><p>籌備時直接用得到，免費、不用註冊，資料只存在你的瀏覽器。</p><div class="post-list grid tools">{"".join(f'<a href="{u}" data-cta="blog_tool" data-cta-type="wedding"><b>{t}</b><span>{d}</span><small class="go">開始使用 →</small></a>' for u, t, d in TOOLS)}</div></div>
+      <div class="blog-cat" id="tools"><h2>免費小工具</h2><p>籌備婚禮、紀念日送禮都用得到，免費、不用註冊，資料只存在你的瀏覽器。</p>{"".join(f'<h3 class="tool-grp">{g}</h3><div class="post-list grid tools">' + "".join(f'<a href="{u}" data-cta="blog_tool" data-cta-type="wedding"><b>{t}</b><span>{d}</span><small class="go">開始使用 →</small></a>' for u, t, d, gg in TOOLS if gg == g) + "</div>" for g in ("婚禮籌備", "紀念與送禮"))}</div>
       {"".join(f'<div class="blog-cat" id="{c}"><h2>{n}</h2><p>{d}</p><div class="post-list grid">' + "".join(card(P, "blog_card") for P in ps) + "</div></div>" for c, n, d, ps in by_cat) or "<p>第一篇文章準備中。</p>"}
     </div>
   </section>"""
@@ -1147,6 +1375,8 @@ LASTMOD = {post_url(P): P["modified"] for P in POSTS}
 LASTMOD["/blog/"] = max(LASTMOD.values(), default=TODAY)
 LASTMOD["/seating/"] = "2026-12-02"
 LASTMOD["/en/seating/"] = "2026-12-02"
+LASTMOD["/star-map/"] = "2026-12-02"
+LASTMOD["/en/star-map/"] = "2026-12-02"
 LASTMOD["/blog/"] = max(LASTMOD["/blog/"], "2026-12-01")
 rows = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{max(TODAY, LASTMOD.get(u, TODAY))}</lastmod></url>\n" for u, ok in built if ok)
 sm = sm.replace("</urlset>", f"  <!--HY-PAGES-->\n{rows}  <!--/HY-PAGES-->\n</urlset>")

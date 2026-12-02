@@ -1,0 +1,91 @@
+/* 星空紀念圖（/star-map/）：顏色、字體都用 index.html 的變數；版面參考 tools 的手機桌布產生器 */
+.sm-sec { padding-top: 0; }
+.sm-app { display: grid; gap: 22px; align-items: start; }
+@media (min-width: 900px) { .sm-app { grid-template-columns: minmax(300px, 400px) 1fr; } .sm-pvc { position: sticky; top: 84px; } }
+.sm-card { min-width: 0; background: var(--cream); border: 1px solid var(--line); border-radius: 18px; padding: clamp(16px, 2.6vw, 24px); }
+.sm-card h2, .sm-card h3 { font-family: var(--serif); color: var(--wine); font-size: clamp(18px, 2.2vw, 21px); margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+.sm-card h2 { font-size: clamp(20px, 2.4vw, 24px); }
+.sm-step { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--wine); color: #fff; font: 700 14px/1 var(--sans); flex: none; }
+.sm-opts { display: grid; gap: 14px; }
+.sm-hint { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+
+/* 預覽 */
+.sm-pv { position: relative; margin: 0 auto; width: 100%; max-width: 300px; aspect-ratio: var(--ar, 1179/2556); border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(58, 33, 40, .22); background: #0e1a33; }
+.sm-pv.phone { border-radius: 30px; max-width: 260px; outline: 7px solid #1b1b1f; outline-offset: -1px; }
+.sm-pv canvas { display: block; width: 100%; height: 100%; }
+.sm-clk { position: absolute; left: 0; right: 0; top: 9%; text-align: center; color: rgba(255, 255, 255, .92); pointer-events: none; text-shadow: 0 1px 8px rgba(0, 0, 0, .25); font-family: var(--sans); }
+.sm-clk span { display: block; font-size: 12px; font-weight: 500; }
+.sm-clk b { display: block; font-size: 58px; font-weight: 600; line-height: 1.05; letter-spacing: -1px; }
+.sm-dim { text-align: center; color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+.sm-note { font-size: 13.5px; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin: 12px 0 0; line-height: 1.6; }
+.sm-acts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+.sm-acts .pill { flex: 1 1 auto; justify-content: center; }
+.sm-save[disabled] { opacity: .6; cursor: progress; }
+.sm-lnk { font: inherit; font-size: 14px; color: var(--wine); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 6px 0 0; display: block; margin: 4px auto 0; }
+.sm-tg { display: flex; align-items: center; gap: 8px; font-size: 14.5px; color: var(--ink); cursor: pointer; margin: 6px 0; }
+.sm-tg input { width: 18px; height: 18px; accent-color: var(--wine); flex: none; }
+#sm-clock-row { justify-content: center; }
+
+/* 選項按鈕 */
+.sm-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sm-chip { font: 500 15px/1.2 var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; }
+.sm-chip:hover { border-color: var(--rose-d); }
+.sm-chip[aria-pressed="true"] { background: var(--wine); border-color: var(--wine); color: #fff; }
+.sm-chip.sw i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .15); flex: none; }
+
+/* 表單 */
+.sm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sm-field { display: grid; gap: 5px; font-size: 14px; color: var(--muted); min-width: 0; }
+.sm-in { font: 16px var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; width: 100%; min-width: 0; box-sizing: border-box; }
+.sm-in:focus { outline: 2px solid var(--rose); outline-offset: 1px; }
+.sm-place { position: relative; margin-top: 12px; }
+.sm-place-row { display: flex; gap: 8px; }
+.sm-place-row .sm-in { flex: 1; }
+.sm-geo { font: 500 14px var(--sans); color: var(--wine); background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; cursor: pointer; white-space: nowrap; }
+.sm-list { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); list-style: none; margin: 0; padding: 6px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 30px rgba(58, 33, 40, .16); max-height: 320px; overflow: auto; }
+.sm-list button { display: flex; flex-direction: column; align-items: flex-start; width: 100%; text-align: left; font: inherit; background: none; border: 0; border-radius: 10px; padding: 8px 10px; cursor: pointer; color: var(--ink); }
+.sm-list button:hover, .sm-list button:focus { background: var(--blush); }
+.sm-list small { color: var(--muted); font-size: 12.5px; }
+.sm-list .none { padding: 10px; color: var(--muted); font-size: 14px; }
+.sm-sel { font-size: 13.5px; color: var(--wine); margin: 8px 0 0; }
+.sm-adv { margin-top: 10px; font-size: 14px; }
+.sm-adv summary { cursor: pointer; color: var(--muted); }
+.sm-adv .sm-row { margin-top: 10px; }
+.sm-adv .pill { margin-top: 10px; }
+
+/* 存完圖之後的似顏繪卡 */
+.sm-after { margin-top: 16px; background: #fff; border: 1px solid var(--rose-d); border-radius: 16px; padding: 14px 16px; }
+.sm-after b { color: var(--wine); font-family: var(--serif); font-size: 17px; display: block; margin-bottom: 4px; }
+.sm-after p { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+.sm-after .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* 方案說明 */
+.sm-plans { display: grid; gap: 16px; }
+@media (min-width: 760px) { .sm-plans { grid-template-columns: repeat(3, 1fr); } }
+.sm-plan { background: var(--cream); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+.sm-plan.main { border-color: var(--rose-d); box-shadow: 0 8px 24px rgba(201, 116, 135, .15); }
+.sm-plan .tag { font: 700 12.5px var(--sans); color: var(--rose-d); letter-spacing: .5px; }
+.sm-plan h3 { font-family: var(--serif); color: var(--wine); font-size: 20px; margin: 0; }
+.sm-plan .price { font: 700 22px var(--serif); color: var(--ink); }
+.sm-plan ul { margin: 4px 0 8px; padding-left: 1.1em; font-size: 14.5px; color: var(--ink); line-height: 1.7; }
+.sm-plan .pill { margin-top: auto; align-self: flex-start; }
+.sm-how { display: grid; gap: 14px; }
+@media (min-width: 760px) { .sm-how { grid-template-columns: repeat(3, 1fr); } }
+.sm-how > div { background: var(--cream); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.sm-how .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--blush); color: var(--wine); font-weight: 700; margin-bottom: 6px; }
+.sm-how b { display: block; color: var(--wine); font-family: var(--serif); font-size: 17px; }
+.sm-how p { font-size: 14.5px; color: var(--muted); margin: 4px 0 0; }
+.sm-privacy { text-align: center; font-size: 13.5px; color: var(--muted); }
+
+/* 長按存圖視窗、提示、手機底部列 */
+.sm-dlg { border: 0; border-radius: 20px; padding: 16px; max-width: min(92vw, 420px); background: var(--cream); }
+.sm-dlg::backdrop { background: rgba(30, 15, 20, .55); }
+.sm-dlg h3 { display: flex; justify-content: space-between; align-items: center; font-family: var(--serif); color: var(--wine); margin: 0 0 10px; font-size: 18px; }
+.sm-dlg img { display: block; width: 100%; max-height: 70vh; object-fit: contain; border-radius: 10px; }
+.sm-dlg .x { font-size: 22px; background: none; border: 0; cursor: pointer; color: var(--muted); }
+.sm-toast { position: fixed; left: 50%; bottom: 88px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14.5px; z-index: 60; box-shadow: 0 8px 20px rgba(0, 0, 0, .2); max-width: 90vw; text-align: center; }
+.sm-bar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; display: flex; gap: 8px; align-items: center; background: rgba(255, 250, 247, .96); border: 1px solid var(--line); border-radius: 999px; padding: 6px 6px 6px 16px; box-shadow: 0 10px 28px rgba(58, 33, 40, .18); transform: translateY(140%); transition: transform .3s var(--ease); }
+.sm-bar.on { transform: none; }
+.sm-bar span { flex: 1; font-size: 14px; color: var(--muted); }
+.sm-bar button.lnkb { font: inherit; font-size: 14px; background: none; border: 0; color: var(--wine); text-decoration: underline; cursor: pointer; }
+@media (min-width: 900px) { .sm-bar { display: none; } }

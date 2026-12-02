@@ -18,6 +18,7 @@
 - **婚禮座位小工具**（Alison 2026-11-30，Alison 負責）：`/seating/` 由 `tools/build_pages.py` 產生（在上方「婚禮籌備」選單裡），程式 `assets/seating.js`、樣式 `assets/seating.css`、範本 `seating/template.xlsx`。名單只存瀏覽器、GA4 不送名字；Excel 讀寫是自己寫的 `HYX`，不要換成外部套件。改 JS／CSS 時把頁面上的 `?v=` 加一。進度看 knittinghiyori-specs `progress/wedding-seating.md`。
   - **英文版** `/en/seating/`（Alison 2026-12-02）：同一支 `seating.js`，看 `<html lang>` 切換文字（`L("中文", "English")`）；頁面在 `build_pages.py` 的 `seat_body_en`／`page_en()`，範本 `en/seating/template.xlsx`。資料一律存中文代碼（關係「男方／女方／共同」、主桌「主桌」），只在畫面與匯出時翻譯，所以中英文版的檔案可以互相上傳。改中文版功能時，英文字串要一起加。英文首頁選單的 Seating planner 連結在 `intl_strings.py` 的 `nav_tool`。
 
+- **星空紀念圖**（Alison 2026-12-02，Alison 負責）：`/star-map/`、`/en/star-map/` 由 `build_pages.py` 產生（`SM_ZH`／`SM_EN`、`SM_FAQ`），程式 `assets/star-map.js`（看 `<html lang>` 切中英）、樣式 `assets/star-map.css`；改 JS／CSS 時把 `SM_V` 加一。星表與星座線 `assets/star-map/sky.json` 來自 d3-celestial（BSD-3），城市 `assets/star-map/cities.json` 來自 city-timezones（MIT），台灣鄉鎮與中文城市名寫在 JS 的 `ZH_PLACES`。日期地點只在瀏覽器算，不送 GA4（tool_id `wedding_star_map`，事件只帶紀念類型、風格、尺寸）。小工具分兩類：`TOOLS` 第一欄「婚禮籌備」「紀念與送禮」；紀念類工具的麵包屑走「免費小工具」（`GIFT_URLS`）。圖上的小人物目前是程式畫的佔位，等 Alison 的手繪三組（男女、男男、女女）替換。
 - **上方選單「婚禮籌備」**（Alison 2026-12-01）：原本的「部落格」改名，網址仍是 `/blog/`。電腦版滑過去展開「籌備文章」「婚禮座位小工具」（`build_pages.py` 的 `PLAN_MENU`）；手機版直接連 `/blog/`。`/blog/` 首頁最上面是「免費小工具」（`TOOLS`），新工具加在 `TOOLS`、`TOOLS_URLS`、`PLAN_MENU` 三處。文章分類 `planning` 改叫「婚禮流程與細節」，避免和選單同名。GA4 page_title 仍是 `喜帖|部落格|…`，不要改（報表要接得上）。
 
 - **工作模式**（Zoe 2026-11-22，Alison 同樣適用）：見 `docs/WORKFLOW.md`。子對話把各自的頁面、文章系列、客戶做好；主對話是整體顧問。
