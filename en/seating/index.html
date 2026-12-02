@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Wedding Seating Chart Maker | Excel Upload & Auto-Seat | Knitting Hiyori</title>
-<meta name="description" content="Free wedding seating chart maker: fill in the Excel template, upload it and guests are seated by side and group automatically. Keep certain guests apart, tap or drag to fine-tune, then download Excel or print. Your list never leaves your browser.">
+<title>Free Wedding Seating Chart Maker | Excel Template & Auto-Seat | Knitting Hiyori</title>
+<meta name="description" content="Free wedding seating chart maker: fill in the Excel template, upload it and guests are seated by side and group automatically. Keep certain guests apart and fine-tune with a tap or drag. Works for every couple, including same-sex couples, and your list never leaves your browser.">
 <link rel="canonical" href="https://wedding.knittinghiyori.com/en/seating/">
 <link rel="alternate" hreflang="zh-Hant" href="https://wedding.knittinghiyori.com/seating/">
 <link rel="alternate" hreflang="en" href="https://wedding.knittinghiyori.com/en/seating/">
@@ -12,8 +12,8 @@
 <link rel="alternate" hreflang="x-default" href="https://wedding.knittinghiyori.com/seating/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Knitting Hiyori">
-<meta property="og:title" content="Free Wedding Seating Chart Maker | Excel Upload &amp; Auto-Seat">
-<meta property="og:description" content="Free wedding seating chart maker: fill in the Excel template, upload it and guests are seated by side and group automatically. Keep certain guests apart, tap or drag to fine-tune, then download Excel or print. Your list never leaves your browser.">
+<meta property="og:title" content="Free Wedding Seating Chart Maker | Excel Template &amp; Auto-Seat">
+<meta property="og:description" content="Free wedding seating chart maker: fill in the Excel template, upload it and guests are seated by side and group automatically. Keep certain guests apart and fine-tune with a tap or drag. Works for every couple, including same-sex couples, and your list never leaves your browser.">
 <meta property="og:url" content="https://wedding.knittinghiyori.com/en/seating/">
 <meta property="og:image" content="https://wedding.knittinghiyori.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -540,7 +540,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
     "price": "0",
     "priceCurrency": "USD"
    },
-   "description": "Upload an Excel guest list and auto-seat your wedding by side and group, keep certain guests apart, fine-tune by drag and drop, and export to Excel or print. Your list stays in your browser."
+   "description": "Free wedding seating chart maker: upload an Excel guest list and auto-seat by side and group, keep certain guests apart, fine-tune by drag and drop, and export to Excel or print. Made for every couple, including same-sex couples. Your list stays in your browser."
   },
   {
    "@type": "FAQPage",
@@ -592,6 +592,22 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
       "@type": "Answer",
       "text": "Yes. Tap a name, then tap a table to move them. On a computer you can drag and drop."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work for same-sex couples?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. There is no groom or bride to pick. Enter both partners' names in step 1 and each side is shown by name (for example \"Sam's side\"). In the Excel template, enter the names on the \"Groups\" sheet and the Side dropdown updates too. Without names it shows \"Partner A's side\" and \"Partner B's side\"."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many guests per table?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A 60-inch round table seats 8 and a 72-inch round seats 10 to 12, but check with your venue and set it in step 2. The tool suggests how many tables you need and leaves about 10% spare, since families are never split up."
+     }
     }
    ]
   }
@@ -612,12 +628,12 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
   <section class="page-hero">
     <div class="wrap">
       <p class="crumb"><a href="/en/">Illustrated Wedding</a> › Wedding seating planner</p>
-      <h1>Wedding Seating Chart Maker<br>Upload your list, get tables in seconds</h1>
-      <p class="lead">Download the Excel template, fill it in with your partner and parents, then upload it. Guests are grouped by side (groom, bride or both) and by group, and you can fine-tune with a tap or drag. Download as Excel, print it, or copy it as text for your venue. Free, and your list stays in your browser.</p>
+      <h1>Free Wedding Seating Chart Maker<br>Upload your list, get tables in seconds</h1>
+      <p class="lead">Download the Excel template, fill it in with your partner and parents, then upload it. Guests are grouped by whose side they are on and by group, and you can fine-tune with a tap or drag. Download as Excel, print it, or copy it as text for your venue. Free, made for every couple including same-sex couples, and your list stays in your browser.</p>
       <div class="acts"><a class="pill" href="#tool">Start seating <span class="arr">→</span></a><a class="pill ghost" href="/en/seating/template.xlsx" download data-cta="seat_template_hero" data-cta-type="wedding">⬇ Excel template</a></div>
     </div>
   </section>
-  <link rel="stylesheet" href="/assets/seating.css?v=4">
+  <link rel="stylesheet" href="/assets/seating.css?v=5">
   <section class="seat-sec" id="tool">
     <div class="wrap">
       <div class="seat-app">
@@ -627,6 +643,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
           <span class="kicker">Step 1</span>
           <h2>Add your guest list</h2>
           <p>One row per party (a family goes on one row). The template has dropdowns and instructions. Save it and upload it here.</p>
+          <div class="seat-names"><label>Partner A's name<input id="s-name-a" maxlength="16" autocomplete="off" placeholder="e.g. Sam"></label><label>Partner B's name<input id="s-name-b" maxlength="16" autocomplete="off" placeholder="e.g. Alex"></label><p>Made for every couple: add your names and each side is shown as "Sam's side" and "Alex's side". No groom or bride to pick.</p></div>
           <div class="seat-demo" id="s-demo" hidden><b>👀 This is a sample list</b> so you can see how it works (tap names to move them, or try downloading and printing). Upload your own list or add a party and the sample is replaced.<button type="button" id="s-demo-clear">Clear the sample and start fresh</button></div>
           <div class="seat-acts">
             <a class="pill ghost" href="/en/seating/template.xlsx" download data-cta="seat_template" data-cta-type="wedding">⬇ Download Excel template</a>
@@ -639,7 +656,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
             <form id="s-add" class="seat-form" autocomplete="off">
               <label>Name<input name="name" required maxlength="40" placeholder="e.g. The Smith family"></label>
               <label>Count<input name="n" type="number" min="1" max="30" value="1" inputmode="numeric"></label>
-              <label>Side<select name="side"><option value="">(none)</option><option value="男方">Groom</option><option value="女方">Bride</option><option value="共同">Both</option></select></label>
+              <label>Side<select name="side"><option value="">(none)</option><option value="男方">Partner A’s side</option><option value="女方">Partner B’s side</option><option value="共同">Both</option></select></label>
               <label>Group<input name="group" maxlength="20" placeholder="e.g. College friends"></label>
               <button class="pill" type="submit">Add</button>
             </form>
@@ -678,7 +695,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
             <ul id="s-avoid-list"></ul>
           </details>
           <p class="seat-hint" id="s-hint"></p>
-          <div class="seat-legend"><span class="m">Groom</span><span class="f">Bride</span></div>
+          <div class="seat-legend"><span class="a">Partner A’s side</span><span class="b">Partner B’s side</span></div>
           <div class="seat-warn" id="s-warn" aria-live="polite"></div>
           <div class="seat-pool" id="s-pool"></div>
           <div class="seat-board" id="s-board"></div>
@@ -701,12 +718,25 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
   </section>
   <section style="padding-top:0">
     <div class="wrap">
-      <div class="chapter"><span class="no">✦</span><div><span class="kicker">How to</span><h2>Seating in 3 steps</h2></div></div>
+      <div class="chapter"><span class="no">✦</span><div><span class="kicker">How to</span><h2>Make your wedding seating chart in 3 steps</h2></div></div>
       <div class="seat-how">
-        <div><span class="n">1</span><b>Fill in the list together</b><p>Share the Excel template with your partner and parents so each side can add their guests. A family goes on one row with the total count.</p></div>
+        <div><span class="n">1</span><b>Fill in the list together</b><p>Share the Excel template with your partner and parents so both sides can add their guests. A family goes on one row with the total count.</p></div>
         <div><span class="n">2</span><b>Upload and auto-seat</b><p>Guests in the same group sit together where possible. Anyone you mark as "keep apart" is never seated together, and head table guests are placed first.</p></div>
         <div><span class="n">3</span><b>Fine-tune and export</b><p>Tap a name, then a table, to move them. Download the Excel file for your venue, or print "Find your seat" for the welcome table.</p></div>
       </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span><h2 id="tips">How to plan wedding seating: 5 tips</h2>
+      <ol>
+        <li><b>Start with the head table</b>: parents and the people closest to you. Pick "Head table" under "Fixed table" in the template and auto-seat places them first. Prefer a sweetheart table? Untick "Head table" in step 2.</li>
+        <li><b>Keep each side and each friend group together</b>: set whose side each guest is on and a group such as "College friends", and people who know each other sit together.</li>
+        <li><b>Never split families or couples</b>: put them on one row with the total count. To seat different rows together, give them the same "Sit with" code.</li>
+        <li><b>Keep tension away from the table</b>: exes or relatives who don't get along go under "Keep apart" once, and auto-seat keeps them at different tables.</li>
+        <li><b>Leave a seat or two spare and note special needs</b>: last-minute guests have a place, and diets and high chairs appear on the chart for your venue.</li>
+      </ol>
+      <p>It works the same for same-sex couples and international weddings: no groom or bride to choose, just your two names.</p>
     </div>
   </section>
   <section style="padding-top:0">
@@ -720,7 +750,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
   <section id="faq">
     <div class="wrap">
       <div class="chapter"><span class="no">✦</span><div><span class="kicker">FAQ</span><h2>Questions</h2></div></div>
-      <div class="faq"><details><summary>Is my guest list uploaded anywhere?</summary><p>No. The list is read and saved only in your browser. It is never sent to us or any server. Google Analytics only records which buttons are used, never any names.</p></details><details><summary>Can I use Google Sheets or Numbers?</summary><p>Yes. Open the template in Google Sheets or Numbers, fill it in, then download it as Excel (.xlsx) or CSV and upload it here.</p></details><details><summary>How do I add a family or a plus-one?</summary><p>Put a family or a couple on one row and enter the total in "Count". They will always be seated together. To seat different rows at the same table, give them the same code in "Sit with" (for example A1).</p></details><details><summary>Can I keep certain guests apart?</summary><p>Yes. In step 3, open "Keep apart", pick two guests and click Add. Or type the other guest's name in the "Avoid" column of the template (separate several names with commas). Auto-seat will never put them at the same table, and you will see a warning if you move them together by hand.</p></details><details><summary>Will my seating chart still be there on another device?</summary><p>The list is saved in the browser of the device you used. Before switching, click "Download Excel", then upload that file on the new device to continue with the same tables.</p></details><details><summary>Does it work on a phone?</summary><p>Yes. Tap a name, then tap a table to move them. On a computer you can drag and drop.</p></details></div>
+      <div class="faq"><details><summary>Is my guest list uploaded anywhere?</summary><p>No. The list is read and saved only in your browser. It is never sent to us or any server. Google Analytics only records which buttons are used, never any names.</p></details><details><summary>Can I use Google Sheets or Numbers?</summary><p>Yes. Open the template in Google Sheets or Numbers, fill it in, then download it as Excel (.xlsx) or CSV and upload it here.</p></details><details><summary>How do I add a family or a plus-one?</summary><p>Put a family or a couple on one row and enter the total in "Count". They will always be seated together. To seat different rows at the same table, give them the same code in "Sit with" (for example A1).</p></details><details><summary>Can I keep certain guests apart?</summary><p>Yes. In step 3, open "Keep apart", pick two guests and click Add. Or type the other guest's name in the "Avoid" column of the template (separate several names with commas). Auto-seat will never put them at the same table, and you will see a warning if you move them together by hand.</p></details><details><summary>Will my seating chart still be there on another device?</summary><p>The list is saved in the browser of the device you used. Before switching, click "Download Excel", then upload that file on the new device to continue with the same tables.</p></details><details><summary>Does it work on a phone?</summary><p>Yes. Tap a name, then tap a table to move them. On a computer you can drag and drop.</p></details><details><summary>Does it work for same-sex couples?</summary><p>Yes. There is no groom or bride to pick. Enter both partners' names in step 1 and each side is shown by name (for example "Sam's side"). In the Excel template, enter the names on the "Groups" sheet and the Side dropdown updates too. Without names it shows "Partner A's side" and "Partner B's side".</p></details><details><summary>How many guests per table?</summary><p>A 60-inch round table seats 8 and a 72-inch round seats 10 to 12, but check with your venue and set it in step 2. The tool suggests how many tables you need and leaves about 10% spare, since families are never split up.</p></details></div>
     </div>
   </section>
   <div class="seat-print" id="s-print" aria-hidden="true"></div>
@@ -767,7 +797,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
   fit(); addEventListener("resize", fit);
 })();
 </script>
-<script src="/assets/seating.js?v=8" defer></script>
+<script src="/assets/seating.js?v=9" defer></script>
 <script>
 /* 點擊追蹤：有 data-cta 的連結與按鈕送 cta_click；追蹤壞掉不影響頁面 */
 (function(){

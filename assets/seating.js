@@ -10,9 +10,30 @@
   const L = (zh, en, ja) => (JA ? ja : EN ? en : zh);
   const URL_SELF = "https://wedding.knittinghiyori.com" + L("/seating/", "/en/seating/", "/ja/seating/");
   const CREDIT = L("由編織日和・婚禮座位小工具製作 ", "Made with Knitting Hiyori Wedding Seating Planner ", "編織日和・ウェディング席次表ツールで作成 ") + URL_SELF;
-  const SIDE_TXT = { en: { "男方": "Groom", "女方": "Bride", "共同": "Both" }, ja: { "男方": "新郎側", "女方": "新婦側", "共同": "共通" } };
-  const sideTxt = (s) => (SIDE_TXT[LANG] ? SIDE_TXT[LANG][s] || s : s);
-  const normSide = (v) => { const s = String(v || "").trim(); return /^(男|新郎|groom)/i.test(s) ? "男方" : /^(女|新婦|bride)/i.test(s) ? "女方" : /^(共同|共通|両方|both|mutual|shared)/i.test(s) ? "共同" : s; };
+  /* 同婚友好（2026-12-02）：不寫死新郎新娘。兩位新人自己填名字（S.names），畫面顯示「名字方」；
+     沒填就是「新人A方／新人B方」。資料裡的代碼照舊：「男方」＝新人 A、「女方」＝新人 B（舊名單、舊範本都能讀） */
+  const pname = (i) => ((S.names || [])[i] || "").trim() || L("新人" + "AB"[i], "Partner " + "AB"[i], "パートナー" + "AB"[i]);
+  const sideOf = (i) => L(pname(i) + "方", pname(i) + "’s side", pname(i) + "側");
+  const sideTxt = (s) => (s === "男方" ? sideOf(0) : s === "女方" ? sideOf(1) : s === "共同" ? L("共同", "Both", "共通") : s);
+  const normSide = (v, names) => {
+    const s = String(v || "").trim(), base = s.replace(/\s*(方|側|[’']s\s*side|side|家)$/i, "").trim().toLowerCase();
+    const nm = (names || S.names || []).map((x) => String(x || "").trim().toLowerCase());
+    if (base && base === nm[0]) return "男方";
+    if (base && base === nm[1]) return "女方";
+    if (/^(新人|partner|パートナー)?\s*[AＡ1１]$/i.test(base) || /^(男|新郎|groom)/i.test(s)) return "男方";
+    if (/^(新人|partner|パートナー)?\s*[BＢ2２]$/i.test(base) || /^(女|新娘|新婦|bride)/i.test(s)) return "女方";
+    return /^(共同|共通|両方|雙方|both|mutual|shared)/i.test(s) ? "共同" : s;
+  };
+  /* 檔案裡的新人名字：任一分頁某格寫「新人 A／Partner A／パートナー A」，右邊那格就是名字 */
+  function findNames(sheets) {
+    const out = ["", ""];
+    Object.values(sheets).forEach((rows) => rows.forEach((r) => (r || []).forEach((c, i) => {
+      const m = /^(新人|partner|パートナー)\s*([AＡ1１]|[BＢ2２])$/i.exec(String(c || "").trim()); if (!m) return;
+      const k = /[AＡ1１]/.test(m[2]) ? 0 : 1, v = String(r[i + 1] == null ? "" : r[i + 1]).trim();
+      if (v && !out[k] && !/^[=＝]/.test(v)) out[k] = v;
+    })));
+    return out[0] || out[1] ? out : null;
+  }
   const noDiet = (d) => !d || /^(葷|通常|なし|regular|standard|none|no)$/i.test(String(d).trim());
   const DBG = /[?]hy_debug=1/.test(location.search);
   const $ = (s, r) => (r || document).querySelector(s);
@@ -32,37 +53,39 @@
   function touch() { if (started) return; started = true; track("tool_start", { entry_point: hadSaved ? "saved" : "direct" }); }
 
   /* ── 狀態與儲存 ── */
-  function blank() { return { seats: 10, main: true, mainSeats: 12, tables: [], guests: [] }; }
+  function blank() { return { seats: 10, main: true, mainSeats: 12, tables: [], guests: [], names: ["", ""] }; }
   let S = blank(), hadSaved = false;
   try { const raw = localStorage.getItem(KEY); if (raw) { S = Object.assign(blank(), JSON.parse(raw)); hadSaved = S.guests.length > 0; } } catch (e) { S = blank(); }
   function save() { if (S.demo) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 私密瀏覽等情況存不了，工具照常可用 */ } }
 
   /* 範例名單：第一次來（沒有存過名單）先看排好的樣子；不存、不算 tool_result；上傳或手動加就換掉 */
   const DEMO = JA ? [
-    ["新郎の両親", 2, "男方", "家族", "主桌"], ["新郎の祖母", 1, "男方", "家族", "主桌"], ["新婦の両親", 2, "女方", "家族", "主桌", "", "", 0, "ベジタリアン"], ["新婦の祖父母", 2, "女方", "家族", "主桌"],
+    ["陽向の両親", 2, "男方", "家族", "主桌"], ["陽向の祖母", 1, "男方", "家族", "主桌"], ["蒼の両親", 2, "女方", "家族", "主桌", "", "", 0, "ベジタリアン"], ["蒼の祖父母", 2, "女方", "家族", "主桌"],
     ["伯父さん一家", 4, "男方", "親戚"], ["叔母さん一家", 3, "男方", "親戚", "", "", "", 1], ["健太", 1, "男方", "大学の友人"], ["翔太＋彼女", 2, "男方", "大学の友人"], ["大輔", 1, "男方", "大学の友人"],
     ["田中部長", 1, "男方", "会社の同僚"], ["佐藤さん", 1, "男方", "会社の同僚"], ["鈴木さん", 1, "男方", "会社の同僚"],
     ["母方の伯父一家", 4, "女方", "親戚", "", "", "", 1], ["叔母さん夫婦", 2, "女方", "親戚"], ["美咲", 1, "女方", "大学の友人", "", "", "", 0, "ベジタリアン"], ["由美＋彼氏", 2, "女方", "大学の友人", "", "", "彩"], ["彩", 1, "女方", "大学の友人"],
     ["真由美", 1, "女方", "前の職場"], ["香織", 1, "女方", "前の職場"], ["恵＋夫", 2, "女方", "前の職場"], ["拓也", 1, "共同", "大学院の友人"], ["陽菜", 1, "共同", "大学院の友人"],
   ] : EN ? [
-    ["Groom's parents", 2, "男方", "Family", "主桌"], ["Grandma Rose", 1, "男方", "Family", "主桌"], ["Bride's parents", 2, "女方", "Family", "主桌", "", "", 0, "Vegetarian"], ["Grandpa & Grandma Lee", 2, "女方", "Family", "主桌"],
+    ["Taylor's parents", 2, "男方", "Family", "主桌"], ["Grandma Rose", 1, "男方", "Family", "主桌"], ["Jordan's parents", 2, "女方", "Family", "主桌", "", "", 0, "Vegetarian"], ["Grandpa & Grandma Lee", 2, "女方", "Family", "主桌"],
     ["Uncle Mike's family", 4, "男方", "Relatives"], ["Aunt Susan's family", 3, "男方", "Relatives", "", "", "", 1], ["Jake", 1, "男方", "College friends"], ["Ryan + girlfriend", 2, "男方", "College friends"], ["Tom", 1, "男方", "College friends"],
     ["Mr. Davis", 1, "男方", "Coworkers"], ["Emily", 1, "男方", "Coworkers"], ["Kevin", 1, "男方", "Coworkers"],
     ["Uncle Dan's family", 4, "女方", "Relatives", "", "", "", 1], ["Aunt Kate + Paul", 2, "女方", "Relatives"], ["Sophie", 1, "女方", "College friends", "", "", "", 0, "Vegetarian"], ["Chloe + boyfriend", 2, "女方", "College friends", "", "", "Megan"], ["Megan", 1, "女方", "College friends"],
     ["Hannah", 1, "女方", "Old job"], ["Grace", 1, "女方", "Old job"], ["Lily + husband", 2, "女方", "Old job"], ["Alex", 1, "共同", "Grad school"], ["Sam", 1, "共同", "Grad school"],
   ] : [
-    ["新郎爸媽", 2, "男方", "家人", "主桌"], ["新郎奶奶", 1, "男方", "家人", "主桌"], ["新娘爸媽", 2, "女方", "家人", "主桌", "", "", 0, "素"], ["外公外婆", 2, "女方", "家人", "主桌"],
+    ["宇晴爸媽", 2, "男方", "家人", "主桌"], ["宇晴奶奶", 1, "男方", "家人", "主桌"], ["品妤爸媽", 2, "女方", "家人", "主桌", "", "", 0, "素"], ["品妤外公外婆", 2, "女方", "家人", "主桌"],
     ["大伯一家", 4, "男方", "親戚"], ["姑姑一家", 3, "男方", "親戚", "", "", "", 1], ["阿翔", 1, "男方", "大學同學"], ["小凱＋女友", 2, "男方", "大學同學"], ["志明", 1, "男方", "大學同學"],
     ["王經理", 1, "男方", "公司同事"], ["佳玲", 1, "男方", "公司同事"], ["俊豪", 1, "男方", "公司同事"],
     ["舅舅一家", 4, "女方", "親戚", "", "", "", 1], ["小阿姨＋姨丈", 2, "女方", "親戚"], ["小美", 1, "女方", "大學同學", "", "", "", 0, "素"], ["怡君＋男友", 2, "女方", "大學同學", "", "", "婷婷"], ["婷婷", 1, "女方", "大學同學"],
     ["雅文", 1, "女方", "前公司"], ["淑芬", 1, "女方", "前公司"], ["佩珊＋老公", 2, "女方", "前公司"], ["阿哲", 1, "共同", "研究所同學"], ["小安", 1, "共同", "研究所同學"],
   ];
+  const DEMO_NAMES = L(["宇晴", "品妤"], ["Taylor", "Jordan"], ["陽向", "蒼"]);
   function demo() {
-    S = blank(); S.demo = true;
+    const mine = S.namesSet ? S.names : null;
+    S = blank(); S.demo = true; S.names = mine || DEMO_NAMES.slice(); if (mine) S.namesSet = true;
     S.guests = DEMO.map(([name, n, side, group, fix, tog, avoid, kids, diet]) => ({ id: uid("g"), name, n, side, group, fix: fix || "", tog: tog || "", avoid: avoid ? [nameKey(avoid)] : [], kids: kids || 0, diet: diet || "", note: "", t: null }));
     buildTables(4, 10, true, 12); autoSeat();
   }
-  function leaveDemo() { if (!S.demo) return; const keep = { seats: S.seats, main: S.main, mainSeats: S.mainSeats, noDemo: true }; S = Object.assign(blank(), keep); }
+  function leaveDemo() { if (!S.demo) return; const keep = { seats: S.seats, main: S.main, mainSeats: S.mainSeats, noDemo: true, names: S.namesSet ? S.names : ["", ""], namesSet: !!S.namesSet }; S = Object.assign(blank(), keep); }
 
   const total = (gs) => (gs || S.guests).reduce((a, g) => a + g.n, 0);
   const tableOf = (id) => S.tables.find((t) => t.id === id);
@@ -188,7 +211,7 @@
   const splitNames = (v) => splitRaw(v).map(nameKey).filter(Boolean);
 
   function readRows(sheets) {
-    const rep = { errors: [], warns: [], guests: [], tables: null };
+    const rep = { errors: [], warns: [], guests: [], tables: null, names: findNames(sheets) };
     const names = Object.keys(sheets);
     let gName = names.find((n) => /賓客|名單|guest|ゲスト/i.test(n)), head = -1, map = null;
     const tryFind = (rows) => { for (let i = 0; i < Math.min(rows.length, 6); i++) { const m = headerMap(rows[i]); if (m.name != null) return [i, m]; } return [-1, null]; };
@@ -205,7 +228,7 @@
       if (nRaw) { if (!/^\d+(\.0+)?$/.test(nRaw)) { rep.errors.push(L("第 " + row + " 列（" + name + "）：人數「" + nRaw + "」不是數字。", "Row " + row + " (" + name + "): count \"" + nRaw + "\" is not a number.", row + " 行目（" + name + "）：人数「" + nRaw + "」が数字ではありません。")); return; } n = Math.round(+nRaw); }
       if (n < 1) { rep.errors.push(L("第 " + row + " 列（" + name + "）：人數要 1 以上。", "Row " + row + " (" + name + "): count must be 1 or more.", row + " 行目（" + name + "）：人数は 1 以上にしてください。")); return; }
       const kids = parseInt(get("kids"), 10) || 0;
-      const g = { id: uid("g"), name, n, side: normSide(get("side")), group: get("group"), fix: toNo(get("fix")), seatNo: toNo(get("seat")), tog: get("tog"), avoid: splitNames(get("avoid")), avoidRaw: splitRaw(get("avoid")), kids, diet: get("diet"), note: get("note"), t: null };
+      const g = { id: uid("g"), name, n, side: normSide(get("side"), rep.names), group: get("group"), fix: toNo(get("fix")), seatNo: toNo(get("seat")), tog: get("tog"), avoid: splitNames(get("avoid")), avoidRaw: splitRaw(get("avoid")), kids, diet: get("diet"), note: get("note"), t: null };
       const k = nameKey(name);
       if (seen[k]) rep.warns.push(L("第 " + row + " 列：「" + name + "」和第 " + seen[k] + " 列重複了（兩筆都會匯入）。", "Row " + row + ": \"" + name + "\" also appears in row " + seen[k] + " (both will be imported).", row + " 行目：「" + name + "」は " + seen[k] + " 行目と重複しています（両方とも読み込みます）。"));
       else seen[k] = row;
@@ -364,6 +387,7 @@
   /* ── 畫面 ── */
   const el = {
     file: $("#s-file"), drop: $("#s-drop"), report: $("#s-report"), guests: $("#s-guests"), pool: $("#s-pool"), board: $("#s-board"), warn: $("#s-warn"),
+    nameA: $("#s-name-a"), nameB: $("#s-name-b"), legend: $(".seat-legend"), sideSel: $('#s-add select[name="side"]'),
     avoidA: $("#s-avoid-a"), avoidB: $("#s-avoid-b"), avoidList: $("#s-avoid-list"), avoidN: $("#s-avoid-n"), demo: $("#s-demo"), seats: $("#s-seats"), count: $("#s-count"), main: $("#s-main"), mainSeats: $("#s-main-seats"), hint: $("#s-hint"), toast: $("#s-toast"), print: $("#s-print"),
   };
   if (!el.board) return;
@@ -374,10 +398,16 @@
   let avoiders = new Set();
   function chip(g) {
     const tags = (avoiders.has(g.id) ? '<i class="no" title="' + L("有不要同桌的人", "Has someone to avoid", "別テーブルの指定あり") + '">🚫</i>' : "") + (!noDiet(g.diet) ? '<i title="' + L("飲食", "Diet", "食事") + '">' + esc(g.diet) + "</i>" : "") + (g.kids ? '<i title="' + L("兒童椅", "High chairs", "子ども用椅子") + '">' + L("童椅", "Chair ", "子椅子") + g.kids + "</i>" : "");
-    return '<button type="button" class="seat-chip' + (picked === g.id ? " on" : "") + (g.side === "女方" ? " f" : g.side === "男方" ? " m" : "") + '" draggable="true" data-g="' + g.id + '" title="' + esc([g.name, sideTxt(g.side), g.group, g.note].filter(Boolean).join("・")) + '"><span class="nm">' + esc(g.name) + "</span>" + (g.n > 1 ? " <b>×" + g.n + "</b>" : "") + tags + "</button>";
+    return '<button type="button" class="seat-chip' + (picked === g.id ? " on" : "") + (g.side === "女方" ? " b" : g.side === "男方" ? " a" : "") + '" draggable="true" data-g="' + g.id + '" title="' + esc([g.name, sideTxt(g.side), g.group, g.note].filter(Boolean).join("・")) + '"><span class="nm">' + esc(g.name) + "</span>" + (g.n > 1 ? " <b>×" + g.n + "</b>" : "") + tags + "</button>";
   }
 
+  function renderNames() {
+    [el.nameA, el.nameB].forEach((inp, i) => { if (inp && document.activeElement !== inp) inp.value = (S.names || [])[i] || ""; });
+    if (el.legend) el.legend.innerHTML = '<span class="a">' + esc(sideOf(0)) + '</span><span class="b">' + esc(sideOf(1)) + "</span>";
+    if (el.sideSel) [...el.sideSel.options].forEach((o) => { if (o.value) o.textContent = sideTxt(o.value); });
+  }
   function renderGuests() {
+    renderNames();
     const gs = S.guests;
     el.demo.hidden = !S.demo;
     if (!gs.length) { el.guests.innerHTML = '<p class="seat-empty">' + L("還沒有名單。下載範本填好上傳，或在上面手動加一組。", "No guests yet. Fill in the template and upload it, or add a party above.", "まだゲストがいません。テンプレートに記入してアップロードするか、上で 1 組ずつ追加してください。") + "</p>"; return; }
@@ -464,6 +494,7 @@
   function importRep(rep, mode) {
     let skipped = 0;
     if (S.demo) { leaveDemo(); mode = "replace"; }
+    if (rep.names && (mode === "replace" || !S.namesSet)) { S.names = rep.names; S.namesSet = true; }
     if (mode === "replace") { S.guests = rep.guests; if (rep.tables) S.tables = rep.tables; }
     else {
       const have = new Set(S.guests.map((g) => nameKey(g.name)));
@@ -498,11 +529,13 @@
     const index = [L(["姓名", "人數", "桌"], ["Name", "Count", "Table"], ["名前", "人数", "テーブル"])].concat(S.guests.slice().sort((a, b) => collator.compare(a.name, b.name)).map((g) => [g.name, g.n, g.t ? label(tableOf(g.t)) : WAIT]));
     const guests = [L(["姓名", "人數", "關係", "群組", "指定桌", "要同桌", "不要同桌", "兒童椅", "飲食", "備註", "排到的桌"], ["Name", "Count", "Side", "Group", "Fixed table", "Sit with", "Avoid", "High chairs", "Diet", "Notes", "Assigned table"], ["名前", "人数", "関係", "グループ", "指定テーブル", "同じテーブル", "別テーブル", "子ども用椅子", "食事", "メモ", "割り当てテーブル"])].concat(S.guests.map((g) => [g.name, g.n, sideTxt(g.side), g.group, fixTxt(g.fix), g.tog, g.avoid.map((k) => (S.guests.find((h) => nameKey(h.name) === k) || { name: k }).name).join(SEP), g.kids || "", g.diet, g.note, seatName(g)]));
     const tables = [L(["桌號", "桌名", "座位數"], ["Table no", "Table name", "Seats"], ["テーブル番号", "テーブル名", "席数"])].concat(S.tables.map((t) => [t.no === "主桌" ? L("主桌", "Head table", "メインテーブル") : +t.no || t.no, t.name, t.seats]));
+    /* 新人名字放在桌次設定的 E、F 欄，下次上傳（或換裝置）會讀回來 */
+    [0, 1].forEach((i) => { const r = tables[i] || (tables[i] = []); while (r.length < 4) r.push(""); r.push(L("新人 ", "Partner ", "パートナー ") + "AB"[i], ((S.names || [])[i] || "").trim()); });
     const blob = HYX.write([
       { name: L("座位結果", "Seating chart", "席次表"), rows: result, widths: [14, 12, 7, 8, 22, 70] },
       { name: L("查座位（依姓名）", "Find your seat (A-Z)", "名前で席を探す"), rows: index, widths: [22, 7, 16] },
       { name: L("賓客名單", "Guest list", "ゲストリスト"), rows: guests, widths: [22, 7, 9, 14, 11, 9, 18, 11, 11, 20, 14] },
-      { name: L("桌次設定", "Tables", "テーブル設定"), rows: tables, widths: [11, 16, 8] },
+      { name: L("桌次設定", "Tables", "テーブル設定"), rows: tables, widths: [11, 16, 8, 4, 12, 16] },
     ]);
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "wedding-seating-" + stamp + ".xlsx";
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
@@ -547,6 +580,9 @@
     if (!confirm(L("確定要刪除「" + g.name + "」（" + g.n + " 位）嗎？\n刪除後要重新上傳或手動加回來。", "Delete \"" + g.name + "\" (" + g.n + (g.n > 1 ? " guests" : " guest") + ")?\nYou will need to upload or add them again.", "「" + g.name + "」（" + g.n + " 名）を削除しますか？\n削除すると、もう一度アップロードするか手動で追加し直す必要があります。"))) return;
     S.guests = S.guests.filter((x) => x.id !== g.id); save(); render(); toast(L("已刪除「" + g.name + "」", "Deleted \"" + g.name + "\"", "「" + g.name + "」を削除しました"));
   });
+  [el.nameA, el.nameB].forEach((inp, i) => inp && inp.addEventListener("input", () => {
+    touch(); S.names = (S.names || ["", ""]).slice(); S.names[i] = inp.value.trim(); S.namesSet = true; save(); render();
+  }));
   el.main.addEventListener("change", () => { el.mainSeats.disabled = !el.main.checked; });
   $("#s-apply").addEventListener("click", () => { touch(); applyTables(); toast(L("桌次更新了", "Tables updated", "テーブルを更新しました")); });
   $("#s-auto").addEventListener("click", () => { touch(); doAuto(); });

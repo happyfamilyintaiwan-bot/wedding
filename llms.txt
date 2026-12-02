@@ -22,9 +22,9 @@
 ## 頁面
 
 - [似顏繪喜帖價目表](https://wedding.knittinghiyori.com/): 價格、結婚書約 4 種方案、電子喜帖 3 種風格、估價與詢價信、製作時間、常見問題
-- [婚禮座位表小工具](https://wedding.knittinghiyori.com/seating/): 免費；下載 Excel 範本填賓客名單，上傳後依男方、女方與群組自動排桌，可拖拉微調、匯出 Excel 與列印；名單只存在瀏覽器
-- [Wedding Seating Chart Maker (English)](https://wedding.knittinghiyori.com/en/seating/): free; upload an Excel guest list, auto-seat by side and group, keep guests apart, export to Excel or print; the list stays in the browser
-- [ウェディング席次表ツール (日本語)](https://wedding.knittinghiyori.com/ja/seating/): 無料；Excel のゲストリストをアップロードして自動配席、別テーブル指定、Excel 書き出しと印刷；リストはブラウザの中だけ
+- [婚禮座位表小工具](https://wedding.knittinghiyori.com/seating/): 免費；下載 Excel 範本填賓客名單，上傳後依兩位新人的親友與群組自動排桌（同性、異性伴侶都適用），可拖拉微調、匯出 Excel 與列印；名單只存在瀏覽器
+- [Wedding Seating Chart Maker (English)](https://wedding.knittinghiyori.com/en/seating/): free; upload an Excel guest list, auto-seat by side and group (works for same-sex couples), keep guests apart, export to Excel or print; the list stays in the browser
+- [ウェディング席次表ツール (日本語)](https://wedding.knittinghiyori.com/ja/seating/): 無料；Excel のゲストリストをアップロードして自動配席（同性カップルにも対応）、別テーブル指定、Excel 書き出しと印刷；リストはブラウザの中だけ
 
 ## 其他語言（海外只接數位：似顏繪＋網頁電子喜帖，美元計價，PayPal／Wise 付款）
 
