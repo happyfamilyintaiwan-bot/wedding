@@ -17,7 +17,7 @@ const T = {
 
 /* 右邊的小座位圖：圓桌＋綠／杏兩色座位 */
 function tables(t) {
-  const A = "#7fa898", B = "#e0a86c", N = "#d9c3c8";
+  const A = "#9a85b8", B = "#e0a86c", N = "#d9c3c8";
   const ring = (cx, cy, r, seats, label, main) => {
     let s = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${main ? "#f5dfe0" : "#fff"}" stroke="#5a2232" stroke-width="2.5"/>`;
     seats.forEach((c, i) => {
@@ -47,7 +47,7 @@ body::before{content:"";position:absolute;right:-120px;top:-120px;width:560px;he
 h1{font-family:"${t.serif}",serif;color:#5a2232;font-size:66px;line-height:1.18;margin:22px 0 24px;font-weight:700}
 p{font-size:27px;line-height:1.6;color:#7c5d64}
 .lg{display:flex;gap:26px;margin-top:30px;font-size:22px;color:#7c5d64}
-.lg span::before{content:"";display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:9px;vertical-align:-1px;background:#7fa898}
+.lg span::before{content:"";display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:9px;vertical-align:-1px;background:#9a85b8}
 .lg span+span::before{background:#e0a86c}
 .r{position:relative}
 .url{position:absolute;left:80px;bottom:34px;font-size:18px;color:#c97487;letter-spacing:.03em}
