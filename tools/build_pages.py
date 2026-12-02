@@ -754,12 +754,14 @@ SEAT_FAQ = [
     ("可以設定誰不跟誰坐嗎？", "可以。在第 3 步「誰不跟誰坐」選兩位按加入，或在 Excel 範本的「不要同桌」欄填對方姓名（多人用頓號隔開）。自動排桌不會把他們排在同一桌；手動換到同一桌時，會跳出提醒。"),
     ("換手機或電腦，排好的座位還在嗎？", "名單存在原本那台裝置的瀏覽器裡。換裝置前按「下載座位表 Excel」，在新裝置上傳這份檔案，就會照原本的桌號接著排。"),
     ("用手機可以排座位嗎？", "可以。手機上點一下名字，再點要去的桌子就能換桌；電腦可以直接拖拉。"),
+    ("同性伴侶也可以用嗎？", "可以。這個工具不用選新郎、新娘：在第 1 步填兩位新人的名字，關係就會顯示成「名字方」，Excel 範本在「群組清單」分頁填名字，下拉選單也會跟著變。沒填名字就顯示「新人A方／新人B方」。"),
+    ("婚宴一桌坐幾個人？要排幾桌？", "台灣婚宴常見 10～12 人的圓桌，主桌常坐 12 位，請以餐廳的桌型為準，在第 2 步調整。工具會依總人數建議桌數，並預留約一成空位，因為一家人不拆開坐，每桌常會空一兩個位子。"),
 ]
-seat_body = hero('<a href="/blog/">婚禮籌備</a> › 婚禮座位小工具', "婚禮座位表小工具<br>名單上傳，自動幫你排桌",
-                 "下載 Excel 範本給爸媽一起填，上傳後依男方、女方和群組自動分桌，再用手指或滑鼠微調。排好可以下載 Excel、列印，或複製文字傳給餐廳。免費使用，名單只存在你的瀏覽器。",
+seat_body = hero('<a href="/blog/">婚禮籌備</a> › 婚禮座位小工具', "婚禮座位表產生器<br>名單上傳，自動幫你排桌",
+                 "免費的婚宴排桌工具：下載 Excel 範本給爸媽一起填，上傳後依兩位新人各自的親友和群組自動分桌，再用手指或滑鼠微調。排好可以下載 Excel、列印，或複製文字傳給餐廳。同性、異性伴侶都適用，名單只存在你的瀏覽器。",
                  '<a class="pill" href="#tool">開始排座位 <span class="arr">→</span></a>'
                  '<a class="pill ghost" href="/seating/template.xlsx" download data-cta="seat_template_hero" data-cta-type="wedding">⬇ 下載 Excel 範本</a>') + """
-  <link rel="stylesheet" href="/assets/seating.css?v=4">
+  <link rel="stylesheet" href="/assets/seating.css?v=5">
   <section class="seat-sec" id="tool">
     <div class="wrap">
       <div class="seat-app">
@@ -769,6 +771,7 @@ seat_body = hero('<a href="/blog/">婚禮籌備</a> › 婚禮座位小工具', 
           <span class="kicker">Step 1</span>
           <h2>放進賓客名單</h2>
           <p>一列填一組客人（一家人寫一列）。範本有下拉選單和填寫說明，填好存檔再上傳。</p>
+          <div class="seat-names"><label>新人 A 的名字<input id="s-name-a" maxlength="12" autocomplete="off" placeholder="例：小明"></label><label>新人 B 的名字<input id="s-name-b" maxlength="12" autocomplete="off" placeholder="例：阿華"></label><p>同性、異性伴侶都適用：填了名字，「關係」會顯示成「小明方／阿華方」，不用選新郎新娘。</p></div>
           <div class="seat-demo" id="s-demo" hidden><b>👀 下面是範例名單</b>，先看看排好的樣子（可以點名字換桌、下載或列印試試）。上傳你們的名單或手動加一組，範例就會自動換掉。<button type="button" id="s-demo-clear">清空範例，從頭開始</button></div>
           <div class="seat-acts">
             <a class="pill ghost" href="/seating/template.xlsx" download data-cta="seat_template" data-cta-type="wedding">⬇ 下載 Excel 範本</a>
@@ -781,7 +784,7 @@ seat_body = hero('<a href="/blog/">婚禮籌備</a> › 婚禮座位小工具', 
             <form id="s-add" class="seat-form" autocomplete="off">
               <label>姓名<input name="name" required maxlength="40" placeholder="例：王小明一家"></label>
               <label>人數<input name="n" type="number" min="1" max="30" value="1" inputmode="numeric"></label>
-              <label>關係<select name="side"><option value="">（不分）</option><option>男方</option><option>女方</option><option>共同</option></select></label>
+              <label>關係<select name="side"><option value="">（不分）</option><option value="男方">新人A方</option><option value="女方">新人B方</option><option value="共同">共同</option></select></label>
               <label>群組<input name="group" maxlength="20" placeholder="例：大學同學"></label>
               <button class="pill" type="submit">加入</button>
             </form>
@@ -820,7 +823,7 @@ seat_body = hero('<a href="/blog/">婚禮籌備</a> › 婚禮座位小工具', 
             <ul id="s-avoid-list"></ul>
           </details>
           <p class="seat-hint" id="s-hint"></p>
-          <div class="seat-legend"><span class="m">男方</span><span class="f">女方</span></div>
+          <div class="seat-legend"><span class="a">新人A方</span><span class="b">新人B方</span></div>
           <div class="seat-warn" id="s-warn" aria-live="polite"></div>
           <div class="seat-pool" id="s-pool"></div>
           <div class="seat-board" id="s-board"></div>
@@ -843,12 +846,25 @@ seat_body = hero('<a href="/blog/">婚禮籌備</a> › 婚禮座位小工具', 
   </section>
   <section style="padding-top:0">
     <div class="wrap">
-      <div class="chapter"><span class="no">✦</span><div><span class="kicker">How to</span><h2>3 步驟排好座位</h2></div></div>
+      <div class="chapter"><span class="no">✦</span><div><span class="kicker">How to</span><h2>3 步驟排好婚禮座位表</h2></div></div>
       <div class="seat-how">
-        <div><span class="n">1</span><b>大家一起填名單</b><p>把 Excel 範本傳給爸媽和伴侶，男方、女方各自填。一家人寫一列，填總人數就好。</p></div>
+        <div><span class="n">1</span><b>大家一起填名單</b><p>把 Excel 範本傳給爸媽和另一半，兩邊的親友各自填。一家人寫一列，填總人數就好。</p></div>
         <div><span class="n">2</span><b>上傳，自動分桌</b><p>同一群組的人會盡量坐一起；在 Excel 或網頁上設定「誰不跟誰坐」，這些人不會被排在一起，指定主桌的先放好。</p></div>
         <div><span class="n">3</span><b>微調、匯出</b><p>點名字再點桌子就能換位置。排好下載 Excel 給餐廳，或印出「依姓名查座位」放在收禮桌。</p></div>
       </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span><h2 id="tips">婚宴座位怎麼排？5 個原則</h2>
+      <ol>
+        <li><b>先排主桌</b>：雙方爸媽和重要長輩。台灣婚宴常見 10～12 人圓桌，主桌常坐 12 位；在 Excel 的「指定桌」選「主桌」，自動排桌會先放好。</li>
+        <li><b>兩邊親友分區，同一群朋友坐一桌</b>：「關係」選是哪一位新人的親友，「群組」填大學同學、公司同事，熟的人會盡量坐在一起。</li>
+        <li><b>一家人、情侶不拆開</b>：寫在同一列、人數填總數；不同列想坐一起，「要同桌」填一樣的代號。</li>
+        <li><b>有心結的人分開坐</b>：前任、不合的親戚，在「誰不跟誰坐」設定一次，自動排桌就不會排在一起。</li>
+        <li><b>每桌留一兩個空位，特殊需求標清楚</b>：臨時多來的人有位子坐；素食、兒童椅會寫進給餐廳的座位表。</li>
+      </ol>
+      <p>同性伴侶、跨國伴侶都一樣好用：不用選新郎新娘，填兩位新人的名字就好。排好之後，也可以看看<a href="/blog/">婚禮籌備文章</a>。</p>
     </div>
   </section>
   <section style="padding-top:0">
@@ -865,12 +881,12 @@ seat_body = hero('<a href="/blog/">婚禮籌備</a> › 婚禮座位小工具', 
 seat_ld = [{"@type": "WebApplication", "name": "婚禮座位表小工具", "url": SITE + "/seating/", "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Any", "inLanguage": "zh-Hant-TW", "isAccessibleForFree": True, "publisher": PROVIDER,
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"},
-            "description": "上傳 Excel 賓客名單，依男方女方與群組自動排婚禮座位，可拖拉微調、匯出 Excel 與列印。名單只存在瀏覽器。"},
+            "description": "免費婚禮座位表產生器：上傳 Excel 賓客名單，依兩位新人各自的親友與群組自動排婚宴圓桌，可設定誰不跟誰坐、拖拉微調、匯出 Excel 與列印。同性、異性伴侶都適用，名單只存在瀏覽器。"},
            faq_ld(SEAT_FAQ)]
-built.append(page("/seating/", "婚禮座位小工具", "婚禮座位表小工具｜Excel 名單上傳、自動排桌、免費使用｜編織日和",
-                  "免費的婚禮座位表小工具：下載 Excel 範本填好賓客名單，上傳後依男方、女方與群組自動分桌，手機點一下就能換桌。排好可下載 Excel、列印依姓名查座位，名單只存在你的瀏覽器，不會上傳。",
+built.append(page("/seating/", "婚禮座位小工具", "婚禮座位表產生器｜免費婚宴排桌、Excel 名單範本｜編織日和",
+                  "免費的婚禮座位表產生器：下載 Excel 範本填賓客名單，上傳後依兩位新人的親友與群組自動排婚宴圓桌，可設定誰不跟誰坐，手機點一下就能換桌。同性、異性伴侶都適用，排好可下載 Excel、列印依姓名查座位，名單只存在你的瀏覽器。",
                   "喜帖|座位小工具|婚禮座位表自動排桌", seat_body, seat_ld,
-                  extra_js='<script src="/assets/seating.js?v=8" defer></script>\n'))
+                  extra_js='<script src="/assets/seating.js?v=9" defer></script>\n'))
 
 # ── 座位小工具英文版 /en/seating/（2026-12-02 Alison）：同一支 seating.js（看 <html lang> 切換），範本 en/seating/template.xlsx ──
 SEAT_FAQ_EN = [
@@ -880,6 +896,8 @@ SEAT_FAQ_EN = [
     ("Can I keep certain guests apart?", "Yes. In step 3, open \"Keep apart\", pick two guests and click Add. Or type the other guest's name in the \"Avoid\" column of the template (separate several names with commas). Auto-seat will never put them at the same table, and you will see a warning if you move them together by hand."),
     ("Will my seating chart still be there on another device?", "The list is saved in the browser of the device you used. Before switching, click \"Download Excel\", then upload that file on the new device to continue with the same tables."),
     ("Does it work on a phone?", "Yes. Tap a name, then tap a table to move them. On a computer you can drag and drop."),
+    ("Does it work for same-sex couples?", "Yes. There is no groom or bride to pick. Enter both partners' names in step 1 and each side is shown by name (for example \"Sam's side\"). In the Excel template, enter the names on the \"Groups\" sheet and the Side dropdown updates too. Without names it shows \"Partner A's side\" and \"Partner B's side\"."),
+    ("How many guests per table?", "A 60-inch round table seats 8 and a 72-inch round seats 10 to 12, but check with your venue and set it in step 2. The tool suggests how many tables you need and leaves about 10% spare, since families are never split up."),
 ]
 # 海外版頁面（英文、日文）的頁首、頁尾、字型；頁尾取自各語言首頁
 INTL = {
@@ -910,12 +928,12 @@ def intl_top(lg, cur):
 seat_body_en = f"""  <section class="page-hero">
     <div class="wrap">
       <p class="crumb"><a href="/en/">Illustrated Wedding</a> › Wedding seating planner</p>
-      <h1>Wedding Seating Chart Maker<br>Upload your list, get tables in seconds</h1>
-      <p class="lead">Download the Excel template, fill it in with your partner and parents, then upload it. Guests are grouped by side (groom, bride or both) and by group, and you can fine-tune with a tap or drag. Download as Excel, print it, or copy it as text for your venue. Free, and your list stays in your browser.</p>
+      <h1>Free Wedding Seating Chart Maker<br>Upload your list, get tables in seconds</h1>
+      <p class="lead">Download the Excel template, fill it in with your partner and parents, then upload it. Guests are grouped by whose side they are on and by group, and you can fine-tune with a tap or drag. Download as Excel, print it, or copy it as text for your venue. Free, made for every couple including same-sex couples, and your list stays in your browser.</p>
       <div class="acts"><a class="pill" href="#tool">Start seating <span class="arr">→</span></a><a class="pill ghost" href="/en/seating/template.xlsx" download data-cta="seat_template_hero" data-cta-type="wedding">⬇ Excel template</a></div>
     </div>
   </section>
-  <link rel="stylesheet" href="/assets/seating.css?v=4">
+  <link rel="stylesheet" href="/assets/seating.css?v=5">
   <section class="seat-sec" id="tool">
     <div class="wrap">
       <div class="seat-app">
@@ -925,6 +943,7 @@ seat_body_en = f"""  <section class="page-hero">
           <span class="kicker">Step 1</span>
           <h2>Add your guest list</h2>
           <p>One row per party (a family goes on one row). The template has dropdowns and instructions. Save it and upload it here.</p>
+          <div class="seat-names"><label>Partner A's name<input id="s-name-a" maxlength="16" autocomplete="off" placeholder="e.g. Sam"></label><label>Partner B's name<input id="s-name-b" maxlength="16" autocomplete="off" placeholder="e.g. Alex"></label><p>Made for every couple: add your names and each side is shown as "Sam's side" and "Alex's side". No groom or bride to pick.</p></div>
           <div class="seat-demo" id="s-demo" hidden><b>👀 This is a sample list</b> so you can see how it works (tap names to move them, or try downloading and printing). Upload your own list or add a party and the sample is replaced.<button type="button" id="s-demo-clear">Clear the sample and start fresh</button></div>
           <div class="seat-acts">
             <a class="pill ghost" href="/en/seating/template.xlsx" download data-cta="seat_template" data-cta-type="wedding">⬇ Download Excel template</a>
@@ -937,7 +956,7 @@ seat_body_en = f"""  <section class="page-hero">
             <form id="s-add" class="seat-form" autocomplete="off">
               <label>Name<input name="name" required maxlength="40" placeholder="e.g. The Smith family"></label>
               <label>Count<input name="n" type="number" min="1" max="30" value="1" inputmode="numeric"></label>
-              <label>Side<select name="side"><option value="">(none)</option><option value="男方">Groom</option><option value="女方">Bride</option><option value="共同">Both</option></select></label>
+              <label>Side<select name="side"><option value="">(none)</option><option value="男方">Partner A’s side</option><option value="女方">Partner B’s side</option><option value="共同">Both</option></select></label>
               <label>Group<input name="group" maxlength="20" placeholder="e.g. College friends"></label>
               <button class="pill" type="submit">Add</button>
             </form>
@@ -976,7 +995,7 @@ seat_body_en = f"""  <section class="page-hero">
             <ul id="s-avoid-list"></ul>
           </details>
           <p class="seat-hint" id="s-hint"></p>
-          <div class="seat-legend"><span class="m">Groom</span><span class="f">Bride</span></div>
+          <div class="seat-legend"><span class="a">Partner A’s side</span><span class="b">Partner B’s side</span></div>
           <div class="seat-warn" id="s-warn" aria-live="polite"></div>
           <div class="seat-pool" id="s-pool"></div>
           <div class="seat-board" id="s-board"></div>
@@ -999,12 +1018,25 @@ seat_body_en = f"""  <section class="page-hero">
   </section>
   <section style="padding-top:0">
     <div class="wrap">
-      <div class="chapter"><span class="no">✦</span><div><span class="kicker">How to</span><h2>Seating in 3 steps</h2></div></div>
+      <div class="chapter"><span class="no">✦</span><div><span class="kicker">How to</span><h2>Make your wedding seating chart in 3 steps</h2></div></div>
       <div class="seat-how">
-        <div><span class="n">1</span><b>Fill in the list together</b><p>Share the Excel template with your partner and parents so each side can add their guests. A family goes on one row with the total count.</p></div>
+        <div><span class="n">1</span><b>Fill in the list together</b><p>Share the Excel template with your partner and parents so both sides can add their guests. A family goes on one row with the total count.</p></div>
         <div><span class="n">2</span><b>Upload and auto-seat</b><p>Guests in the same group sit together where possible. Anyone you mark as "keep apart" is never seated together, and head table guests are placed first.</p></div>
         <div><span class="n">3</span><b>Fine-tune and export</b><p>Tap a name, then a table, to move them. Download the Excel file for your venue, or print "Find your seat" for the welcome table.</p></div>
       </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span><h2 id="tips">How to plan wedding seating: 5 tips</h2>
+      <ol>
+        <li><b>Start with the head table</b>: parents and the people closest to you. Pick "Head table" under "Fixed table" in the template and auto-seat places them first. Prefer a sweetheart table? Untick "Head table" in step 2.</li>
+        <li><b>Keep each side and each friend group together</b>: set whose side each guest is on and a group such as "College friends", and people who know each other sit together.</li>
+        <li><b>Never split families or couples</b>: put them on one row with the total count. To seat different rows together, give them the same "Sit with" code.</li>
+        <li><b>Keep tension away from the table</b>: exes or relatives who don't get along go under "Keep apart" once, and auto-seat keeps them at different tables.</li>
+        <li><b>Leave a seat or two spare and note special needs</b>: last-minute guests have a place, and diets and high chairs appear on the chart for your venue.</li>
+      </ol>
+      <p>It works the same for same-sex couples and international weddings: no groom or bride to choose, just your two names.</p>
     </div>
   </section>
   <section style="padding-top:0">
@@ -1091,13 +1123,13 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{{cookie_doma
 seat_ld_en = [{"@type": "WebApplication", "name": "Wedding Seating Chart Maker", "url": SITE + "/en/seating/", "applicationCategory": "UtilitiesApplication",
                "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": True, "publisher": PROVIDER,
                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-               "description": "Upload an Excel guest list and auto-seat your wedding by side and group, keep certain guests apart, fine-tune by drag and drop, and export to Excel or print. Your list stays in your browser."},
+               "description": "Free wedding seating chart maker: upload an Excel guest list and auto-seat by side and group, keep certain guests apart, fine-tune by drag and drop, and export to Excel or print. Made for every couple, including same-sex couples. Your list stays in your browser."},
               {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SEAT_FAQ_EN]}]
-built.append(page_intl("en", "/en/seating/", "Free Wedding Seating Chart Maker | Excel Upload & Auto-Seat | Knitting Hiyori",
-                     "Free wedding seating chart maker: fill in the Excel template, upload it and guests are seated by side and group automatically. Keep certain guests apart, tap or drag to fine-tune, then download Excel or print. Your list never leaves your browser.",
+built.append(page_intl("en", "/en/seating/", "Free Wedding Seating Chart Maker | Excel Template & Auto-Seat | Knitting Hiyori",
+                     "Free wedding seating chart maker: fill in the Excel template, upload it and guests are seated by side and group automatically. Keep certain guests apart and fine-tune with a tap or drag. Works for every couple, including same-sex couples, and your list never leaves your browser.",
                      "喜帖|座位小工具|英文版婚禮座位表", seat_body_en, seat_ld_en,
                      [("Illustrated Wedding", "/en/"), ("Wedding seating planner", "/en/seating/")],
-                     '<script src="/assets/seating.js?v=8" defer></script>\n'))
+                     '<script src="/assets/seating.js?v=9" defer></script>\n'))
 
 # ── 座位小工具日文版 /ja/seating/（2026-12-02 Alison）：同一支 seating.js，範本 ja/seating/template.xlsx ──
 SEAT_FAQ_JA = [
@@ -1107,16 +1139,18 @@ SEAT_FAQ_JA = [
     ("同じテーブルにしたくない人を設定できますか？", "できます。ステップ 3 の「別テーブルにしたい人」で 2 人を選んで「追加」を押すか、テンプレートの「別テーブル」の列に相手の名前を入れます（複数なら「、」で区切ります）。自動配席では同じテーブルにならず、手動で同じテーブルに動かしたときはお知らせが出ます。"),
     ("別のスマホやパソコンでも続きから作れますか？", "リストは使った端末のブラウザに保存されます。端末を変える前に「Excel をダウンロード」を押し、新しい端末でそのファイルをアップロードすれば、同じテーブル配置のまま続けられます。"),
     ("スマホでも使えますか？", "使えます。名前をタップしてから移動先のテーブルをタップすると席を移せます。パソコンならドラッグでも動かせます。"),
+    ("同性カップルでも使えますか？", "使えます。新郎・新婦を選ぶ必要はありません。ステップ 1 でおふたりの名前を入れると、関係が「名前側」で表示されます。Excel テンプレートでは「グループ一覧」シートに名前を入れると、プルダウンも名前に変わります。名前がなければ「パートナーA側／パートナーB側」と表示します。"),
+    ("1 テーブルは何人にすればいいですか？", "日本の披露宴では丸テーブル 1 卓 6〜8 名が多く、会場によっては 10 名まで座れます。会場のテーブルに合わせてステップ 2 で設定してください。ツールが人数からテーブル数を提案し、家族を分けないために 1 割ほど余裕を残します。"),
 ]
 seat_body_ja = f"""  <section class="page-hero">
     <div class="wrap">
       <p class="crumb"><a href="/ja/">似顔絵ウェディング</a> › 席次表ツール</p>
-      <h1>無料のウェディング席次表ツール<br>リストを入れるだけで自動配席</h1>
-      <p class="lead">Excel テンプレートをダウンロードして、パートナーやご両親と一緒にゲストを記入。アップロードすると、新郎側・新婦側とグループごとに自動でテーブルを分けます。あとはタップやドラッグで調整するだけ。Excel のダウンロード、印刷、会場に送るテキストのコピーもできます。無料で、リストはブラウザの中だけに保存されます。</p>
+      <h1>結婚式の席次表を無料で作成<br>リストを入れるだけで自動配席</h1>
+      <p class="lead">Excel テンプレートをダウンロードして、パートナーやご両親と一緒にゲストを記入。アップロードすると、おふたりそれぞれのゲストとグループごとに自動でテーブルを分けます。あとはタップやドラッグで調整するだけ。Excel のダウンロード、印刷、会場に送るテキストのコピーもできます。無料で、同性カップルにも対応。リストはブラウザの中だけに保存されます。</p>
       <div class="acts"><a class="pill" href="#tool">席次表を作る <span class="arr">→</span></a><a class="pill ghost" href="/ja/seating/template.xlsx" download data-cta="seat_template_hero" data-cta-type="wedding">⬇ テンプレート</a></div>
     </div>
   </section>
-  <link rel="stylesheet" href="/assets/seating.css?v=4">
+  <link rel="stylesheet" href="/assets/seating.css?v=5">
   <section class="seat-sec" id="tool">
     <div class="wrap">
       <div class="seat-app">
@@ -1126,6 +1160,7 @@ seat_body_ja = f"""  <section class="page-hero">
           <span class="kicker">Step 1</span>
           <h2>ゲストリストを入れる</h2>
           <p>1 行に 1 組（家族は 1 行にまとめます）。テンプレートにはプルダウンと記入方法が入っています。保存してからアップロードしてください。</p>
+          <div class="seat-names"><label>パートナーAの名前<input id="s-name-a" maxlength="12" autocomplete="off" placeholder="例：陽向"></label><label>パートナーBの名前<input id="s-name-b" maxlength="12" autocomplete="off" placeholder="例：蒼"></label><p>どんなカップルにも：名前を入れると「陽向側／蒼側」と表示されます。新郎・新婦を選ぶ必要はありません。</p></div>
           <div class="seat-demo" id="s-demo" hidden><b>👀 下はサンプルのリストです</b>。どんなふうに配席されるか試してみてください（名前をタップして移動、ダウンロードや印刷も試せます）。お二人のリストをアップロードするか 1 組追加すると、サンプルは自動で消えます。<button type="button" id="s-demo-clear">サンプルを消して最初から作る</button></div>
           <div class="seat-acts">
             <a class="pill ghost" href="/ja/seating/template.xlsx" download data-cta="seat_template" data-cta-type="wedding">⬇ Excel テンプレートをダウンロード</a>
@@ -1138,7 +1173,7 @@ seat_body_ja = f"""  <section class="page-hero">
             <form id="s-add" class="seat-form" autocomplete="off">
               <label>名前<input name="name" required maxlength="40" placeholder="例：山田さん一家"></label>
               <label>人数<input name="n" type="number" min="1" max="30" value="1" inputmode="numeric"></label>
-              <label>関係<select name="side"><option value="">（なし）</option><option value="男方">新郎側</option><option value="女方">新婦側</option><option value="共同">共通</option></select></label>
+              <label>関係<select name="side"><option value="">（なし）</option><option value="男方">パートナーA側</option><option value="女方">パートナーB側</option><option value="共同">共通</option></select></label>
               <label>グループ<input name="group" maxlength="20" placeholder="例：大学の友人"></label>
               <button class="pill" type="submit">追加</button>
             </form>
@@ -1177,7 +1212,7 @@ seat_body_ja = f"""  <section class="page-hero">
             <ul id="s-avoid-list"></ul>
           </details>
           <p class="seat-hint" id="s-hint"></p>
-          <div class="seat-legend"><span class="m">新郎側</span><span class="f">新婦側</span></div>
+          <div class="seat-legend"><span class="a">パートナーA側</span><span class="b">パートナーB側</span></div>
           <div class="seat-warn" id="s-warn" aria-live="polite"></div>
           <div class="seat-pool" id="s-pool"></div>
           <div class="seat-board" id="s-board"></div>
@@ -1200,12 +1235,25 @@ seat_body_ja = f"""  <section class="page-hero">
   </section>
   <section style="padding-top:0">
     <div class="wrap">
-      <div class="chapter"><span class="no">✦</span><div><span class="kicker">How to</span><h2>3 ステップで席次表</h2></div></div>
+      <div class="chapter"><span class="no">✦</span><div><span class="kicker">How to</span><h2>3 ステップで席次表を作成</h2></div></div>
       <div class="seat-how">
-        <div><span class="n">1</span><b>みんなでリストを記入</b><p>Excel テンプレートをパートナーやご両親に送り、新郎側・新婦側それぞれで記入。家族は 1 行にまとめて合計人数を入れるだけ。</p></div>
+        <div><span class="n">1</span><b>みんなでリストを記入</b><p>Excel テンプレートをパートナーやご両親に送り、おふたりそれぞれのゲストを記入。家族は 1 行にまとめて合計人数を入れるだけ。</p></div>
         <div><span class="n">2</span><b>アップロードで自動配席</b><p>同じグループの人はできるだけ同じテーブルに。「別テーブルにしたい人」は同じテーブルにならず、メインテーブル指定の人は先に配置されます。</p></div>
         <div><span class="n">3</span><b>調整して書き出し</b><p>名前をタップしてからテーブルをタップで移動。完成したら Excel を会場に送ったり、「名前で席を探す」を印刷して受付に置いたり。</p></div>
       </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span><h2 id="tips">席次表の決め方 5 つのコツ</h2>
+      <ol>
+        <li><b>上座から決める</b>：主賓や上司は高砂に近いテーブルへ、家族は入口に近い末席が一般的です。家族を末席にするなら、ステップ 2 で「メインテーブルあり」を外して、家族は最後のテーブル番号を「指定テーブル」に入れてください。</li>
+        <li><b>おふたりそれぞれのゲストとグループでまとめる</b>：「関係」にどちらのゲストか、「グループ」に大学の友人・会社の同僚などを入れると、知り合い同士が同じテーブルになります。</li>
+        <li><b>家族やカップルは分けない</b>：1 行にまとめて合計人数を入れます。別の行の人を一緒にしたいときは「同じテーブル」に同じ記号を。</li>
+        <li><b>気まずい組み合わせは離す</b>：元恋人同士や仲の悪い親戚は「別テーブルにしたい人」に一度登録すれば、自動配席で同じテーブルになりません。</li>
+        <li><b>1〜2 席の余裕と、食事の配慮を書いておく</b>：急な追加にも対応でき、ベジタリアンや子ども用椅子は会場向けの席次表に入ります。</li>
+      </ol>
+      <p>同性カップルや国際結婚でも同じように使えます。新郎・新婦を選ばず、おふたりの名前を入れるだけです。</p>
     </div>
   </section>
   <section style="padding-top:0">
@@ -1227,13 +1275,13 @@ seat_body_ja = f"""  <section class="page-hero">
 seat_ld_ja = [{"@type": "WebApplication", "name": "ウェディング席次表ツール", "url": SITE + "/ja/seating/", "applicationCategory": "UtilitiesApplication",
                "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": True, "publisher": PROVIDER,
                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
-               "description": "Excel のゲストリストをアップロードすると、新郎側・新婦側とグループごとに自動で配席。別テーブルにしたい人の指定、ドラッグでの調整、Excel 書き出しと印刷ができます。リストはブラウザの中だけに保存。"},
+               "description": "結婚式の席次表を無料で作成：Excel のゲストリストをアップロードすると、おふたりそれぞれのゲストとグループごとに自動で配席。別テーブルにしたい人の指定、ドラッグでの調整、Excel 書き出しと印刷ができます。同性カップルにも対応。リストはブラウザの中だけに保存。"},
               {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SEAT_FAQ_JA]}]
-built.append(page_intl("ja", "/ja/seating/", "無料のウェディング席次表ツール｜Excel アップロードで自動配席｜Knitting Hiyori",
-                       "無料で使えるウェディング席次表ツール。Excel テンプレートにゲストを記入してアップロードすると、新郎側・新婦側とグループごとに自動でテーブル分け。別テーブルにしたい人の指定、タップやドラッグでの調整、Excel ダウンロードや印刷も。リストはブラウザの外に出ません。",
+built.append(page_intl("ja", "/ja/seating/", "結婚式の席次表作成ツール（無料）｜Excel 名簿から自動配席｜Knitting Hiyori",
+                       "結婚式の席次表を無料で作成できるツール。Excel テンプレートにゲストを記入してアップロードすると、おふたりそれぞれのゲストとグループごとに自動でテーブル分け。別テーブルにしたい人の指定、タップやドラッグでの調整、Excel ダウンロードや印刷も。同性カップルにも対応し、リストはブラウザの外に出ません。",
                        "喜帖|座位小工具|日文版婚禮座位表", seat_body_ja, seat_ld_ja,
                        [("似顔絵ウェディング", "/ja/"), ("席次表ツール", "/ja/seating/")],
-                       '<script src="/assets/seating.js?v=8" defer></script>\n'))
+                       '<script src="/assets/seating.js?v=9" defer></script>\n'))
 
 # ── 星空紀念圖（2026-12-02 Alison；程式 assets/star-map.js、樣式 assets/star-map.css、資料 assets/star-map/）──
 # 分類是「紀念與送禮」（不是婚禮籌備）：週年紀念排第一，婚禮只是其中一種情境。中英日同一支 JS（看 <html lang> 切換）。
@@ -1504,7 +1552,7 @@ SM_JS = f'<script src="/assets/star-map.js?v={SM_V}" defer></script>\n'
 sm_rel_zh = """  <section style="padding-top:0">
     <div class="wrap">
       <div class="bundle" style="grid-template-columns:1fr">
-        <div><span class="kicker">Wedding tools</span><h3>正在籌備婚禮？</h3><p>免費的婚禮座位表小工具：Excel 名單上傳，依男方、女方自動排桌，手機點一下就能換桌。</p></div>
+        <div><span class="kicker">Wedding tools</span><h3>正在籌備婚禮？</h3><p>免費的婚禮座位表小工具：Excel 名單上傳，依雙方親友和群組自動排桌，手機點一下就能換桌，同性、異性伴侶都適用。</p></div>
         <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill ghost" href="/seating/" data-cta="related_link" data-cta-type="wedding">婚禮座位表小工具</a><a class="pill ghost" href="/blog/" data-cta="related_link" data-cta-type="wedding">婚禮籌備文章</a></div>
       </div>
     </div>
@@ -1587,7 +1635,7 @@ for P in POSTS:
 by_cat = [(c, n, d, sorted((P for P in POSTS if P["cat"] == c), key=lambda x: x["modified"], reverse=True)) for c, n, d in CATS]
 by_cat = [x for x in by_cat if x[3]]
 TOOLS = [  # (網址, 名稱, 一句說明, 分類)：婚禮籌備首頁的「免費小工具」；分類「婚禮籌備」「紀念與送禮」（Alison 2026-12-02）
-    ("/seating/", "🪑 婚禮座位表小工具", "下載 Excel 範本填賓客名單，上傳後依男方、女方自動排桌，手機點一下就能換桌，排好可下載 Excel 或列印。", "婚禮籌備"),
+    ("/seating/", "🪑 婚禮座位表小工具", "下載 Excel 範本填賓客名單，上傳後依雙方親友和群組自動排桌，手機點一下就能換桌，排好可下載 Excel 或列印。同性、異性伴侶都適用。", "婚禮籌備"),
     ("/star-map/", "🌙 星空紀念圖", "選週年、求婚或婚禮那晚的日期和地點，算出真實的星空，做成手機桌布或 A4 列印。", "紀念與送禮"),
 ]
 blog_body = hero("婚禮籌備", "婚禮籌備",

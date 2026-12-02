@@ -19,6 +19,10 @@
 .seat-rep ul { padding-left: 1.2em; margin: 6px 0; }
 .seat-rep-w { margin-top: 8px; color: #6b4e00; }
 .seat-add { margin-top: 14px; }
+/* 兩位新人的名字（同婚友好，2026-12-02） */
+.seat-names { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: end; margin: 4px 0 14px; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.seat-names label { display: grid; gap: 2px; font-size: 13px; color: var(--muted); flex: 1 1 140px; }
+.seat-names p { flex: 1 1 100%; margin: 0; font-size: 13.5px; color: var(--muted); }
 .seat-add summary, .seat-list summary { cursor: pointer; color: var(--wine); font-weight: 700; font-size: 15px; }
 .seat-form { display: grid; grid-template-columns: 2fr 0.7fr 1fr 1.4fr auto; gap: 8px; margin-top: 10px; align-items: end; }
 .seat-form label, .seat-set label { display: grid; gap: 2px; font-size: 13px; color: var(--muted); }
@@ -59,8 +63,8 @@
 .seat-table-h span { font-family: var(--latin); color: var(--muted); font-size: 15px; }
 .seat-table.over .seat-table-h span { color: #b23a48; font-weight: 700; }
 .seat-chip { font: inherit; font-size: 14px; line-height: 1.3; display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; min-height: 34px; border-radius: 999px; border: 1px solid var(--line); background: var(--cream); color: var(--ink); cursor: grab; touch-action: manipulation; }
-.seat-chip.m { border-left: 4px solid #8fa8c8; }
-.seat-chip.f { border-left: 4px solid var(--rose); }
+.seat-chip.a { border-left: 4px solid #7fa898; }
+.seat-chip.b { border-left: 4px solid #e0a86c; }
 .seat-chip b { color: var(--wine); font-weight: 700; }
 .seat-chip { max-width: 100%; white-space: nowrap; }
 .seat-chip .nm { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
@@ -70,8 +74,8 @@
 .seat-chip.on b, .seat-chip.on i { color: var(--cream); background: transparent; }
 .seat-legend { display: flex; gap: 14px; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
 .seat-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
-.seat-legend .m::before { background: #8fa8c8; }
-.seat-legend .f::before { background: var(--rose); }
+.seat-legend .a::before { background: #7fa898; }
+.seat-legend .b::before { background: #e0a86c; }
 .seat-avoid { margin: 4px 0 14px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
 .seat-avoid summary { cursor: pointer; color: var(--wine); font-weight: 700; font-size: 15px; }
 .seat-avoid-row { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 8px; align-items: center; margin-top: 10px; }

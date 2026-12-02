@@ -22,9 +22,9 @@
 ## 頁面
 
 - [似顏繪喜帖價目表](https://wedding.knittinghiyori.com/): 價格、結婚書約 4 種方案、電子喜帖 3 種風格、估價與詢價信、製作時間、常見問題
-- [婚禮座位表小工具](https://wedding.knittinghiyori.com/seating/): 免費；下載 Excel 範本填賓客名單，上傳後依男方、女方與群組自動排桌，可拖拉微調、匯出 Excel 與列印；名單只存在瀏覽器
-- [Wedding Seating Chart Maker (English)](https://wedding.knittinghiyori.com/en/seating/): free; upload an Excel guest list, auto-seat by side and group, keep guests apart, export to Excel or print; the list stays in the browser
-- [ウェディング席次表ツール (日本語)](https://wedding.knittinghiyori.com/ja/seating/): 無料；Excel のゲストリストをアップロードして自動配席、別テーブル指定、Excel 書き出しと印刷；リストはブラウザの中だけ
+- [婚禮座位表小工具](https://wedding.knittinghiyori.com/seating/): 免費；下載 Excel 範本填賓客名單，上傳後依兩位新人的親友與群組自動排桌（同性、異性伴侶都適用），可拖拉微調、匯出 Excel 與列印；名單只存在瀏覽器
+- [Wedding Seating Chart Maker (English)](https://wedding.knittinghiyori.com/en/seating/): free; upload an Excel guest list, auto-seat by side and group (works for same-sex couples), keep guests apart, export to Excel or print; the list stays in the browser
+- [ウェディング席次表ツール (日本語)](https://wedding.knittinghiyori.com/ja/seating/): 無料；Excel のゲストリストをアップロードして自動配席（同性カップルにも対応）、別テーブル指定、Excel 書き出しと印刷；リストはブラウザの中だけ
 - [星空紀念圖產生器](https://wedding.knittinghiyori.com/star-map/): 免費；依日期、時間、地點算出真實星空、月亮與行星（XHIP 依巴谷星表、NASA JPL 行星公式），做成手機桌布、A4 列印或 IG 正方形；週年紀念、求婚、婚禮都適用，地名可自訂，資料只在瀏覽器
 - [Star Map Generator (English)](https://wedding.knittinghiyori.com/en/star-map/): free; the real night sky, Moon and planets for any date, time and place, saved as a phone wallpaper, A4 print or square post; data sources and accuracy listed on the page
 - [スターマップ作成ツール (日本語)](https://wedding.knittinghiyori.com/ja/star-map/): 無料；日付・時刻・場所から本物の星空・月・惑星を再現し、スマホ壁紙・A4・正方形で保存
