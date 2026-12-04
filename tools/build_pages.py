@@ -1671,7 +1671,7 @@ wd_next = """  <section style="padding-top:0">
     <div class="wrap">
       <div class="bundle" style="grid-template-columns:1fr">
         <div><span class="kicker">Next</span><h3>日子挑好了，接下來？</h3><p>把日子寫進喜帖：我們把你們畫成似顏繪，做成電子喜帖或紙本喜帖。也可以先用免費的座位表小工具排桌，或把婚禮那晚的星空做成紀念圖。</p></div>
-        <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill" href="/?all=1#quote" data-cta="wd_service" data-cta-type="wedding">估價喜帖全套 <span class="arr">→</span></a><a class="pill ghost" href="/web-invitation/" data-cta="wd_invite" data-cta-type="wedding">看電子喜帖</a><a class="pill ghost" href="/seating/" data-cta="related_link" data-cta-type="wedding">座位表小工具</a><a class="pill ghost" href="/star-map/" data-cta="related_link" data-cta-type="wedding">星空紀念圖</a></div>
+        <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill" href="/?all=1#quote" data-cta="wd_service" data-cta-type="wedding">估價喜帖全套 <span class="arr">→</span></a><a class="pill ghost" href="/web-invitation/" data-cta="wd_invite" data-cta-type="wedding">看電子喜帖</a><a class="pill ghost" href="/seating/" data-cta="related_link" data-cta-type="wedding">座位表小工具</a><a class="pill ghost" href="/star-map/" data-cta="related_link" data-cta-type="wedding">星空紀念圖</a><a class="pill ghost" href="/blog/2027-wedding-dates/" data-cta="related_link" data-cta-type="wedding">2027 無春年可以結婚嗎</a></div>
       </div>
     </div>
   </section>
@@ -1762,7 +1762,7 @@ LASTMOD["/blog/"] = max(LASTMOD.values(), default=TODAY)
 LASTMOD["/seating/"] = "2026-12-02"
 LASTMOD["/en/seating/"] = "2026-12-02"
 LASTMOD["/ja/seating/"] = "2026-12-02"
-LASTMOD["/wedding-dates/"] = "2026-12-02"
+LASTMOD["/wedding-dates/"] = "2026-12-04"
 for _u in ("/star-map/", "/en/star-map/", "/ja/star-map/"):
     LASTMOD[_u] = "2026-12-02"
 LASTMOD["/blog/"] = max(LASTMOD["/blog/"], "2026-12-01")
