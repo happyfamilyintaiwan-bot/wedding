@@ -886,7 +886,8 @@ seat_ld = [{"@type": "WebApplication", "name": "婚禮座位表小工具", "url"
 built.append(page("/seating/", "婚禮座位小工具", "婚禮座位表產生器｜免費婚宴排桌、Excel 名單範本｜編織日和",
                   "免費的婚禮座位表產生器：下載 Excel 範本填賓客名單，上傳後依兩位新人的親友與群組自動排婚宴圓桌，可設定誰不跟誰坐，手機點一下就能換桌。同性、異性伴侶都適用，排好可下載 Excel、列印依姓名查座位，名單只存在你的瀏覽器。",
                   "喜帖|座位小工具|婚禮座位表自動排桌", seat_body, seat_ld,
-                  extra_js='<script src="/assets/seating.js?v=9" defer></script>\n'))
+                  extra_js='<script src="/assets/seating.js?v=9" defer></script>\n',
+                  og_image="/assets/seating/og-zh.jpg", og_alt="婚禮座位表產生器：Excel 名單上傳自動排桌，同性、異性伴侶都適用"))
 
 # ── 座位小工具英文版 /en/seating/（2026-12-02 Alison）：同一支 seating.js（看 <html lang> 切換），範本 en/seating/template.xlsx ──
 SEAT_FAQ_EN = [
@@ -1057,7 +1058,7 @@ seat_body_en = f"""  <section class="page-hero">
   <div class="seat-toast" id="s-toast" role="status" hidden></div>"""
 
 
-def page_intl(lg, url, title, desc, ga_title, body, ld, crumbs, extra_js, tool_id=""):
+def page_intl(lg, url, title, desc, ga_title, body, ld, crumbs, extra_js, tool_id="", og_image="/assets/og.jpg", og_alt=""):
     t = INTL[lg]
     alts = "".join(f'\n<link rel="alternate" hreflang="{h}" href="{SITE}{u}">' for h, u in ALTS.get(url, []))
     graph = {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [
@@ -1075,12 +1076,12 @@ def page_intl(lg, url, title, desc, ga_title, body, ld, crumbs, extra_js, tool_i
 <meta property="og:title" content="{html.escape(re.sub(r'( \| |｜)[^|｜]*$', '', title))}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{SITE}{url}">
-<meta property="og:image" content="{SITE}/assets/og.jpg">
+<meta property="og:image" content="{SITE}{og_image}">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:height" content="630">{f'{chr(10)}<meta property="og:image:alt" content="{html.escape(og_alt)}">' if og_alt else ""}
 <meta property="og:locale" content="{t['og_locale']}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{SITE}/assets/og.jpg">
+<meta name="twitter:image" content="{SITE}{og_image}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 {icons_fonts}
 {styles}
@@ -1125,11 +1126,12 @@ seat_ld_en = [{"@type": "WebApplication", "name": "Wedding Seating Chart Maker",
                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
                "description": "Free wedding seating chart maker: upload an Excel guest list and auto-seat by side and group, keep certain guests apart, fine-tune by drag and drop, and export to Excel or print. Made for every couple, including same-sex couples. Your list stays in your browser."},
               {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SEAT_FAQ_EN]}]
-built.append(page_intl("en", "/en/seating/", "Free Wedding Seating Chart Maker | Excel Template & Auto-Seat | Knitting Hiyori",
-                     "Free wedding seating chart maker: fill in the Excel template, upload it and guests are seated by side and group automatically. Keep certain guests apart and fine-tune with a tap or drag. Works for every couple, including same-sex couples, and your list never leaves your browser.",
+built.append(page_intl("en", "/en/seating/", "Free Wedding Seating Chart Maker + Excel Template | Knitting Hiyori",
+                     "Free wedding seating chart maker: upload the Excel template and guests are seated by side and group automatically. Made for every couple, same-sex included.",
                      "喜帖|座位小工具|英文版婚禮座位表", seat_body_en, seat_ld_en,
                      [("Illustrated Wedding", "/en/"), ("Wedding seating planner", "/en/seating/")],
-                     '<script src="/assets/seating.js?v=9" defer></script>\n'))
+                     '<script src="/assets/seating.js?v=9" defer></script>\n',
+                     og_image="/assets/seating/og-en.jpg", og_alt="Wedding seating chart maker: upload an Excel guest list and auto-seat, for every couple"))
 
 # ── 座位小工具日文版 /ja/seating/（2026-12-02 Alison）：同一支 seating.js，範本 ja/seating/template.xlsx ──
 SEAT_FAQ_JA = [
@@ -1278,10 +1280,11 @@ seat_ld_ja = [{"@type": "WebApplication", "name": "ウェディング席次表�
                "description": "結婚式の席次表を無料で作成：Excel のゲストリストをアップロードすると、おふたりそれぞれのゲストとグループごとに自動で配席。別テーブルにしたい人の指定、ドラッグでの調整、Excel 書き出しと印刷ができます。同性カップルにも対応。リストはブラウザの中だけに保存。"},
               {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SEAT_FAQ_JA]}]
 built.append(page_intl("ja", "/ja/seating/", "結婚式の席次表作成ツール（無料）｜Excel 名簿から自動配席｜Knitting Hiyori",
-                       "結婚式の席次表を無料で作成できるツール。Excel テンプレートにゲストを記入してアップロードすると、おふたりそれぞれのゲストとグループごとに自動でテーブル分け。別テーブルにしたい人の指定、タップやドラッグでの調整、Excel ダウンロードや印刷も。同性カップルにも対応し、リストはブラウザの外に出ません。",
+                       "結婚式の席次表を無料で作成。Excel 名簿をアップロードすると、おふたりのゲストとグループごとに自動でテーブル分け。タップで調整、Excel 出力や印刷も。同性カップルにも対応。",
                        "喜帖|座位小工具|日文版婚禮座位表", seat_body_ja, seat_ld_ja,
                        [("似顔絵ウェディング", "/ja/"), ("席次表ツール", "/ja/seating/")],
-                       '<script src="/assets/seating.js?v=9" defer></script>\n'))
+                       '<script src="/assets/seating.js?v=9" defer></script>\n',
+                       og_image="/assets/seating/og-ja.jpg", og_alt="結婚式の席次表作成ツール：Excel 名簿から自動配席、同性カップルにも対応"))
 
 # ── 星空紀念圖（2026-12-02 Alison；程式 assets/star-map.js、樣式 assets/star-map.css、資料 assets/star-map/）──
 # 分類是「紀念與送禮」（不是婚禮籌備）：週年紀念排第一，婚禮只是其中一種情境。中英日同一支 JS（看 <html lang> 切換）。
