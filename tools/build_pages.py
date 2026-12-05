@@ -864,7 +864,7 @@ seat_body = hero('<a href="/blog/">婚禮籌備</a> › 婚禮座位小工具', 
         <li><b>有心結的人分開坐</b>：前任、不合的親戚，在「誰不跟誰坐」設定一次，自動排桌就不會排在一起。</li>
         <li><b>每桌留一兩個空位，特殊需求標清楚</b>：臨時多來的人有位子坐；素食、兒童椅會寫進給餐廳的座位表。</li>
       </ol>
-      <p>同性伴侶、跨國伴侶都一樣好用：不用選新郎新娘，填兩位新人的名字就好。排好之後，也可以看看<a href="/blog/">婚禮籌備文章</a>。</p>
+      <p>同性伴侶、跨國伴侶都一樣好用：不用選新郎新娘，填兩位新人的名字就好。想看完整步驟、主桌坐誰、一桌幾人，可以讀<a href="/blog/wedding-seating-chart/">婚宴座位怎麼排</a>。</p>
     </div>
   </section>
   <section style="padding-top:0">
@@ -1599,7 +1599,7 @@ for P in POSTS:
     url = post_url(P)
     cv, ch = P["cover"], P["cheat"]
     meta = f'<p class="meta">{CAT_NAME[P["cat"]]}｜Zoe & Alison｜發布 {P["published"]}' + (f'｜更新 {P["modified"]}' if P["modified"] != P["published"] else "") + "</p>"
-    src = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{n}</a></li>' for n, u in P["sources"])
+    src = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{n}</a></li>' for n, u in P.get("sources", []))
     cheat_fig = (f'<figure class="cheat"><img src="/assets/blog/{ch["img"]}" alt="{html.escape(ch["alt"])}" loading="lazy" width="1080" height="1350">'
                  f'<figcaption>{ch.get("caption", strip(ch["title"]).replace(chr(10), ""))}</figcaption>'
                  f'<div class="acts"><a class="pill ghost" href="/assets/blog/{ch["img"]}" download data-cta="cheat_save" data-cta-type="wedding">⬇ 存圖</a></div></figure>')
@@ -1622,8 +1622,7 @@ for P in POSTS:
       {related(P)}
       <h2 id="faq">常見問題</h2>
       {faq_html(P['faq'])}
-      <h2 id="sources">資料來源</h2>
-      <ul class="sources">{src}</ul>
+      {f'<h2 id="sources">資料來源</h2>{chr(10)}      <ul class="sources">{src}</ul>' if src else ""}
     </article>
   </section>
 """

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* 座位小工具三語的分享預覽圖（og:image，1200×630）。2026-12-02 Alison
-   用網頁排版再截圖，字型和網站一樣（Google Fonts）。輸出 assets/seating/og-zh.jpg、og-en.jpg、og-ja.jpg。
+   用網頁排版再截圖，字型和網站一樣（Google Fonts）。輸出 assets/seating/og-zh.jpg、og-en.jpg、og-ja.jpg，和部落格插圖 assets/blog/wedding-seating-art.png、情境卡小圖 wedding-seating-icon.png。
    用法：node tools/make_seat_og.js（需要 Playwright 和網路） */
 const { chromium } = require("playwright");
 const path = require("path");
@@ -68,5 +68,18 @@ p{font-size:27px;line-height:1.6;color:#7c5d64}
     await p.screenshot({ path: path.join(OUT, `og-${lang}.jpg`), type: "jpeg", quality: 88 });
     console.log("og-" + lang + ".jpg");
   }
+  /* 部落格「婚宴座位怎麼排」封面右邊的插圖（透明底，make_blog_img.py 的 art 用） */
+  const t = T.zh;
+  await p.setViewportSize({ width: 470, height: 520 });
+  await p.setContent(`<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=${t.font}&display=block" rel="stylesheet"><style>*{margin:0}body{background:transparent}</style></head><body>${tables(t)}</body></html>`, { waitUntil: "networkidle" });
+  await p.evaluate(() => document.fonts.ready);
+  await p.screenshot({ path: path.join(__dirname, "..", "assets", "blog", "wedding-seating-art.png"), omitBackground: true });
+  console.log("blog/wedding-seating-art.png");
+  /* 文章中間情境卡的小方圖（168×168，顯示 84×84）：只放主桌 */
+  await p.setViewportSize({ width: 168, height: 168 });
+  await p.setContent(`<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=${t.font}&display=block" rel="stylesheet"><style>*{margin:0}body{background:#f5dfe0}svg{display:block}</style></head><body><svg width="168" height="168" viewBox="148 8 174 174">${tables(t).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg></body></html>`, { waitUntil: "networkidle" });
+  await p.evaluate(() => document.fonts.ready);
+  await p.screenshot({ path: path.join(__dirname, "..", "assets", "blog", "wedding-seating-icon.png") });
+  console.log("blog/wedding-seating-icon.png");
   await b.close();
 })();
