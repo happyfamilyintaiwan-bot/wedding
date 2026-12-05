@@ -38,6 +38,10 @@ SERVICES = {
         title="住在國外，<br>回台灣結婚一次備齊",
         points=["似顏繪、結婚書約 PDF、中英雙語電子喜帖", "外國賓客專區、迎賓板與 Save the Date", "全程線上，不用收包裹"],
         price="NT$22,000", more="看專案內容", more_url="/taiwan-wedding/#included"),
+    # 免費工具（Alison 2026-12-04）：只給 mid() 情境卡用，不要當文末 service
+    "seating": dict(
+        url="/seating/", img="/assets/blog/wedding-seating-icon.png",
+        name="免費婚禮座位表小工具", line="Excel 名單上傳就自動排桌，同性、異性伴侶都適用"),
 }
 
 
