@@ -3,7 +3,7 @@
    全部在瀏覽器裡算、在瀏覽器裡畫：日期、地點、文字都不上傳；GA4 只送情境、風格、尺寸這些固定代碼。
    星表與星座：d3-celestial（BSD-3-Clause）；城市：city-timezones（MIT）；行星：JPL 近似軌道根數；月亮：天文年曆低精度公式。
    歲差：星表是 J2000 座標，畫圖前換算到當天（IAU 1976），誤差約 0.1°。
-   人物剪影：assets/star-map/fig-*.png（男女、女女取自 Alison 的似顏繪；男男背影另外畫），畫的時候填成風格的顏色。
+   人物剪影：assets/star-map/fig-*.png（取自 Alison 的似顏繪；2026-12-05 起只留男女一組），畫的時候填成風格的顏色。
    中英日同一支程式，看 <html lang> 切換文字（L("中文", "English", "日本語")；沒寫日文就用英文）。 */
 (() => {
   "use strict";
@@ -214,7 +214,7 @@
     ["dusk", L("粉霧夜空", "Rosy dusk", "ローズ"), "#5a2232", "#e6a9b5"],
     ["mono", L("極簡黑白", "Black & white", "モノクロ"), "#111111", "#fafafa"],
   ];
-  const FIGS = [["mf", L("男女", "Man & woman", "男女")], ["mm", L("男男", "Two men", "男性ふたり")], ["ff", L("女女", "Two women", "女性ふたり")], ["none", L("不放人物", "No figures", "人物なし")]];
+  const FIGS = [["mf", L("放剪影", "Silhouette", "シルエットあり")], ["none", L("不放剪影", "No silhouette", "シルエットなし")]];   // 2026-12-05 Alison：男男、女女拿掉，只留男女剪影
   const FMTS = [["phone", L("手機桌布", "Phone wallpaper", "スマホ壁紙")], ["a4", L("A4 直式（可列印）", "A4 portrait (printable)", "A4 縦（印刷用）")], ["square", L("IG 正方形", "Square (Instagram)", "正方形（Instagram）")]];
   const DEVS = [   // 跟手機桌布產生器同一份清單
     ["ip17pm", "iPhone 17 Pro Max／16 Pro Max", 1320, 2868], ["ip17p", "iPhone 17／17 Pro／16 Pro", 1206, 2622], ["ipair", "iPhone Air", 1260, 2736],
@@ -255,6 +255,7 @@
     const m = location.hash.match(/[#&]s=([\w-]+)/);
     if (m) { const o = JSON.parse(b64d(m[1])); delete o.dev; S = Object.assign(JSON.parse(JSON.stringify(DEF)), o); fromLink = true; }
   } catch (e) { /* 壞掉的連結就用預設 */ }
+  if (S.fig !== "none") S.fig = "mf";   // 舊設定或分享連結裡的 mm／ff 改成剪影
   let saveT = 0;
   function persist() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 存不了沒關係 */ } }, 300); }
   function shareLink() { const o = {}; Object.keys(DEF).forEach((k) => { if (k !== "dev" && JSON.stringify(S[k]) !== JSON.stringify(DEF[k])) o[k] = S[k]; }); o.date = S.date; o.place = S.place; return SELF + "#s=" + b64e(JSON.stringify(o)); }
@@ -298,7 +299,7 @@
 
   /* 人物剪影：PNG（白色＋透明），畫的時候換成風格的顏色；寬高比照圖片 */
   const FIG = {};
-  const figReady = Promise.all(["mf", "mm", "ff"].map((k) => new Promise((res) => {
+  const figReady = Promise.all(["mf"].map((k) => new Promise((res) => {
     const im = new Image(); im.onload = () => { FIG[k] = im; res(); }; im.onerror = () => res(); im.src = `/assets/star-map/fig-${k}.png?v=1`;
   })));
   const tinted = {};

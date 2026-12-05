@@ -1289,7 +1289,7 @@ built.append(page_intl("ja", "/ja/seating/", "結婚式の席次表作成ツー�
 # ── 星空紀念圖（2026-12-02 Alison；程式 assets/star-map.js、樣式 assets/star-map.css、資料 assets/star-map/）──
 # 分類是「紀念與送禮」（不是婚禮籌備）：週年紀念排第一，婚禮只是其中一種情境。中英日同一支 JS（看 <html lang> 切換）。
 # SEO 陪跑紀錄：alison-agent 100_Todo/projects/wedding-tools/ 的 SEO 計畫檔（三語關鍵字、每週檢查項目）。
-SM_V = 2   # 改 JS／CSS 時加一
+SM_V = 3   # 改 JS／CSS 時加一
 
 
 def sm_tool(T):
@@ -1416,7 +1416,7 @@ SM_ZH = dict(
     imgT="長按圖片，存到照片", close="關閉", imgAlt="做好的星空紀念圖", bar="星空紀念圖", barPv="看預覽", save_s="存圖",
     how_h="3 步驟做好星空紀念圖", how=[("選紀念的日子", "週年、求婚、初次約會、相遇那天或婚禮當晚，選好情境就會帶入一句標題，也可以自己改。"),
                                   ("填時間和地點", "搜尋城市或景點（淡水、九份、東京都找得到），地名也可以自己寫，算出那一刻頭頂上真正的星星、月亮和行星。"),
-                                  ("挑風格，存起來", "做成手機桌布、A4 列印或 IG 正方形，四種配色、三組剪影任選，按一下就存到手機。")],
+                                  ("挑風格，存起來", "做成手機桌布、A4 列印或 IG 正方形，四種配色，剪影可放可不放，按一下就存到手機。")],
     src_h="星空是真的嗎？資料從哪裡來", src_lead="是真的。圖上每一顆星、月亮和行星，都是依你填的日期、時間、地點，用下面這些公開的天文資料和公式算出來的，不是隨便撒的裝飾點。",
     src=[("星星", "XHIP 延伸依巴谷星表（Anderson &amp; Francis 2012，歐洲太空總署依巴谷衛星的觀測），取亮度 5.8 等以內、肉眼看得到的約 4,000 顆；資料經 d3-celestial 開源專案整理（BSD-3 授權）"),
          ("星座連線", "國際天文學聯合會（IAU）公布的 88 個星座，連線與中文星座名同樣來自 d3-celestial"),
@@ -1426,7 +1426,7 @@ SM_ZH = dict(
          ("城市與時區", "台灣鄉鎮景點由我們整理，世界城市來自 city-timezones 開源資料（MIT 授權）；時區、夏令時間用瀏覽器內建的國際時區資料庫換算")],
     src_note="準確度：我們拿開源天文計算函式庫 Astronomy Engine 比對 2019～2027 年的三組日期地點，星星、行星位置誤差小於 0.1°（大約滿月寬度的五分之一），月亮約 0.1°。圖是「仰望天空」的方向：圓心是頭頂正上方，北在上、東在左。",
     plans_h="想要更特別一點",
-    plans=[("", "FREE", "免費星空圖", "NT$0", ["真實星空、月亮與行星", "手機桌布、A4、IG 正方形", "剪影三組任選（男女、男男、女女）"], "#tool", "", "現在就做"),
+    plans=[("", "FREE", "免費星空圖", "NT$0", ["真實星空、月亮與行星", "手機桌布、A4、IG 正方形", "星空下的剪影，可放可不放"], "#tool", "", "現在就做"),
            (" main", "MOST LOVED", "星空圖＋似顏繪", "NT$2,200", ["照片畫成雙人似顏繪，放進那晚的星空", "列印級 PNG＋PDF：A4、A3、8×10、12×16 吋", "手機桌布一起給", "草稿免費改 2 次、排版改 1 次，約 2～3 週"], "mailto:theperfectmatchfilters@gmail.com", "star_quote", '寄信詢問 <span class="arr">→</span>'),
            ("", "ADD-ON", "喜帖加購：相遇那晚的星空", "＋NT$600", ["給已訂電子喜帖的新人", "沿用喜帖的似顏繪，不用重畫", "喜帖多一段「我們相遇那晚的星空」", "同一張圖的列印檔"], "/web-invitation/", "star_invite", "看電子喜帖")],
     plans_note="只提供數位檔，可以自己拿去印或找相片沖印店；我們不寄實體。",
@@ -1446,7 +1446,7 @@ SM_EN = dict(
     imgT="Press and hold to save", close="Close", imgAlt="Your night sky map", bar="Night sky map", barPv="Preview", save_s="Save",
     how_h="Make your star map in 3 steps", how=[("Pick your moment", "Anniversary, proposal, first date, the night you met or your wedding night. Each comes with a title you can change."),
                                               ("Add the time and place", "Search any city or write your own place name. We calculate the real stars, Moon and planets that were above you at that moment."),
-                                              ("Choose a style and save", "Phone wallpaper, A4 print or square post. Four color styles, three pairs of silhouettes, one tap to save.")],
+                                              ("Choose a style and save", "Phone wallpaper, A4 print or square post. Four color styles, with or without the silhouette, one tap to save.")],
     src_h="Is it the real sky? Our data sources", src_lead="Yes. Every star, the Moon and the planets are calculated from your date, time and place using the public astronomy data and formulas below. Nothing is a random decoration.",
     src=[("Stars", "XHIP, the Extended Hipparcos Compilation (Anderson &amp; Francis 2012, based on ESA's Hipparcos satellite): about 4,000 naked-eye stars down to magnitude 5.8, prepared by the open-source d3-celestial project (BSD-3)"),
          ("Constellation lines", "The 88 constellations recognized by the International Astronomical Union (IAU), lines via d3-celestial"),
@@ -1456,7 +1456,7 @@ SM_EN = dict(
          ("Cities and time zones", "World cities from the open city-timezones data (MIT); time zones and daylight saving from your browser's built-in IANA time zone database")],
     src_note="Accuracy: checked against the open-source Astronomy Engine library for three dates between 2019 and 2027. Stars and planets are within 0.1° (about a fifth of the full Moon's width), the Moon about 0.1°. The map shows the sky as you look up: the center is straight overhead, north is up and east is on the left.",
     plans_h="Make it truly yours",
-    plans=[("", "FREE", "Free night sky map", "US$0", ["The real sky, Moon and planets", "Phone wallpaper, A4 or square", "Three pairs of silhouettes"], "#tool", "", "Make one now"),
+    plans=[("", "FREE", "Free night sky map", "US$0", ["The real sky, Moon and planets", "Phone wallpaper, A4 or square", "With or without the silhouette"], "#tool", "", "Make one now"),
            (" main", "MOST LOVED", "Night sky map + portrait", "US$69", ["We draw you both from your photos, under that night's sky", "Print-ready PNG + PDF: A4, A3, 8×10, 12×16 in", "Phone wallpaper included", "2 free sketch revisions, about 2 to 3 weeks"], "mailto:theperfectmatchfilters@gmail.com", "star_quote", 'Email us <span class="arr">→</span>'),
            ("", "ADD-ON", "Add to your web invitation", "+US$19", ["For couples ordering our web invitation", "Uses your invitation portrait, no redraw", "Adds a “the night we met” sky section", "Print-ready file of the same map"], "/en/#web", "star_invite", "See invitations")],
     plans_note="Digital files only. Print them yourself or at any photo lab; we don't ship physical prints.",
@@ -1476,7 +1476,7 @@ SM_JA = dict(
     imgT="画像を長押しして保存", close="閉じる", imgAlt="できあがった星空マップ", bar="星空マップ", barPv="プレビュー", save_s="保存",
     how_h="3 ステップで星空マップを作る", how=[("記念日を選ぶ", "記念日、プロポーズ、初デート、出会った日、結婚式の夜。選ぶとタイトルが入り、自由に書き換えられます。"),
                                           ("時刻と場所を入れる", "都市や観光地を検索、地名は自由に書けます。その瞬間に頭上にあった本当の星・月・惑星を計算します。"),
-                                          ("デザインを選んで保存", "スマホ壁紙、A4 印刷、Instagram 用の正方形。4 つの配色と 3 組のシルエットから選んで、ワンタップで保存。")],
+                                          ("デザインを選んで保存", "スマホ壁紙、A4 印刷、Instagram 用の正方形。4 つの配色から選び、シルエットの有無も選んで、ワンタップで保存。")],
     src_h="本物の星空？データの出どころ", src_lead="本物です。星・月・惑星はすべて、入力した日付・時刻・場所から、以下の公開データと計算式で求めています。飾りの点ではありません。",
     src=[("恒星", "XHIP 拡張ヒッパルコス星表（Anderson &amp; Francis 2012、ESA ヒッパルコス衛星の観測）から、5.8 等より明るい肉眼で見える約 4,000 個。オープンソースの d3-celestial（BSD-3）が整理したデータを使用"),
          ("星座線", "国際天文学連合（IAU）が定める 88 星座。線は d3-celestial より"),
@@ -1486,7 +1486,7 @@ SM_JA = dict(
          ("都市とタイムゾーン", "世界の都市はオープンデータ city-timezones（MIT）、日本の地名は私たちが整理。時差とサマータイムはブラウザ内蔵の IANA タイムゾーンデータで計算")],
     src_note="精度：オープンソースの天文計算ライブラリ Astronomy Engine と 2019〜2027 年の 3 つの日時・場所で比較し、恒星と惑星の位置の誤差は 0.1° 未満（満月の幅の約 5 分の 1）、月は約 0.1° でした。図は空を見上げた向きで、中心が真上、北が上・東が左です。",
     plans_h="もっと特別な一枚に",
-    plans=[("", "FREE", "無料の星空マップ", "US$0", ["本物の星空・月・惑星", "スマホ壁紙・A4・正方形", "シルエット 3 組から選べる"], "#tool", "", "今すぐ作る"),
+    plans=[("", "FREE", "無料の星空マップ", "US$0", ["本物の星空・月・惑星", "スマホ壁紙・A4・正方形", "シルエットのあり・なしを選べる"], "#tool", "", "今すぐ作る"),
            (" main", "MOST LOVED", "星空マップ＋似顔絵", "US$69", ["写真からおふたりの似顔絵を描いて、あの夜の星空に", "印刷用 PNG＋PDF：A4、A3、8×10、12×16 インチ", "スマホ壁紙付き", "ラフの修正 2 回まで無料、約 2〜3 週間"], "mailto:theperfectmatchfilters@gmail.com", "star_quote", 'メールで相談する <span class="arr">→</span>'),
            ("", "ADD-ON", "招待状に追加：出会った夜の星空", "+US$19", ["Web 招待状をご注文のおふたりへ", "招待状の似顔絵をそのまま使用", "招待状に「出会った夜の星空」のページを追加", "同じ図の印刷用データ"], "/ja/#web", "star_invite", "招待状を見る")],
     plans_note="データのみのお届けです。ご自身やプリントショップで印刷できます。実物の発送はしていません。",
