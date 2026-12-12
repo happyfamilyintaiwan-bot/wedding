@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天數紀念影片產生器（免費）｜交往週年、婚禮開場、婚禮倒數影片，照片自動算第幾天｜編織日和</title>
+<meta name="description" content="免費的天數紀念影片產生器：放進照片，自動讀拍攝日期、算出每張是你們的第幾天，做成先快後慢、最後停在大日子的影片。交往週年、婚禮開場、婚禮倒數 D-day、寶寶成長都適用，直式 IG 或橫式婚宴投影，沒有浮水印，照片不上傳。">
+<link rel="canonical" href="https://wedding.knittinghiyori.com/days-video/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="編織日和">
+<meta property="og:title" content="天數紀念影片產生器（免費）｜交往週年、婚禮開場、婚禮倒數影片，照片自動算第幾天">
+<meta property="og:description" content="免費的天數紀念影片產生器：放進照片，自動讀拍攝日期、算出每張是你們的第幾天，做成先快後慢、最後停在大日子的影片。交往週年、婚禮開場、婚禮倒數 D-day、寶寶成長都適用，直式 IG 或橫式婚宴投影，沒有浮水印，照片不上傳。">
+<meta property="og:url" content="https://wedding.knittinghiyori.com/days-video/">
+<meta property="og:image" content="https://wedding.knittinghiyori.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wedding.knittinghiyori.com/assets/og.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" href="/icons/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #fbf4f2; --blush: #f5dfe0; --rose: #e6a9b5; --rose-d: #c97487; --wine: #5a2232; --wine-2: #6e2b3d;
+  --ink: #3a2128; --muted: #7c5d64; --line: rgba(90, 34, 50, .16); --cream: #fffaf7;
+  --serif: "Noto Serif TC", serif; --latin: "Bodoni Moda", "Noto Serif TC", serif; --sans: "Noto Sans TC", system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.8; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+::selection { background: var(--rose); color: var(--wine); }
+.wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
+.latin { font-family: var(--latin); }
+.it { font-family: var(--latin); font-style: italic; font-weight: 400; }
+.kicker { font-family: var(--latin); font-style: italic; font-size: 15px; letter-spacing: .02em; color: var(--rose-d); display: inline-flex; align-items: center; gap: 12px; }
+.kicker::before { content: ""; width: 34px; height: 1px; background: currentColor; }
+
+/* 品牌列＋導覽 */
+.top { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: color-mix(in srgb, var(--paper) 82%, transparent); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.kh-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-weight: 700; font-size: 14.5px; letter-spacing: .04em; white-space: nowrap; }
+.kh-brand img { width: 40px; height: 40px; border-radius: 8px; }
+.nav { display: flex; align-items: center; gap: 26px; font-size: 14px; }
+.nav a { text-decoration: none; color: var(--muted); transition: color .2s; }
+.nav a:hover { color: var(--wine); }
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 10px 22px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 15px; background: var(--rose); color: var(--wine); border: 1px solid var(--wine); transition: background .25s, transform .25s var(--ease); cursor: pointer; font-family: inherit; }
+.pill:hover { background: var(--blush); transform: translateY(-2px); }
+.pill.ghost { background: transparent; }
+.pill .arr { transition: transform .3s var(--ease); }
+.pill:hover .arr { transform: translateX(4px); }
+@media (max-width: 820px) { .nav a:not(.pill) { display: none; } .kh-brand .site { display: none; } }
+/* 分頁選單（2026-11-21）：桌機在 .nav 裡，手機改成頁首下方一排可左右滑 */
+.nav a[aria-current="page"] { color: var(--wine); font-weight: 700; }
+.nav-dd { position: relative; display: inline-flex; align-items: center; }
+.nav-dd .caret { font-size: 11px; }
+.nav-dd .dd { display: none; position: absolute; top: 100%; left: -14px; min-width: 190px; padding: 8px; margin-top: 6px; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 28px rgba(58, 33, 40, .14); z-index: 40; flex-direction: column; }
+.nav-dd .dd::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+.nav-dd:hover .dd, .nav-dd:focus-within .dd { display: flex; }
+.nav-dd .dd a { padding: 8px 12px; border-radius: 10px; white-space: nowrap; }
+.nav-dd .dd a:hover { background: var(--blush); color: var(--wine); }
+@media (max-width: 820px) { .nav-dd { display: none; } }
+.pages-m { display: none; }
+@media (max-width: 820px) {
+  .pages-m { display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 10px; scrollbar-width: none; }
+  .pages-m::-webkit-scrollbar { display: none; }
+  .pages-m a { flex: 0 0 auto; text-decoration: none; font-size: 14px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; min-height: 36px; display: inline-flex; align-items: center; background: var(--cream); }
+  .pages-m a[aria-current="page"] { color: var(--wine); border-color: var(--wine); font-weight: 700; }
+}
+.bundle { margin-top: 28px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px 32px; align-items: center; background: var(--cream); border: 1px solid var(--wine); border-radius: 18px; padding: 26px 28px; }
+.bundle h3 { font-family: var(--serif); color: var(--wine); font-size: 22px; margin: 6px 0 8px; }
+.bundle ul { list-style: none; font-size: 14.5px; display: grid; gap: 4px; }
+.bundle li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed var(--line); padding: 4px 0; }
+.bundle .sum { font-family: var(--latin); font-size: 34px; color: var(--wine); line-height: 1.1; margin: 8px 0 14px; }
+@media (max-width: 760px) { .bundle { grid-template-columns: 1fr; padding: 22px 18px; } }
+.more { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font-weight: 700; color: var(--wine); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.more:hover { color: var(--rose-d); }
+
+/* 封面 */
+.hero { position: relative; display: grid; grid-template-columns: 1fr minmax(280px, 360px) 1fr; grid-template-areas: "l a r" "c c c"; align-items: center; column-gap: clamp(16px, 3vw, 40px); padding: 40px 0 0; }
+.hero .l { grid-area: l; } .hero .r { grid-area: r; } .hero .arch-wrap { grid-area: a; } .hero-copy { grid-area: c; }
+.hero .big { white-space: nowrap; font-family: var(--latin); font-weight: 400; font-size: clamp(56px, 9.4vw, 150px); line-height: .86; letter-spacing: -.035em; color: var(--wine); }
+.hero .big em { font-style: italic; color: var(--rose-d); }
+.hero .l { justify-self: end; text-align: right; align-self: start; padding-top: 6vh; }
+.hero .r { align-self: end; padding-bottom: 4vh; }
+.arch { position: relative; aspect-ratio: 3 / 4.4; border-radius: 999px 999px 18px 18px; background: radial-gradient(70% 60% at 50% 30%, #fff 0, var(--blush) 70%); border: 1px solid var(--line); overflow: hidden; box-shadow: 0 50px 90px -50px rgba(90, 34, 50, .55); }
+.arch img { position: absolute; left: 50%; bottom: 0; width: 64%; translate: -50% 4%; filter: drop-shadow(0 18px 18px rgba(90, 34, 50, .18)); }
+.arch .sun { position: absolute; width: 46%; aspect-ratio: 1; left: 27%; top: 9%; border-radius: 50%; background: var(--rose); opacity: .35; filter: blur(2px); }
+.badge { position: absolute; width: 132px; height: 132px; right: -40px; top: 18%; z-index: 2; animation: spin 24s linear infinite; }
+.badge text { font-family: var(--latin); font-size: 11.5px; letter-spacing: .22em; fill: var(--wine); text-transform: uppercase; }
+.badge .core { fill: var(--wine); }
+@keyframes spin { to { rotate: 360deg; } }
+.hero-copy { display: flex; justify-content: space-between; align-items: end; gap: 30px; padding: 44px 0 56px; border-bottom: 1px solid var(--line); }
+.hero h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.6; letter-spacing: .08em; max-width: 15em; }
+.hero h1 b { color: var(--rose-d); font-weight: 900; }
+.hero .meta { display: grid; gap: 14px; justify-items: end; text-align: right; font-size: 14.5px; color: var(--muted); max-width: 22em; }
+.vert { position: absolute; left: 0; top: 50%; translate: 0 -50%; writing-mode: vertical-rl; font-family: var(--serif); letter-spacing: .5em; font-size: 13px; color: var(--muted); }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; grid-template-areas: "l" "a" "r" "c"; padding: 28px 0 0; gap: 0; }
+  .hero .l, .hero .r { justify-self: start; text-align: left; padding: 0; position: relative; z-index: 2; }
+  .hero .r { justify-self: end; text-align: right; margin-top: -.55em; }
+  .arch { width: min(250px, 64vw); margin: -0.35em auto 0; }
+  .hero .big { font-size: 52px; }
+  .hero-copy { padding-top: 22px; }
+  .badge { width: 96px; height: 96px; right: 0; }
+  .hero-copy { flex-direction: column; align-items: start; padding: 34px 0 40px; }
+  .hero .meta { justify-items: start; text-align: left; }
+  .vert { display: none; }
+}
+
+/* 跑馬燈 */
+.marquee { border-block: 1px solid var(--line); overflow: hidden; background: var(--cream); }
+.marquee .track { display: flex; width: max-content; animation: run 38s linear infinite; }
+.marquee span { font-family: var(--latin); font-style: italic; font-size: clamp(26px, 3.6vw, 44px); color: var(--wine); padding: 14px 0; white-space: nowrap; }
+.marquee span i { font-style: normal; font-family: var(--serif); font-size: .62em; color: var(--rose-d); margin: 0 .9em; letter-spacing: .2em; }
+@keyframes run { to { transform: translateX(-50%); } }
+
+/* 章節 */
+section { padding: clamp(80px, 11vw, 150px) 0; position: relative; }
+.chapter { display: grid; grid-template-columns: 140px 1fr; gap: 30px; align-items: start; margin-bottom: clamp(40px, 6vw, 70px); }
+.chapter .no { font-family: var(--latin); font-size: clamp(56px, 7vw, 96px); line-height: .8; color: var(--rose); font-style: italic; }
+.chapter h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(30px, 4.4vw, 58px); line-height: 1.25; letter-spacing: .04em; color: var(--wine); margin-top: 8px; }
+.chapter p { color: var(--muted); max-width: 36em; margin-top: 14px; }
+@media (max-width: 700px) { .chapter { grid-template-columns: 1fr; gap: 6px; } }
+
+/* 價目表：餐廳菜單式 */
+.menu { border-top: 1px solid var(--wine); }
+.row { display: grid; grid-template-columns: 70px 1fr auto; gap: 18px 24px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--line); position: relative; }
+.row .n { font-family: var(--latin); font-style: italic; color: var(--rose-d); font-size: 20px; }
+.row h3 { font-family: var(--serif); font-size: clamp(20px, 2.4vw, 28px); letter-spacing: .05em; display: flex; align-items: baseline; gap: 14px; }
+.row h3 small { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--wine); background: var(--blush); padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+.row p { grid-column: 2; color: var(--muted); font-size: 15px; margin-top: -10px; }
+.row .p { font-family: var(--latin); font-size: clamp(26px, 3.4vw, 44px); color: var(--wine); white-space: nowrap; line-height: 1; }
+.row .p sup { font-size: .4em; vertical-align: top; margin-right: 4px; letter-spacing: .1em; }
+.row::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 0; background: var(--wine); transition: width .8s var(--ease); }
+.row:hover::after { width: 100%; }
+@media (max-width: 600px) { .row { grid-template-columns: 1fr auto; } .row .n { grid-column: 1 / -1; } .row p { grid-column: 1 / -1; margin-top: 0; } }
+
+/* 似顏繪 */
+.duo { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
+.frame { position: relative; background: var(--blush); border-radius: 22px; padding: 8% 14% 0; overflow: hidden; }
+.frame::before { content: "Step 01"; position: absolute; top: 18px; left: 22px; font-family: var(--latin); font-style: italic; color: var(--wine); font-size: 15px; }
+.frame img { margin: 0 auto; width: 78%; }
+.quote-big { font-family: var(--serif); font-size: clamp(24px, 2.8vw, 36px); line-height: 1.55; letter-spacing: .06em; color: var(--wine); }
+.ticks { list-style: none; margin-top: 30px; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.ticks li { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; }
+.ticks b { font-family: var(--latin); font-weight: 500; color: var(--wine); white-space: nowrap; }
+@media (max-width: 820px) { .duo { grid-template-columns: 1fr; } }
+
+/* 書約：方案＋橫向畫廊 */
+.cert { background: var(--wine); color: var(--cream); }
+.cert .chapter h2 { color: var(--cream); }
+.cert .chapter p { color: #e8cfd4; }
+.cert .chapter .no { color: var(--rose); }
+.plans { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255, 255, 255, .22); }
+.plan { padding: 28px 24px 30px; border-right: 1px solid rgba(255, 255, 255, .16); display: flex; flex-direction: column; gap: 10px; transition: background .4s; }
+.plan:last-child { border-right: 0; }
+.plan:hover { background: var(--wine-2); }
+.plan .k { font-family: var(--latin); font-style: italic; color: var(--rose); }
+.plan h3 { font-family: var(--serif); font-size: 19px; letter-spacing: .05em; line-height: 1.5; }
+.plan .p { font-family: var(--latin); font-size: 40px; line-height: 1; }
+.plan .p s { font-size: 18px; color: #c9a7ae; margin-right: 8px; }
+.plan p { font-size: 14px; color: #e8cfd4; flex: 1; }
+.plan.best { background: var(--rose); color: var(--wine); }
+.plan.best .k, .plan.best p { color: var(--wine); }
+.plan.best .p s { color: var(--wine-2); opacity: .7; }
+.plan a { color: inherit; font-size: 14px; font-weight: 700; text-underline-offset: 5px; }
+@media (max-width: 1000px) { .plans { grid-template-columns: repeat(2, 1fr); } .plan:nth-child(2) { border-right: 0; } .plan:nth-child(-n+2) { border-bottom: 1px solid rgba(255, 255, 255, .16); } }
+@media (max-width: 560px) { .plans { grid-template-columns: 1fr; } .plan { border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, .16); } }
+.reel { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 50px 20px 20px; margin: 30px -20px 0; scrollbar-width: thin; scrollbar-color: var(--rose) transparent; }
+.reel figure { flex: 0 0 clamp(200px, 22vw, 270px); scroll-snap-align: start; background: #fff; padding: 10px; border-radius: 6px; transition: transform .5s var(--ease); cursor: zoom-in; }
+.reel figure:nth-child(odd) { transform: translateY(-14px) rotate(-1.2deg); }
+.reel figure:nth-child(even) { transform: translateY(10px) rotate(1deg); }
+.reel figure:hover { transform: translateY(-24px) rotate(0); }
+.reel img { aspect-ratio: 1414 / 2000; object-fit: cover; width: 100%; }
+.reel figcaption { color: var(--ink); font-size: 13px; padding-top: 8px; display: flex; justify-content: space-between; }
+.reel figcaption b { font-family: var(--latin); font-style: italic; color: var(--rose-d); font-weight: 400; }
+.cert-notes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-top: 50px; font-size: 14.5px; color: #e8cfd4; }
+.cert-notes b { display: block; color: var(--cream); font-family: var(--serif); font-size: 16px; margin-bottom: 4px; }
+@media (max-width: 760px) { .cert-notes { grid-template-columns: 1fr; gap: 18px; } }
+dialog.zoom { border: 0; padding: 0; background: transparent; max-width: min(92vw, 620px); margin: auto; }
+dialog.zoom::backdrop { background: rgba(40, 12, 20, .82); }
+dialog.zoom img { max-height: 88vh; width: auto; margin: auto; border-radius: 6px; }
+dialog.zoom button { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--cream); font-size: 18px; cursor: pointer; }
+
+/* 電子喜帖 */
+.phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 44px); }
+.ph { display: grid; gap: 18px; justify-items: center; text-align: center; }
+.ph:nth-child(2) { translate: 0 60px; }
+.device { width: 100%; max-width: 270px; aspect-ratio: 9 / 18.5; border-radius: 38px; background: #24161b; padding: 8px; box-shadow: 0 50px 80px -40px rgba(90, 34, 50, .6); position: relative; }
+.device .screen { width: 100%; height: 100%; border-radius: 31px; overflow: hidden; background: #fff; position: relative; }
+.device iframe { position: absolute; top: 0; left: 0; width: 375px; height: 771px; border: 0; transform-origin: 0 0; }
+.device::after { content: ""; position: absolute; top: 15px; left: 50%; width: 70px; height: 18px; translate: -50% 0; background: #24161b; border-radius: 999px; }
+.ph h3 { font-family: var(--serif); font-size: 21px; letter-spacing: .06em; }
+.ph h3 span { font-family: var(--latin); font-style: normal; color: var(--rose-d); font-weight: 400; margin-right: 8px; }
+.ph p { font-size: 14px; color: var(--muted); max-width: 18em; }
+.ph a { font-size: 14px; font-weight: 700; text-underline-offset: 5px; }
+.web-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 30px; margin-top: 120px; padding-top: 30px; border-top: 1px solid var(--line); }
+.web-foot .p { font-family: var(--latin); font-size: clamp(48px, 6vw, 84px); color: var(--wine); line-height: 1; }
+.web-foot ul { list-style: none; color: var(--muted); font-size: 14.5px; display: grid; gap: 6px; max-width: 34em; }
+@media (max-width: 860px) {
+  .phones { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 18px; padding: 10px 20px 30px; margin: 0 -20px; }
+  .ph { flex: 0 0 74%; scroll-snap-align: center; }
+  .ph:nth-child(2) { translate: 0; }
+  .web-foot { margin-top: 40px; }
+}
+
+/* 流程 */
+.flow { display: grid; grid-template-columns: repeat(5, 1fr); counter-reset: s; border-top: 1px solid var(--wine); }
+.flow li { list-style: none; padding: 24px 20px 0 0; position: relative; }
+.flow li::before { counter-increment: s; content: "0" counter(s); display: block; font-family: var(--latin); font-size: 52px; line-height: 1; color: var(--rose); font-style: italic; margin-bottom: 14px; }
+.flow b { display: block; font-family: var(--serif); font-size: 18px; color: var(--wine); }
+.flow span { font-size: 14px; color: var(--muted); }
+.promise { margin-top: 70px; display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--wine); border-radius: 22px; overflow: hidden; }
+.promise > div { padding: 30px 32px; }
+.promise > div + div { border-left: 1px solid var(--wine); background: var(--blush); }
+.promise h3 { font-family: var(--serif); color: var(--wine); font-size: 20px; margin-bottom: 8px; }
+.promise p { color: var(--muted); font-size: 15px; }
+@media (max-width: 860px) { .flow { grid-template-columns: 1fr; } .flow li { display: grid; grid-template-columns: 80px 1fr; padding: 18px 0; border-bottom: 1px solid var(--line); } .flow li::before { grid-row: span 2; font-size: 40px; margin: 0; } .promise { grid-template-columns: 1fr; } .promise > div + div { border-left: 0; border-top: 1px solid var(--wine); } }
+
+/* 估價 */
+.quote { background: var(--blush); }
+.q-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+form.q { display: grid; gap: 34px; }
+.q fieldset { border: 0; display: grid; gap: 10px; min-width: 0; }
+.q legend { font-family: var(--serif); font-size: 21px; color: var(--wine); margin-bottom: 12px; display: flex; gap: 12px; align-items: baseline; }
+.q legend i { font-family: var(--latin); color: var(--rose-d); font-size: 16px; }
+.opt { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--cream); cursor: pointer; font-size: 15px; transition: border-color .2s, background .2s; }
+.opt:has(input:checked) { border-color: var(--wine); background: #fff; box-shadow: inset 4px 0 0 var(--rose-d); }
+.opt input { accent-color: var(--rose-d); width: 18px; height: 18px; flex: none; }
+.opt .p { margin-left: auto; font-family: var(--latin); font-size: 17px; white-space: nowrap; }
+.opt.locked { cursor: default; }
+.opt[hidden], .note[hidden] { display: none; }
+.opt:has(input:disabled:not(:checked)) { opacity: .45; cursor: not-allowed; }
+.sub-opts { display: grid; gap: 14px; padding: 16px; border-radius: 14px; background: rgba(255, 255, 255, .55); }
+.sub-opts[hidden] { display: none; }
+.field { display: grid; gap: 6px; font-size: 14.5px; min-width: 0; }
+.field > label, .field > span { font-weight: 500; }
+.q input[type=text], .q input[type=email], .q input[type=date], .q select, .q textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); min-width: 0; }
+.q input:focus, .q select:focus, .q textarea:focus { outline: 2px solid var(--rose-d); outline-offset: 1px; }
+.q textarea { min-height: 80px; resize: vertical; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 520px) { .row2 { grid-template-columns: 1fr; } }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pills label { position: relative; }
+.pills input { position: absolute; opacity: 0; pointer-events: none; }
+.pills span { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-size: 14px; }
+.pills input:checked + span { background: var(--rose); border-color: var(--wine); color: var(--wine); font-weight: 700; }
+.pills input:focus-visible + span { outline: 2px solid var(--rose-d); outline-offset: 2px; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+.stepper button { width: 40px; height: 40px; border: 0; background: none; font-size: 18px; cursor: pointer; color: var(--wine); }
+.stepper output { min-width: 24px; text-align: center; font-weight: 700; }
+.note { font-size: 13px; color: var(--muted); }
+.receipt { position: sticky; top: 90px; background: var(--cream); padding: 30px 28px 34px; box-shadow: 0 40px 70px -40px rgba(90, 34, 50, .5); --z: 12px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--z) 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--z) 100%; padding-bottom: 46px; }
+.receipt small { font-family: var(--latin); font-style: italic; color: var(--rose-d); font-size: 15px; }
+.receipt .total { font-family: var(--latin); font-size: clamp(44px, 5vw, 64px); color: var(--wine); line-height: 1.1; display: block; margin: 4px 0 14px; }
+.receipt ul { list-style: none; font-size: 14px; display: grid; gap: 6px; padding: 14px 0; border-block: 1px dashed var(--line); }
+.receipt li { display: flex; justify-content: space-between; gap: 12px; }
+.receipt textarea { width: 100%; min-height: 260px; margin-top: 16px; font: 13.5px/1.7 var(--sans); border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #fff; resize: vertical; color: var(--ink); }
+.acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.acts .pill { flex: 1; }
+.copied { color: #2f7a4f; font-weight: 700; }
+@media (max-width: 900px) { .q-grid { grid-template-columns: 1fr; } .receipt { position: static; } }
+
+/* FAQ */
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr 44px; align-items: center; gap: 16px; padding: 24px 0; font-family: var(--serif); font-size: clamp(18px, 2vw, 22px); color: var(--wine); letter-spacing: .03em; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--wine); background: linear-gradient(var(--wine), var(--wine)) center / 14px 1px no-repeat, linear-gradient(var(--wine), var(--wine)) center / 1px 14px no-repeat; transition: rotate .4s var(--ease), background-color .3s; }
+.faq details[open] summary::after { rotate: 135deg; background-color: var(--rose); }
+.faq details p { padding: 0 60px 26px 0; color: var(--muted); max-width: 46em; }
+
+/* 結尾 */
+.end { background: var(--wine); color: var(--cream); text-align: center; padding: clamp(90px, 12vw, 160px) 0 50px; }
+.end .huge { font-family: var(--latin); font-style: italic; font-size: clamp(54px, 10vw, 150px); line-height: .9; letter-spacing: -.03em; }
+.end .huge span { color: var(--rose); }
+.end p { margin: 26px auto 34px; color: #e8cfd4; max-width: 30em; }
+.end .pill { background: var(--rose); }
+.end small { display: block; margin-top: 90px; font-size: 13px; color: #c9a7ae; }
+.end small a { color: inherit; }
+
+/* 手機好讀：說明文字不小於 15.5px、行距加大 */
+@media (max-width: 600px) {
+  body { line-height: 1.9; }
+  .row p, .plan p, .ph p, .flow span, .cert-notes, .note, .ticks li, .web-foot ul, .promise p, .faq details p { font-size: 15.5px; }
+  .chapter p, .hero .meta { font-size: 16px; }
+  .reel figure { flex-basis: 72vw; }
+  .faq details p { padding-right: 0; }
+  .kicker { font-size: 14px; }
+}
+.kh-legal { margin-top: 10px; }
+.langs { display: flex; gap: 4px; font-size: 13px; }
+.nav .langs a { display: inline-block !important; text-decoration: none; padding: 4px 8px; border-radius: 999px; color: var(--muted); }
+.langs a[aria-current] { background: var(--blush); color: var(--wine); font-weight: 700; }
+@media (max-width: 760px) { .nav .langs a { padding: 4px 6px; } }
+@media (max-width: 420px) { .top .nav > .pill { display: none; } }
+.kh-legal a { color: inherit; }
+
+/* 進場動畫 */
+.rv { opacity: 0; transform: translateY(40px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+.rv.in { opacity: 1; transform: none; }
+.split .w { display: inline-block; overflow: hidden; vertical-align: bottom; }
+.split .w > span { display: inline-block; transform: translateY(105%); transition: transform 1.2s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+.split.in .w > span { transform: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv, .split .w > span { opacity: 1; transform: none; } }
+.still .rv, .still .split .w > span { opacity: 1; transform: none; transition: none; }
+</style>
+<style>
+.folio-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.folio-grid figure { margin: 0; background: #fff; padding: 10px 10px 12px; border-radius: 10px; box-shadow: 0 24px 40px -28px rgba(90, 34, 50, .45); cursor: zoom-in; transition: transform .5s cubic-bezier(.2,.7,.1,1); }
+.folio-grid figure:nth-child(odd) { transform: rotate(-1deg); } .folio-grid figure:nth-child(even) { transform: rotate(1deg) translateY(14px); }
+.folio-grid figure:hover { transform: rotate(0) translateY(-6px); }
+.folio-grid img { width: 100%; height: auto; border-radius: 4px; }
+.folio-grid figcaption { font-size: 14px; color: var(--muted); padding-top: 8px; text-align: center; line-height: 1.5; }
+dialog.folio-zoom { border: 0; padding: 0; background: transparent; max-width: min(92vw, 640px); margin: auto; }
+dialog.folio-zoom::backdrop { background: rgba(40, 12, 20, .82); }
+dialog.folio-zoom img { max-height: 88vh; width: auto; max-width: 100%; margin: auto; border-radius: 6px; display: block; }
+dialog.folio-zoom button { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; font-size: 18px; cursor: pointer; }
+@media (max-width: 860px) { .folio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+</style>
+<style>
+/* 分頁共用（build_pages.py） */
+.page-hero { padding: 56px 0 24px; }
+.page-hero .crumb { font-size: 13.5px; color: var(--muted); }
+.page-hero .crumb a { color: var(--muted); }
+.page-hero h1 { font-family: var(--serif); font-weight: 900; font-size: clamp(30px, 5vw, 54px); line-height: 1.25; color: var(--wine); margin: 14px 0 16px; }
+.page-hero .lead { max-width: 720px; font-size: 17px; color: var(--ink); }
+.page-hero .acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.prose { max-width: 760px; }
+.prose h2 { font-family: var(--serif); color: var(--wine); font-size: clamp(22px, 3vw, 30px); margin: 8px 0 12px; }
+.prose h3 { font-family: var(--serif); color: var(--wine); font-size: 19px; margin: 22px 0 6px; }
+.prose p, .prose li { margin-bottom: 10px; }
+.prose ul { padding-left: 1.2em; }
+.law { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.law > div { background: var(--cream); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.law b { display: block; font-family: var(--serif); color: var(--wine); font-size: 18px; margin-bottom: 4px; }
+.note-box { margin-top: 18px; font-size: 14.5px; color: var(--muted); }
+.draft { background: #fff3cd; border: 1px dashed #b8860b; padding: 10px 14px; border-radius: 10px; font-size: 14px; color: #6b4e00; }
+@media (max-width: 700px) { .law { grid-template-columns: 1fr; } .page-hero { padding-top: 32px; } }
+/* 部落格文章 */
+.post { max-width: 760px; font-size: 17px; }
+.post h2 { font-family: var(--serif); color: var(--wine); font-size: clamp(22px, 3vw, 29px); margin: 44px 0 12px; line-height: 1.4; }
+.post h3 { font-family: var(--serif); color: var(--wine); font-size: 19px; margin: 26px 0 8px; }
+.post p { margin-bottom: 14px; }
+.post a { color: var(--wine); }
+.post ul, .post ol { padding-left: 1.3em; margin-bottom: 14px; }
+.post li { margin-bottom: 6px; }
+.post .tldr { background: var(--cream); border: 1px solid var(--wine); border-radius: 16px; padding: 18px 22px 8px; margin: 8px 0 18px; }
+.post .tldr b { font-family: var(--serif); color: var(--wine); }
+.post .tbl { overflow-x: auto; margin: 10px 0 18px; }
+.post table { border-collapse: collapse; width: 100%; min-width: 480px; font-size: 15px; background: #fff; }
+.post th, .post td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.post th { background: var(--blush); color: var(--wine); }
+.post ul.songs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.post ul.songs li { margin: 0; line-height: 1.5; }
+.post ul.songs li > a { display: block; height: 100%; text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; transition: border-color .2s, transform .2s; }
+.post ul.songs li > a:hover { border-color: var(--wine); transform: translateY(-2px); }
+.post ul.songs b { display: block; color: var(--wine); }
+.post ul.songs b .play { display: inline; font-size: 11px; color: var(--rose-d); }
+.post ul.songs span { display: block; font-size: 14px; color: var(--muted); }
+.post ul.songs small { display: block; font-size: 13px; color: var(--ink); margin-top: 2px; }
+.post .tags { margin-top: 4px; }
+.post .tag { font-style: normal; font-size: 12px; border-radius: 999px; padding: 1px 8px; margin-right: 4px; display: inline-block; }
+.post .tag.a { background: var(--rose); color: var(--wine); }
+.post .tag.t { background: var(--blush); color: var(--muted); }
+.post .tag.f { background: #efe6d6; color: #6b4e00; }
+.post .tag.o { background: #e3ecf3; color: #2f4a63; }
+.post .cta-inline { background: var(--blush); border-radius: 12px; padding: 12px 16px; }
+.post .meta { font-size: 14px; color: var(--muted); }
+.post .sources { font-size: 14px; color: var(--muted); }
+.post-list { display: grid; gap: 16px; max-width: 760px; }
+.post-list a { display: block; text-decoration: none; background: var(--cream); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; }
+.post-list b { font-family: var(--serif); color: var(--wine); font-size: 19px; display: block; margin-bottom: 4px; }
+.post-list span { color: var(--muted); font-size: 15px; }
+.post-list.tools a { border-color: var(--wine); }
+.tool-grp { font-family: var(--serif); color: var(--wine); font-size: 17px; margin: 18px 0 10px; }
+.post-list.tools .go { display: block; margin-top: 8px; color: var(--wine); font-weight: 700; font-size: 14.5px; }
+/* 電子喜帖：範例入口、安心說明、三步驟 */
+.samples { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.samples a { display: block; text-decoration: none; background: var(--cream); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; transition: border-color .2s, transform .2s; }
+.samples a:hover { border-color: var(--wine); transform: translateY(-2px); }
+.samples b { display: block; font-family: var(--serif); color: var(--wine); font-size: 18px; }
+.samples b i { font-style: normal; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--blush); margin-right: 8px; font-size: 14px; }
+.samples span { display: block; color: var(--muted); font-size: 14.5px; margin-top: 4px; }
+.samples em { display: block; font-style: normal; color: var(--rose-d); font-size: 14px; font-weight: 700; margin-top: 8px; }
+.trust { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.trust > div { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; background: var(--cream); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+.trust svg { width: 44px; height: 44px; }
+.trust b { display: block; font-family: var(--serif); color: var(--wine); font-size: 17.5px; margin-bottom: 2px; }
+.trust p { margin: 0; font-size: 15px; color: var(--ink); }
+.steps { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: st; }
+.steps li { position: relative; background: var(--cream); border: 1px solid var(--line); border-radius: 18px; padding: 22px 20px 20px; }
+.steps .no { position: absolute; top: -14px; left: 18px; font-family: var(--latin); font-size: 13px; letter-spacing: .14em; color: var(--wine); background: var(--blush); border: 1px solid var(--wine); border-radius: 999px; padding: 3px 12px; }
+.steps svg { display: block; width: 100%; max-width: 220px; height: auto; margin: 8px auto 12px; }
+.steps b { display: block; font-family: var(--serif); color: var(--wine); font-size: 19px; margin-bottom: 6px; }
+.steps p { margin: 0; font-size: 15px; }
+.steps small { display: block; margin-top: 8px; color: var(--muted); font-size: 13.5px; }
+@media (max-width: 860px) { .samples { grid-template-columns: repeat(2, minmax(0, 1fr)); } .steps { grid-template-columns: 1fr; gap: 26px; } .steps svg { max-width: 260px; } }
+@media (max-width: 560px) { .trust { grid-template-columns: 1fr; } .samples { gap: 10px; } .samples a { padding: 14px; } }
+@media (max-width: 560px) { .post ul.songs { grid-template-columns: 1fr; } .post { font-size: 16px; } }
+/* 文章元件（build_pages.py） */
+.post-cover { margin: 0 0 18px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 1200 / 630; background: var(--blush); }
+.post-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sum3 { position: relative; background: var(--cream); border: 2px solid var(--wine); border-radius: 18px; padding: 22px 22px 14px; margin: 0 0 20px; box-shadow: 6px 6px 0 var(--rose); }
+.sum3 > b { position: absolute; top: -14px; left: 18px; background: var(--wine); color: var(--cream); font-family: var(--serif); font-size: 14px; letter-spacing: .08em; padding: 3px 12px; border-radius: 999px; }
+.sum3 ol { list-style: none; padding: 0; margin: 4px 0 0; counter-reset: s; }
+.sum3 li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; gap: 10px; margin-bottom: 10px; font-size: 16.5px; line-height: 1.65; }
+.sum3 li::before { content: counter(s); width: 26px; height: 26px; border-radius: 50%; background: var(--rose); color: var(--wine); font-family: var(--latin); font-weight: 700; display: grid; place-items: center; margin-top: 2px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
+.toc a { display: inline-block; font-size: 14px; text-decoration: none; color: var(--wine); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+.toc a:hover { border-color: var(--wine); }
+.post ol.steps { list-style: none; padding: 0; counter-reset: st; margin: 12px 0 20px; }
+.post ol.steps > li { counter-increment: st; position: relative; padding: 0 0 18px 50px; margin: 0; }
+.post ol.steps > li::before { content: counter(st); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--wine); color: var(--cream); font-family: var(--latin); font-weight: 700; font-size: 17px; display: grid; place-items: center; }
+.post ol.steps > li:not(:last-child)::after { content: ""; position: absolute; left: 16.5px; top: 38px; bottom: 4px; width: 1px; background: var(--rose); }
+.post ol.steps > li > b { display: block; color: var(--wine); font-size: 17.5px; margin-bottom: 2px; }
+.post ul.check { list-style: none; padding: 0; }
+.post ul.check > li { position: relative; padding-left: 28px; }
+.post ul.check > li::before { content: "✓"; position: absolute; left: 4px; top: 0; color: var(--rose-d); font-weight: 700; }
+.box { border-radius: 14px; padding: 14px 18px 4px; margin: 16px 0 20px; border-left: 5px solid; }
+.box > b { display: block; font-size: 15.5px; margin-bottom: 4px; }
+.box p { margin-bottom: 10px; }
+.box.tip { background: var(--blush); border-color: var(--rose-d); }
+.box.tip > b { color: var(--wine); }
+.box.warn { background: #fff4d6; border-color: #c9962b; }
+.box.warn > b { color: #6b4e00; }
+.box.note { background: #e9f0f5; border-color: #5b7d99; }
+.box.note > b { color: #2f4a63; }
+.cheat { margin: 26px 0; text-align: center; }
+.cheat img { width: 100%; max-width: 480px; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 20px 40px -26px rgba(90, 34, 50, .55); }
+.cheat figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.cheat .acts { display: flex; gap: 8px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.cheat .acts .pill { min-height: 38px; padding: 6px 16px; font-size: 14px; }
+.svc-mid { display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: center; text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--wine); border-radius: 16px; padding: 12px 16px 12px 12px; margin: 22px 0; transition: transform .25s var(--ease), box-shadow .25s; }
+.svc-mid:hover { transform: translateY(-2px); box-shadow: 0 14px 26px -18px rgba(90, 34, 50, .6); }
+.svc-mid img { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; background: var(--blush); }
+.svc-mid i { font-style: normal; display: block; font-size: 13.5px; color: var(--rose-d); }
+.svc-mid b { display: block; font-family: var(--serif); color: var(--wine); font-size: 17px; line-height: 1.4; }
+.svc-mid span { display: block; font-size: 14px; color: var(--muted); }
+.svc-end { display: grid; grid-template-columns: 200px 1fr; gap: 22px; align-items: center; background: var(--cream); border: 2px solid var(--wine); border-radius: 20px; padding: 20px; margin: 40px 0 10px; }
+.svc-end img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; background: var(--blush); }
+.svc-end h3 { font-family: var(--serif); color: var(--wine); font-size: 22px; margin: 4px 0 8px; line-height: 1.35; }
+.svc-end ul { list-style: none; padding: 0; margin: 0 0 12px; font-size: 15px; }
+.svc-end li { margin: 0 0 4px; padding-left: 20px; position: relative; }
+.svc-end li::before { content: "✦"; position: absolute; left: 0; color: var(--rose-d); font-size: 12px; top: 3px; }
+.svc-end .price { font-family: var(--latin); color: var(--wine); font-size: 26px; margin-bottom: 12px; }
+.svc-end .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 560px) {
+  .svc-end { grid-template-columns: 1fr; padding: 16px; }
+  .svc-end img { aspect-ratio: 4 / 3; object-position: center 70%; }
+  .svc-end .acts .pill { flex: 1; }
+  .post .tbl.stack table, .post .tbl.stack tbody, .post .tbl.stack tr, .post .tbl.stack td { display: block; min-width: 0; width: 100%; }
+  .post .tbl.stack thead { display: none; }
+  .post .tbl.stack tr { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; background: #fff; overflow: hidden; }
+  .post .tbl.stack td { border: 0; border-bottom: 1px dashed var(--line); display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; }
+  .post .tbl.stack td:last-child { border-bottom: 0; }
+  .post .tbl.stack td::before { content: attr(data-th); color: var(--muted); font-size: 13.5px; }
+  .post .tbl.stack td:first-child { background: var(--blush); color: var(--wine); font-weight: 700; grid-template-columns: 1fr; }
+  .post .tbl.stack td:first-child::before { display: none; }
+}
+.post-hero h1 { font-size: clamp(26px, 4.2vw, 42px); }
+.post .lead-p { font-size: 17px; }
+.post .note-box { font-size: 14.5px; color: var(--muted); }
+.rel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 10px 0 18px; }
+.rel a, .post-list a.card { display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; transition: transform .25s var(--ease), border-color .25s; }
+.rel a:hover, .post-list a.card:hover { transform: translateY(-2px); border-color: var(--wine); }
+.rel img, .post-list a.card img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; background: var(--blush); }
+.rel a div, .post-list a.card div { padding: 12px 14px 14px; }
+.rel i, .post-list a.card i { font-style: normal; font-size: 12.5px; color: var(--rose-d); display: block; margin-bottom: 2px; }
+.rel b { font-family: var(--serif); color: var(--wine); font-size: 16.5px; line-height: 1.45; display: block; }
+.cats { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 26px; }
+.cats a { display: inline-block; text-decoration: none; color: var(--wine); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14.5px; }
+.cats a:hover { border-color: var(--wine); }
+.blog-cat { margin-bottom: 40px; }
+.blog-cat h2 { font-family: var(--serif); color: var(--wine); font-size: clamp(22px, 3vw, 28px); margin-bottom: 4px; }
+.blog-cat > p { color: var(--muted); margin-bottom: 14px; max-width: 40em; }
+.post-list.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 980px; }
+.post-list a.card { padding: 0; }
+.post-list a.card b { margin-bottom: 6px; }
+.post-list a.card small { display: block; font-size: 13px; color: var(--muted); margin-top: 8px; }
+@media (max-width: 640px) { .rel, .post-list.grid { grid-template-columns: 1fr; } }
+</style>
+<!-- wedding 子網域：不放 Travelpayouts、不放 Google 廣告（core §1） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQZHTYTRMQ"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag("js",new Date());
+gtag("set",{content_group:"wedding",page_lang:"zh-Hant",page_title:"喜帖|小工具|天數紀念影片",tool_id:"wedding_days_video"});
+gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domain:".knittinghiyori.com",debug_mode:true}:{cookie_domain:".knittinghiyori.com"});
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "似顏繪喜帖",
+     "item": "https://wedding.knittinghiyori.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "免費小工具",
+     "item": "https://wedding.knittinghiyori.com/blog/#tools"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "天數紀念影片",
+     "item": "https://wedding.knittinghiyori.com/days-video/"
+    }
+   ]
+  },
+  {
+   "@type": "WebApplication",
+   "name": "紀念日和｜天數紀念影片",
+   "url": "https://wedding.knittinghiyori.com/days-video/",
+   "applicationCategory": "DesignApplication",
+   "operatingSystem": "Any",
+   "inLanguage": "zh-Hant-TW",
+   "isAccessibleForFree": true,
+   "publisher": {
+    "@type": "Organization",
+    "name": "編織日和 Knitting Hiyori",
+    "url": "https://knittinghiyori.com/"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "TWD"
+   },
+   "featureList": [
+    "依照片拍攝日期自動算第幾天",
+    "活動倒數 D-day 影片",
+    "先快後慢的節奏",
+    "夜幕、手帳日和兩款模板",
+    "直式 9:16 與橫式 16:9，存成 MP4",
+    "沒有浮水印",
+    "照片只在瀏覽器處理"
+   ],
+   "description": "放進照片，自動依拍攝日期算出第幾天（或倒數 D-幾天），做成先快後慢、停在大日子的紀念影片，存成 MP4。"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "照片會被上傳嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不會。照片的讀取、排序、算天數和做成影片，全部在你的手機或電腦的瀏覽器裡完成，不會傳到我們或任何伺服器；GA4 只記錄選了哪種模式、模板和尺寸，不會記錄日期、文字和照片。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "天數怎麼算？第 1 天是哪一天？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "起點日那天算第 1 天，所以照片的天數是「拍攝日期減起點日再加 1」。例如 2020 年 9 月 23 日認識，同一天拍的照片是第 1 天，隔天是第 2 天。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "為什麼有些照片讀不到日期？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "照片檔裡的拍攝日期（EXIF）在傳送的過程中常常被拿掉，例如 LINE、Messenger 傳來的照片，或是截圖。讀不到的照片會先用檔案日期，清單裡會標出來，點日期就能自己改。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "iPhone 的照片可以用嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以。用 iPhone 的 Safari 選照片就好，HEIC 格式也讀得到。用電腦的 Chrome 讀 HEIC 照片會失敗，請先轉成 JPG，或改用 Safari。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "影片有浮水印嗎？可以拿去婚宴播嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "沒有浮水印，可以直接發 IG、Threads，或在婚宴開場播放。婚宴投影幕通常是橫的，尺寸選「橫式 16:9」；手機分享選「直式 9:16」。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "影片可以加音樂嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "網頁版做出來的影片沒有聲音，因為流行歌有版權，我們不能幫你放。存好以後，用 IG、Threads 或剪映加上你們喜歡的歌就可以。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "最多可以放幾張照片？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "網頁版一次最多 60 張，手機才不會跑不動。照片多的話，挑每個時期最有代表性的幾張就好，影片 15 秒大約放 20～40 張最好看。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<meta name="spec-version" content="core-v1.11">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="kh-brand" href="https://wedding.knittinghiyori.com/" data-google-vignette="false" data-cta="brand_hub" data-cta-type="wedding"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt="">編織日和<span class="site">・似顏繪喜帖</span></a>
+<!--HY-NAV--><nav class="nav" aria-label="網站選單"><a href="/caricature/">似顏繪</a><a href="/marriage-certificate/">結婚書約</a><a href="/web-invitation/">電子喜帖</a><a href="/paper-invitation/">紙本喜帖</a><a href="/about/">關於我們</a><span class="nav-dd"><a href="/blog/" aria-current="page" aria-haspopup="true">婚禮籌備 <span class="caret">▾</span></a><span class="dd"><a href="/blog/">籌備文章</a><a href="/wedding-dates/">結婚吉日曆</a><a href="/seating/">婚禮座位小工具</a><a href="/star-map/">星空紀念圖</a><a href="/days-video/">天數紀念影片</a></span></span><a class="pill" href="/#quote" data-cta="hero_quote" data-cta-type="wedding">估價 <span class="arr">→</span></a></nav><!--/HY-NAV-->
+  </div>
+<!--HY-NAV-M--><nav class="pages-m" aria-label="網站選單（手機）"><a href="/caricature/">似顏繪</a><a href="/marriage-certificate/">結婚書約</a><a href="/web-invitation/">電子喜帖</a><a href="/paper-invitation/">紙本喜帖</a><a href="/about/">關於我們</a><a href="/blog/" aria-current="page">婚禮籌備</a></nav><!--/HY-NAV-M-->
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="/">似顏繪喜帖</a> › <a href="/blog/#tools">免費小工具</a> › 天數紀念影片</p>
+      <h1>天數紀念影片<br>從第 1 天，到今天</h1>
+      <p class="lead">把照片丟進來，自動算出每一張是你們的第幾天，做成先快後慢、最後停在大日子的紀念影片。交往週年、婚禮開場、婚禮倒數、寶寶成長都適用。免費、沒有浮水印、不用註冊，照片不會上傳。</p>
+      <div class="acts"><a class="pill" href="#tool">開始做 <span class="arr">→</span></a><button class="pill ghost dv-share-tool" type="button">分享給朋友</button></div>
+    </div>
+  </section>
+  <link rel="stylesheet" href="/assets/days-video.css?v=1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=LXGW+WenKai+TC&display=swap">
+  <section class="dv-sec" id="tool">
+    <div class="wrap">
+      <div class="dv-app" id="dv-app" data-mode="acc">
+        <div class="dv-card dv-pvc" id="dv-pvc">
+          <div class="dv-pv p" id="dv-pv">
+            <canvas id="dv-cv" role="img" aria-label="天數紀念影片預覽"></canvas>
+            <button class="dv-play" id="dv-play" type="button" aria-label="播放預覽"><span>▶</span></button>
+          </div>
+          <p class="dv-meta" id="dv-meta" aria-live="polite"></p>
+          <div class="dv-acts"><button class="pill dv-save" type="button" disabled>存成影片 <span class="arr">→</span></button></div>
+          <div class="dv-prog" id="dv-prog" hidden><i></i></div>
+          <p class="dv-note" id="dv-note" aria-live="polite"></p>
+          <div class="dv-done" id="dv-done" hidden>
+            <video id="dv-video" controls playsinline muted loop></video>
+            <div class="dv-acts"><button class="pill" type="button" id="dv-share-file" hidden>存到手機／分享 <span class="arr">→</span></button><a class="pill ghost" id="dv-dl" href="#" download>下載影片</a></div>
+            <p>沒有浮水印，可以直接發 IG、Threads，或在婚宴上播。想配音樂，用 IG 或剪映加上自己喜歡的歌。</p>
+            <button class="dv-lnk dv-share-tool" type="button">把這個工具分享給朋友</button>
+            <div class="dv-app-card"><b>想每天記錄？</b>「紀念日和」App 準備中：每天 3 秒，自動串成一整年的影片。</div>
+          </div>
+          <p class="dv-privacy">🔒 照片只在你的瀏覽器裡處理，不會上傳。</p>
+        </div>
+        <div class="dv-opts">
+          <div class="dv-card"><h2><span class="dv-step">1</span>做哪一種？</h2><div class="dv-chips" id="dv-mode" role="group" aria-label="做哪一種？"></div>
+            <p class="dv-hint only-acc">累積天數：每張照片自動算「第幾天」，最後停在今天（或婚禮那天）。</p>
+            <p class="dv-hint only-cd">活動倒數：照片照你排的順序，從 D-幾天倒數到 D-day，適合婚禮預告、生日、旅行。</p></div>
+          <div class="dv-card"><h3><span class="dv-step">2</span>日期和標題</h3>
+            <div class="dv-row only-acc">
+              <label class="dv-field">起點日（第 1 天）<input class="dv-in" type="date" id="dv-start"></label>
+              <label class="dv-field">終點日（大日子）<input class="dv-in" type="date" id="dv-end"></label>
+            </div>
+            <div class="dv-row only-cd">
+              <label class="dv-field">活動日期（D-day）<input class="dv-in" type="date" id="dv-evdate"></label>
+              <label class="dv-field">從哪天開始倒數<input class="dv-in" type="date" id="dv-from"></label>
+            </div>
+            <div class="dv-row only-cd" style="grid-template-columns:1fr"><label class="dv-field">活動名稱<input class="dv-in" id="dv-evname" maxlength="20" placeholder="例：我們結婚了"></label></div>
+            <div class="dv-row only-acc" style="grid-template-columns:1fr"><label class="dv-field">最後一格的標題<input class="dv-in" id="dv-title" maxlength="20" placeholder="我們在一起"></label></div>
+            <p class="dv-hint only-acc">起點日可以是認識、交往、寶寶出生或領養毛孩那天；終點日預設今天，做婚禮開場影片就填婚禮那天。</p></div>
+          <div class="dv-card"><h3><span class="dv-step">3</span>放照片</h3>
+            <div class="dv-drop" id="dv-drop" role="button" tabindex="0" aria-label="選照片"><b>＋ 選照片</b><span>最多 60 張，會自動讀拍攝日期；電腦可以直接拖進來</span></div>
+            <input type="file" id="dv-file" accept="image/*,.heic,.heif" multiple hidden>
+            <div class="dv-pacts"><button class="dv-lnk" type="button" id="dv-sample">沒有照片？用範例照片試試</button><button class="dv-lnk" type="button" id="dv-clear">全部清掉</button><span class="dv-cnt" id="dv-cnt"></span></div>
+            <p class="dv-hint">按 ★ 把一張照片設成「揭曉照」（例如婚紗照），會放在影片最後。LINE 傳來的照片常常沒有拍攝日期，可以在清單裡改。</p>
+            <ul class="dv-list" id="dv-list"></ul></div>
+          <div class="dv-card"><h3><span class="dv-step">4</span>樣式</h3>
+            <div class="dv-grp"><span>模板</span><div class="dv-chips" id="dv-tpl" role="group" aria-label="模板"></div></div>
+            <div class="dv-grp"><span>尺寸</span><div class="dv-chips" id="dv-fmt" role="group" aria-label="尺寸"></div></div>
+            <div class="dv-grp"><span>長度</span><div class="dv-chips" id="dv-len" role="group" aria-label="長度"></div></div>
+            <div class="dv-grp only-acc"><span>天數寫法</span><div class="dv-chips" id="dv-unit" role="group" aria-label="天數寫法"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="dv-toast" id="dv-toast" role="status" hidden></div>
+  <div class="dv-bar"><span>紀念日和</span><button type="button" class="dv-lnk" id="dv-bar-pv">看預覽</button><button class="pill dv-save" type="button" disabled>存成影片</button></div>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="chapter"><span class="no">✦</span><div><span class="kicker">How to</span><h2>3 步驟做好天數紀念影片</h2></div></div>
+      <div class="dv-how"><div><span class="n">1</span><b>選起點日</b><p>認識、交往、寶寶出生的那天就是第 1 天；做婚禮倒數就填婚禮日期。</p></div><div><span class="n">2</span><b>放照片</b><p>一次選好幾十張，會自動讀拍攝日期、算出每張是第幾天，照時間排好。</p></div><div><span class="n">3</span><b>挑模板，存成影片</b><p>夜幕或手帳日和、直式或橫式，預覽沒問題就存成 MP4，沒有浮水印。</p></div></div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="chapter"><span class="no">✦</span><div><span class="kicker">Web & App</span><h2>網頁版和「紀念日和」App</h2></div></div>
+      <table class="dv-cmp"><thead><tr><th></th><th>網頁版（免費）</th><th>App（準備中）</th></tr></thead><tbody>
+        <tr><th>能做什麼</th><td>累積天數、活動倒數影片</td><td>同左，再加每天 3 秒記錄生活，自動串成一整年</td></tr>
+        <tr><th>照片</th><td>一次最多 60 張</td><td>不限張數，直接讀相簿</td></tr>
+        <tr><th>模板</th><td>夜幕、手帳日和</td><td>全部模板，每季新增</td></tr>
+        <tr><th>浮水印</th><td>沒有</td><td>沒有</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="bundle" style="grid-template-columns:1fr">
+        <div><span class="kicker">Keepsake</span><h3>還想留下更多紀念？</h3><p>把相遇那晚的星空做成紀念圖；正在籌備婚禮，可以用免費的座位表小工具排桌，或請我們把你們畫成似顏繪喜帖。</p></div>
+        <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill ghost" href="/star-map/" data-cta="related_link" data-cta-type="wedding">星空紀念圖</a><a class="pill ghost" href="/seating/" data-cta="related_link" data-cta-type="wedding">座位表小工具</a><a class="pill ghost" href="/caricature/" data-cta="days_caricature" data-cta-type="wedding">看似顏繪作品</a></div>
+      </div>
+    </div>
+  </section>
+  <section id="faq">
+    <div class="wrap">
+      <div class="chapter"><span class="no">✦</span><div><span class="kicker">FAQ</span><h2>常見問題</h2></div></div>
+      <div class="faq"><details><summary>照片會被上傳嗎？</summary><p>不會。照片的讀取、排序、算天數和做成影片，全部在你的手機或電腦的瀏覽器裡完成，不會傳到我們或任何伺服器；GA4 只記錄選了哪種模式、模板和尺寸，不會記錄日期、文字和照片。</p></details><details><summary>天數怎麼算？第 1 天是哪一天？</summary><p>起點日那天算第 1 天，所以照片的天數是「拍攝日期減起點日再加 1」。例如 2020 年 9 月 23 日認識，同一天拍的照片是第 1 天，隔天是第 2 天。</p></details><details><summary>為什麼有些照片讀不到日期？</summary><p>照片檔裡的拍攝日期（EXIF）在傳送的過程中常常被拿掉，例如 LINE、Messenger 傳來的照片，或是截圖。讀不到的照片會先用檔案日期，清單裡會標出來，點日期就能自己改。</p></details><details><summary>iPhone 的照片可以用嗎？</summary><p>可以。用 iPhone 的 Safari 選照片就好，HEIC 格式也讀得到。用電腦的 Chrome 讀 HEIC 照片會失敗，請先轉成 JPG，或改用 Safari。</p></details><details><summary>影片有浮水印嗎？可以拿去婚宴播嗎？</summary><p>沒有浮水印，可以直接發 IG、Threads，或在婚宴開場播放。婚宴投影幕通常是橫的，尺寸選「橫式 16:9」；手機分享選「直式 9:16」。</p></details><details><summary>影片可以加音樂嗎？</summary><p>網頁版做出來的影片沒有聲音，因為流行歌有版權，我們不能幫你放。存好以後，用 IG、Threads 或剪映加上你們喜歡的歌就可以。</p></details><details><summary>最多可以放幾張照片？</summary><p>網頁版一次最多 60 張，手機才不會跑不動。照片多的話，挑每個時期最有代表性的幾張就好，影片 15 秒大約放 20～40 張最好看。</p></details></div>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <p class="huge split" data-split>Let’s draw <span>your day.</span></p>
+    <p>聯絡人與插畫：Zoe @KnittingHiyori<br>只用 Email 聯絡：theperfectmatchfilters@gmail.com</p>
+    <a class="pill" href="/#quote" data-cta="hero_quote" data-cta-type="wedding">開始估價 <span class="arr">→</span></a>
+    <small><a href="https://knittinghiyori.com/">編織日和 Knitting Hiyori</a></small>
+    <p class="kh-legal" style="font-size:13px;color:#c9a7ae;margin:8px 0 0">本站使用 Cookie 進行流量分析（Google Analytics）。<a href="https://knittinghiyori.com/privacy-policy/">隱私權政策</a></p>
+  </div>
+</footer>
+
+<dialog class="zoom" id="zoom"><img alt=""><button type="button" aria-label="關閉">✕</button></dialog>
+<script>const HY_TPL = [
+    ["t1", "和服・富士山"], ["t2", "紅橘花朵"], ["t3", "黑白線稿"], ["t4", "柑橘果實"],
+    ["t5", "和服・淡藍"], ["t7", "貓咪"], ["t8", "音樂"], ["t9", "粉彩花園"],
+  ];</script>
+<script>
+(() => {
+  if (new URLSearchParams(location.search).has("still")) document.documentElement.classList.add("still");
+  const zoom = document.getElementById("zoom");
+  const reel = document.getElementById("reel");
+  if (reel) reel.innerHTML = HY_TPL.map(([f, name], i) => `<figure data-src="/assets/shoyaku/${f}.webp"><img src="/assets/shoyaku/${f}.webp" alt="結婚書約模板 ${i + 1}：${name}" loading="lazy" width="900" height="1273"><figcaption><span>${name}</span><b>No.${i + 1}</b></figcaption></figure>`).join("");
+  document.querySelectorAll("#reel, #folio").forEach((g) => g.addEventListener("click", (e) => { const f = e.target.closest("figure"); if (!f || !zoom) return; const im = zoom.querySelector("img"); im.src = f.dataset.src; im.alt = f.querySelector("img").alt; zoom.showModal(); }));
+  if (zoom) zoom.addEventListener("click", (e) => { if (e.target === zoom || e.target.tagName === "BUTTON") zoom.close(); });
+  document.querySelectorAll("[data-split]").forEach((el) => {
+    const walk = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        (n.textContent.match(/[A-Za-z’'.,]+|\s+|./gu) || []).forEach((ch) => {
+          if (/^\s+$/.test(ch)) { frag.appendChild(document.createTextNode(" ")); return; }
+          const w = document.createElement("span"); w.className = "w"; const s = document.createElement("span"); s.textContent = ch; w.appendChild(s); frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else walk(n);
+    });
+    walk(el);
+    el.querySelectorAll(".w > span").forEach((s, i) => s.style.setProperty("--i", i));
+  });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll(".rv, [data-split]").forEach((el) => io.observe(el));
+  const fit = () => document.querySelectorAll(".device iframe").forEach((f) => { const w = f.parentElement.clientWidth; f.style.transform = `scale(${w / 375})`; f.style.height = `${f.parentElement.clientHeight / (w / 375)}px`; });
+  const lio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const f = e.target; f.src = f.dataset.src; lio.unobserve(f); } }), { rootMargin: "300px" });
+  document.querySelectorAll(".device iframe").forEach((f) => lio.observe(f));
+  fit(); addEventListener("resize", fit);
+})();
+</script>
+<script src="/assets/days-video.js?v=1" defer></script>
+<script>
+/* 點擊追蹤：有 data-cta 的連結與按鈕送 cta_click；追蹤壞掉不影響頁面 */
+(function(){
+  var dbg=/[?]hy_debug=1/.test(location.search);
+  document.addEventListener("click",function(e){
+    try{
+      var a=e.target.closest?e.target.closest("[data-cta]"):null;
+      if(!a)return;
+      var p={cta_id:a.getAttribute("data-cta"),cta_type:a.getAttribute("data-cta-type")||"other",link_url:a.href||""};
+      if(dbg)console.log("[hy-wedding] cta_click",p);
+      if(typeof gtag==="function")gtag("event","cta_click",p);
+    }catch(err){}
+  });
+})();
+</script>
+</body>
+</html>

@@ -29,8 +29,8 @@ PAGES = [  # (網址, 選單文字)
 ]
 
 # 「婚禮籌備」下拉選單：文章與免費小工具（Alison 2026-12-01）
-TOOLS_URLS = ["/seating/", "/wedding-dates/", "/star-map/"]
-GIFT_URLS = ["/star-map/"]   # 「紀念與送禮」類的小工具：麵包屑寫「免費小工具」，不是「婚禮籌備」（Alison 2026-12-02）
+TOOLS_URLS = ["/seating/", "/wedding-dates/", "/star-map/", "/days-video/"]
+GIFT_URLS = ["/star-map/", "/days-video/"]   # 「紀念與送禮」類的小工具：麵包屑寫「免費小工具」，不是「婚禮籌備」（Alison 2026-12-02）
 # 有英文版的頁面：hreflang 與語言切換（2026-12-02 座位小工具英文版）
 ALTS = {u: [("zh-Hant", "/seating/"), ("en", "/en/seating/"), ("ja", "/ja/seating/"), ("x-default", "/seating/")] for u in ("/seating/", "/en/seating/", "/ja/seating/")}
 ALTS.update({u: [("zh-Hant", "/star-map/"), ("en", "/en/star-map/"), ("ja", "/ja/star-map/"), ("x-default", "/star-map/")] for u in ("/star-map/", "/en/star-map/", "/ja/star-map/")})
@@ -40,7 +40,7 @@ LANG_NAME = {"zh-Hant": "中文", "en": "EN", "ja": "日本語"}
 def lang_links(cur):
     """有多語版本的頁面：中文／EN／日本語 切換"""
     return '<span class="langs">' + "".join(f'<a href="{u}" hreflang="{h}"{' aria-current="page"' if u == cur else ""} data-cta="lang_switch" data-cta-type="wedding">{LANG_NAME[h]}</a>' for h, u in ALTS[cur] if h != "x-default") + "</span>"
-PLAN_MENU = [("/blog/", "籌備文章"), ("/wedding-dates/", "結婚吉日曆"), ("/seating/", "婚禮座位小工具"), ("/star-map/", "星空紀念圖")]
+PLAN_MENU = [("/blog/", "籌備文章"), ("/wedding-dates/", "結婚吉日曆"), ("/seating/", "婚禮座位小工具"), ("/star-map/", "星空紀念圖"), ("/days-video/", "天數紀念影片")]
 
 idx_path = os.path.join(ROOT, "index.html")
 zh = open(idx_path, encoding="utf-8").read()
@@ -1686,6 +1686,104 @@ built.append(page("/wedding-dates/", "結婚吉日曆", "2027～2029 結婚好�
                         ["2027～2029 年每日農曆、宜忌、沖煞", "結婚（嫁娶）與訂婚（納采、訂盟）", "依兩位新人生肖避開沖煞", "只看週末與國定假日", "避開農曆七月、三月、九月", "收藏候選日，匯出 .ics 行事曆", "資料只存在瀏覽器"]),
                   extra_js=WD_JS, tool_id="wedding_dates"))
 
+# ── 紀念日和｜天數紀念影片（2026-12-12 Zoe；程式 assets/days-video.js、樣式 assets/days-video.css、MP4 封裝 assets/days-video/mp4-muxer.js）──
+# 企劃：knittinghiyori-specs progress/files/days-video-plan.md。先中文；分類「紀念與送禮」。之後 App「紀念日和」重用 days-video.js 的核心（DV.plan／frameAt／TPL）。
+DV_V = 1   # 改 JS／CSS 時加一
+DV_JS = f'<script src="/assets/days-video.js?v={DV_V}" defer></script>\n'
+DV_TOOL = f"""  <link rel="stylesheet" href="/assets/days-video.css?v={DV_V}">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=LXGW+WenKai+TC&display=swap">
+  <section class="dv-sec" id="tool">
+    <div class="wrap">
+      <div class="dv-app" id="dv-app" data-mode="acc">
+        <div class="dv-card dv-pvc" id="dv-pvc">
+          <div class="dv-pv p" id="dv-pv">
+            <canvas id="dv-cv" role="img" aria-label="天數紀念影片預覽"></canvas>
+            <button class="dv-play" id="dv-play" type="button" aria-label="播放預覽"><span>▶</span></button>
+          </div>
+          <p class="dv-meta" id="dv-meta" aria-live="polite"></p>
+          <div class="dv-acts"><button class="pill dv-save" type="button" disabled>存成影片 <span class="arr">→</span></button></div>
+          <div class="dv-prog" id="dv-prog" hidden><i></i></div>
+          <p class="dv-note" id="dv-note" aria-live="polite"></p>
+          <div class="dv-done" id="dv-done" hidden>
+            <video id="dv-video" controls playsinline muted loop></video>
+            <div class="dv-acts"><button class="pill" type="button" id="dv-share-file" hidden>存到手機／分享 <span class="arr">→</span></button><a class="pill ghost" id="dv-dl" href="#" download>下載影片</a></div>
+            <p>沒有浮水印，可以直接發 IG、Threads，或在婚宴上播。想配音樂，用 IG 或剪映加上自己喜歡的歌。</p>
+            <button class="dv-lnk dv-share-tool" type="button">把這個工具分享給朋友</button>
+            <div class="dv-app-card"><b>想每天記錄？</b>「紀念日和」App 準備中：每天 3 秒，自動串成一整年的影片。</div>
+          </div>
+          <p class="dv-privacy">🔒 照片只在你的瀏覽器裡處理，不會上傳。</p>
+        </div>
+        <div class="dv-opts">
+          <div class="dv-card"><h2><span class="dv-step">1</span>做哪一種？</h2><div class="dv-chips" id="dv-mode" role="group" aria-label="做哪一種？"></div>
+            <p class="dv-hint only-acc">累積天數：每張照片自動算「第幾天」，最後停在今天（或婚禮那天）。</p>
+            <p class="dv-hint only-cd">活動倒數：照片照你排的順序，從 D-幾天倒數到 D-day，適合婚禮預告、生日、旅行。</p></div>
+          <div class="dv-card"><h3><span class="dv-step">2</span>日期和標題</h3>
+            <div class="dv-row only-acc">
+              <label class="dv-field">起點日（第 1 天）<input class="dv-in" type="date" id="dv-start"></label>
+              <label class="dv-field">終點日（大日子）<input class="dv-in" type="date" id="dv-end"></label>
+            </div>
+            <div class="dv-row only-cd">
+              <label class="dv-field">活動日期（D-day）<input class="dv-in" type="date" id="dv-evdate"></label>
+              <label class="dv-field">從哪天開始倒數<input class="dv-in" type="date" id="dv-from"></label>
+            </div>
+            <div class="dv-row only-cd" style="grid-template-columns:1fr"><label class="dv-field">活動名稱<input class="dv-in" id="dv-evname" maxlength="20" placeholder="例：我們結婚了"></label></div>
+            <div class="dv-row only-acc" style="grid-template-columns:1fr"><label class="dv-field">最後一格的標題<input class="dv-in" id="dv-title" maxlength="20" placeholder="我們在一起"></label></div>
+            <p class="dv-hint only-acc">起點日可以是認識、交往、寶寶出生或領養毛孩那天；終點日預設今天，做婚禮開場影片就填婚禮那天。</p></div>
+          <div class="dv-card"><h3><span class="dv-step">3</span>放照片</h3>
+            <div class="dv-drop" id="dv-drop" role="button" tabindex="0" aria-label="選照片"><b>＋ 選照片</b><span>最多 60 張，會自動讀拍攝日期；電腦可以直接拖進來</span></div>
+            <input type="file" id="dv-file" accept="image/*,.heic,.heif" multiple hidden>
+            <div class="dv-pacts"><button class="dv-lnk" type="button" id="dv-sample">沒有照片？用範例照片試試</button><button class="dv-lnk" type="button" id="dv-clear">全部清掉</button><span class="dv-cnt" id="dv-cnt"></span></div>
+            <p class="dv-hint">按 ★ 把一張照片設成「揭曉照」（例如婚紗照），會放在影片最後。LINE 傳來的照片常常沒有拍攝日期，可以在清單裡改。</p>
+            <ul class="dv-list" id="dv-list"></ul></div>
+          <div class="dv-card"><h3><span class="dv-step">4</span>樣式</h3>
+            <div class="dv-grp"><span>模板</span><div class="dv-chips" id="dv-tpl" role="group" aria-label="模板"></div></div>
+            <div class="dv-grp"><span>尺寸</span><div class="dv-chips" id="dv-fmt" role="group" aria-label="尺寸"></div></div>
+            <div class="dv-grp"><span>長度</span><div class="dv-chips" id="dv-len" role="group" aria-label="長度"></div></div>
+            <div class="dv-grp only-acc"><span>天數寫法</span><div class="dv-chips" id="dv-unit" role="group" aria-label="天數寫法"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="dv-toast" id="dv-toast" role="status" hidden></div>
+  <div class="dv-bar"><span>紀念日和</span><button type="button" class="dv-lnk" id="dv-bar-pv">看預覽</button><button class="pill dv-save" type="button" disabled>存成影片</button></div>"""
+DV_HOW = [("選起點日", "認識、交往、寶寶出生的那天就是第 1 天；做婚禮倒數就填婚禮日期。"),
+          ("放照片", "一次選好幾十張，會自動讀拍攝日期、算出每張是第幾天，照時間排好。"),
+          ("挑模板，存成影片", "夜幕或手帳日和、直式或橫式，預覽沒問題就存成 MP4，沒有浮水印。")]
+DV_FAQ = [
+    ("照片會被上傳嗎？", "不會。照片的讀取、排序、算天數和做成影片，全部在你的手機或電腦的瀏覽器裡完成，不會傳到我們或任何伺服器；GA4 只記錄選了哪種模式、模板和尺寸，不會記錄日期、文字和照片。"),
+    ("天數怎麼算？第 1 天是哪一天？", "起點日那天算第 1 天，所以照片的天數是「拍攝日期減起點日再加 1」。例如 2020 年 9 月 23 日認識，同一天拍的照片是第 1 天，隔天是第 2 天。"),
+    ("為什麼有些照片讀不到日期？", "照片檔裡的拍攝日期（EXIF）在傳送的過程中常常被拿掉，例如 LINE、Messenger 傳來的照片，或是截圖。讀不到的照片會先用檔案日期，清單裡會標出來，點日期就能自己改。"),
+    ("iPhone 的照片可以用嗎？", "可以。用 iPhone 的 Safari 選照片就好，HEIC 格式也讀得到。用電腦的 Chrome 讀 HEIC 照片會失敗，請先轉成 JPG，或改用 Safari。"),
+    ("影片有浮水印嗎？可以拿去婚宴播嗎？", "沒有浮水印，可以直接發 IG、Threads，或在婚宴開場播放。婚宴投影幕通常是橫的，尺寸選「橫式 16:9」；手機分享選「直式 9:16」。"),
+    ("影片可以加音樂嗎？", "網頁版做出來的影片沒有聲音，因為流行歌有版權，我們不能幫你放。存好以後，用 IG、Threads 或剪映加上你們喜歡的歌就可以。"),
+    ("最多可以放幾張照片？", "網頁版一次最多 60 張，手機才不會跑不動。照片多的話，挑每個時期最有代表性的幾張就好，影片 15 秒大約放 20～40 張最好看。"),
+]
+dv_how = sm_block("How to", "3 步驟做好天數紀念影片", '      <div class="dv-how">' + "".join(f'<div><span class="n">{i + 1}</span><b>{b}</b><p>{p}</p></div>' for i, (b, p) in enumerate(DV_HOW)) + "</div>")
+dv_cmp = sm_block("Web & App", "網頁版和「紀念日和」App", """      <table class="dv-cmp"><thead><tr><th></th><th>網頁版（免費）</th><th>App（準備中）</th></tr></thead><tbody>
+        <tr><th>能做什麼</th><td>累積天數、活動倒數影片</td><td>同左，再加每天 3 秒記錄生活，自動串成一整年</td></tr>
+        <tr><th>照片</th><td>一次最多 60 張</td><td>不限張數，直接讀相簿</td></tr>
+        <tr><th>模板</th><td>夜幕、手帳日和</td><td>全部模板，每季新增</td></tr>
+        <tr><th>浮水印</th><td>沒有</td><td>沒有</td></tr>
+      </tbody></table>""")
+dv_next = """  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="bundle" style="grid-template-columns:1fr">
+        <div><span class="kicker">Keepsake</span><h3>還想留下更多紀念？</h3><p>把相遇那晚的星空做成紀念圖；正在籌備婚禮，可以用免費的座位表小工具排桌，或請我們把你們畫成似顏繪喜帖。</p></div>
+        <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill ghost" href="/star-map/" data-cta="related_link" data-cta-type="wedding">星空紀念圖</a><a class="pill ghost" href="/seating/" data-cta="related_link" data-cta-type="wedding">座位表小工具</a><a class="pill ghost" href="/caricature/" data-cta="days_caricature" data-cta-type="wedding">看似顏繪作品</a></div>
+      </div>
+    </div>
+  </section>
+"""
+dv_body = hero('<a href="/blog/#tools">免費小工具</a> › 天數紀念影片', "天數紀念影片<br>從第 1 天，到今天",
+               "把照片丟進來，自動算出每一張是你們的第幾天，做成先快後慢、最後停在大日子的紀念影片。交往週年、婚禮開場、婚禮倒數、寶寶成長都適用。免費、沒有浮水印、不用註冊，照片不會上傳。",
+               '<a class="pill" href="#tool">開始做 <span class="arr">→</span></a><button class="pill ghost dv-share-tool" type="button">分享給朋友</button>') + "\n" + DV_TOOL + "\n" + dv_how + "\n" + dv_cmp + "\n" + dv_next + faq_sec(DV_FAQ)
+built.append(page("/days-video/", "天數紀念影片", "天數紀念影片產生器（免費）｜交往週年、婚禮開場、婚禮倒數影片，照片自動算第幾天｜編織日和",
+                  "免費的天數紀念影片產生器：放進照片，自動讀拍攝日期、算出每張是你們的第幾天，做成先快後慢、最後停在大日子的影片。交往週年、婚禮開場、婚禮倒數 D-day、寶寶成長都適用，直式 IG 或橫式婚宴投影，沒有浮水印，照片不上傳。",
+                  "喜帖|小工具|天數紀念影片", dv_body,
+                  sm_ld("/days-video/", "紀念日和｜天數紀念影片", "zh-Hant-TW", "TWD", "放進照片，自動依拍攝日期算出第幾天（或倒數 D-幾天），做成先快後慢、停在大日子的紀念影片，存成 MP4。", DV_FAQ,
+                        ["依照片拍攝日期自動算第幾天", "活動倒數 D-day 影片", "先快後慢的節奏", "夜幕、手帳日和兩款模板", "直式 9:16 與橫式 16:9，存成 MP4", "沒有浮水印", "照片只在瀏覽器處理"]),
+                  extra_js=DV_JS, tool_id="wedding_days_video"))
+
 # ── 部落格文章與首頁（輔助函式在上面「部落格共用」） ──
 AUTHOR = [{"@type": "Person", "name": "Zoe"}, {"@type": "Person", "name": "Alison"}]
 for P in POSTS:
@@ -1734,6 +1832,7 @@ TOOLS = [  # (網址, 名稱, 一句說明, 分類)：婚禮籌備首頁的「�
     ("/seating/", "🪑 婚禮座位表小工具", "下載 Excel 範本填賓客名單，上傳後依雙方親友和群組自動排桌，手機點一下就能換桌，排好可下載 Excel 或列印。同性、異性伴侶都適用。", "婚禮籌備"),
     ("/wedding-dates/", "📅 結婚吉日曆", "2027～2029 宜嫁娶、宜訂婚的好日子，填兩位的生肖避開沖煞，只看週末、避開農曆七月，收藏候選日加到行事曆。", "婚禮籌備"),
     ("/star-map/", "🌙 星空紀念圖", "選週年、求婚或婚禮那晚的日期和地點，算出真實的星空，做成手機桌布或 A4 列印。", "紀念與送禮"),
+    ("/days-video/", "🎞️ 天數紀念影片", "放進照片，自動算出每張是你們的第幾天，做成停在大日子的紀念影片；交往週年、婚禮開場、婚禮倒數都適用。", "紀念與送禮"),
 ]
 blog_body = hero("婚禮籌備", "婚禮籌備",
                  "結婚登記要帶什麼、書約法條怎麼寫、婚禮歌單怎麼挑、座位怎麼排⋯⋯我們把籌備婚禮時用得到的文章和免費小工具整理在這裡，每篇文章開頭都先給 3 句話結論。",
@@ -1762,6 +1861,7 @@ LASTMOD["/seating/"] = "2026-12-02"
 LASTMOD["/en/seating/"] = "2026-12-02"
 LASTMOD["/ja/seating/"] = "2026-12-02"
 LASTMOD["/wedding-dates/"] = "2026-12-02"
+LASTMOD["/days-video/"] = "2026-12-12"
 for _u in ("/star-map/", "/en/star-map/", "/ja/star-map/"):
     LASTMOD[_u] = "2026-12-02"
 LASTMOD["/blog/"] = max(LASTMOD["/blog/"], "2026-12-01")
