@@ -1,0 +1,93 @@
+/* 天數紀念影片（/days-video/）：顏色、字體用 index.html 的變數；版面參考星空紀念圖、結婚吉日曆 */
+.dv-sec { padding-top: 0; }
+.dv-app { display: grid; gap: 22px; align-items: start; }
+@media (min-width: 900px) { .dv-app { grid-template-columns: minmax(300px, 400px) 1fr; } .dv-pvc { position: sticky; top: 84px; } }
+.dv-card { min-width: 0; background: var(--cream); border: 1px solid var(--line); border-radius: 18px; padding: clamp(16px, 2.6vw, 24px); }
+.dv-card h2, .dv-card h3 { font-family: var(--serif); color: var(--wine); font-size: clamp(18px, 2.2vw, 21px); margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+.dv-step { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--wine); color: #fff; font: 700 14px/1 var(--sans); flex: none; }
+.dv-opts { display: grid; gap: 14px; min-width: 0; }
+.dv-hint { color: var(--muted); font-size: 14px; margin: 8px 0 0; line-height: 1.7; }
+.dv-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.dv-chip { font: inherit; font-size: 15px; min-height: 40px; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+.dv-chip[aria-pressed="true"] { background: var(--rose); border-color: var(--wine); color: var(--wine); font-weight: 700; }
+.dv-chip small { font-size: 12.5px; color: var(--muted); margin-left: 4px; font-weight: 400; }
+.dv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.dv-field { display: grid; gap: 4px; font-size: 14px; color: var(--muted); min-width: 0; }
+.dv-in { font: inherit; font-size: 16px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; min-height: 44px; width: 100%; min-width: 0; }
+.dv-tg { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--ink); cursor: pointer; margin: 10px 0 0; }
+.dv-tg input { width: 18px; height: 18px; accent-color: var(--wine); flex: none; }
+.dv-grp { display: grid; gap: 6px; margin-top: 12px; }
+.dv-grp > span { font-size: 14px; color: var(--muted); }
+[data-mode="acc"] .only-cd, [data-mode="cd"] .only-acc { display: none !important; }
+
+/* 1218 範例小卡 */
+.dv-fact { margin-top: 12px; background: #fff; border: 1px solid var(--rose); border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.75; }
+.dv-fact > b { color: var(--wine); font-family: var(--serif); font-size: 15.5px; }
+.dv-fact p { margin: 6px 0 0; color: var(--ink); }
+.dv-fact p b { color: var(--rose-d); }
+
+/* 照片 */
+.dv-drop { display: grid; place-items: center; gap: 6px; text-align: center; border: 1.5px dashed var(--rose-d); border-radius: 16px; padding: 20px 14px; background: #fff; cursor: pointer; }
+.dv-drop.over { background: var(--blush); }
+.dv-drop b { color: var(--wine); font-size: 16px; }
+.dv-drop span { color: var(--muted); font-size: 13.5px; }
+.dv-pacts { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 10px; }
+.dv-lnk { font: inherit; font-size: 14.5px; background: none; border: 0; color: var(--wine); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 6px 0; min-height: 36px; }
+.dv-list { list-style: none; display: grid; gap: 8px; margin: 12px 0 0; padding: 0; max-height: 460px; overflow-y: auto; }
+.dv-list li { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 6px 8px; }
+.dv-list li.bad { border-color: #d9a441; background: #fffaf0; }
+.dv-list li.rev { border-color: var(--wine); }
+.dv-list img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; display: block; }
+.dv-list .mid { display: grid; gap: 2px; min-width: 0; }
+.dv-list .mid input { font: inherit; font-size: 15px; border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; min-height: 36px; max-width: 170px; background: #fff; color: var(--ink); }
+.dv-list .mid small { font-size: 12.5px; color: var(--muted); }
+.dv-list .mid small b { color: var(--wine); }
+.dv-list .mid small.warn { color: #9a6a00; }
+.dv-list .btns { display: flex; gap: 2px; }
+.dv-list .btns button { font: inherit; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--cream); color: var(--ink); cursor: pointer; font-size: 15px; }
+.dv-list .btns button:disabled { opacity: .35; cursor: default; }
+.dv-cnt { font-size: 14px; color: var(--muted); }
+
+/* 預覽 */
+.dv-pv { position: relative; margin: 0 auto; background: #111; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px -36px rgba(58, 33, 40, .55); }
+.dv-pv.p { width: min(100%, 300px); aspect-ratio: 9 / 16; }
+.dv-pv.l { width: 100%; aspect-ratio: 16 / 9; }
+.dv-pv canvas { width: 100%; height: 100%; display: block; }
+.dv-play { position: absolute; inset: 0; display: grid; place-items: center; background: none; border: 0; cursor: pointer; }
+.dv-play span { width: 64px; height: 64px; border-radius: 50%; background: rgba(255, 255, 255, .85); display: grid; place-items: center; font-size: 22px; color: var(--wine); box-shadow: 0 8px 20px rgba(0, 0, 0, .25); transition: opacity .25s; }
+.dv-play.on span { opacity: 0; }
+.dv-meta { text-align: center; font-size: 13.5px; color: var(--muted); margin: 10px 0 0; }
+.dv-acts { display: grid; gap: 10px; margin-top: 12px; }
+.dv-acts .pill { width: 100%; }
+.dv-acts .pill:disabled { opacity: .5; cursor: default; transform: none; }
+.dv-prog { height: 8px; border-radius: 99px; background: var(--blush); overflow: hidden; margin-top: 10px; }
+.dv-prog i { display: block; height: 100%; width: 0; background: var(--rose-d); transition: width .2s; }
+.dv-note { font-size: 13.5px; color: var(--muted); text-align: center; margin: 8px 0 0; min-height: 1.4em; }
+.dv-done { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 14px; display: grid; gap: 10px; }
+.dv-done video { width: min(100%, 220px); margin: 0 auto; border-radius: 12px; background: #000; display: block; }
+.dv-done.l video { width: 100%; }
+.dv-done p { font-size: 14px; margin: 0; }
+.dv-app-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 14px; }
+.dv-app-card b { color: var(--wine); }
+.dv-privacy { font-size: 13.5px; color: var(--muted); margin: 12px 0 0; text-align: center; }
+
+/* 下方區塊 */
+.dv-how { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.dv-how > div { background: var(--cream); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+.dv-how .n { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--rose); color: var(--wine); font: 700 15px/1 var(--sans); margin-bottom: 8px; }
+.dv-how b { display: block; font-family: var(--serif); color: var(--wine); font-size: 18px; margin-bottom: 6px; }
+.dv-how p { font-size: 14.5px; color: var(--muted); margin: 0; }
+.dv-cmp { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; font-size: 14.5px; }
+.dv-cmp th, .dv-cmp td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.dv-cmp thead th { background: var(--blush); color: var(--wine); font-family: var(--serif); }
+.dv-toast { position: fixed; left: 50%; bottom: 84px; translate: -50% 0; background: var(--wine); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14.5px; z-index: 60; box-shadow: 0 10px 24px rgba(0, 0, 0, .2); max-width: calc(100% - 32px); }
+.dv-bar { display: none; }
+@media (max-width: 899px) {
+  .dv-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
+  .dv-bar span { font-family: var(--serif); color: var(--wine); font-weight: 700; }
+  .dv-bar .pill { min-height: 40px; padding: 8px 18px; }
+  body { padding-bottom: 70px; }
+}
+
+/* hidden 一定要藏起來（上面有 display:grid／inline-flex 會蓋掉） */
+.dv-app [hidden], .dv-toast[hidden] { display: none !important; }
