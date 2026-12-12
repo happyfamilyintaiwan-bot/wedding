@@ -20,6 +20,12 @@
 .dv-grp > span { font-size: 14px; color: var(--muted); }
 [data-mode="acc"] .only-cd, [data-mode="cd"] .only-acc { display: none !important; }
 
+/* 1218 範例小卡 */
+.dv-fact { margin-top: 12px; background: #fff; border: 1px solid var(--rose); border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.75; }
+.dv-fact > b { color: var(--wine); font-family: var(--serif); font-size: 15.5px; }
+.dv-fact p { margin: 6px 0 0; color: var(--ink); }
+.dv-fact p b { color: var(--rose-d); }
+
 /* 照片 */
 .dv-drop { display: grid; place-items: center; gap: 6px; text-align: center; border: 1.5px dashed var(--rose-d); border-radius: 16px; padding: 20px 14px; background: #fff; cursor: pointer; }
 .dv-drop.over { background: var(--blush); }

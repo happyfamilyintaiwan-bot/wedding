@@ -337,8 +337,12 @@
   const ga = (ev, p) => { try { if (DBG) console.log("[hy-days]", ev, p || {}); if (typeof gtag === "function") gtag("event", ev, p || {}); } catch (e) {} };
   const MAX = 60, EDGE = 960, KEY = "dv-set-v1";
   const today = ymd(new Date());
-  const S = { mode: "acc", tpl: "night", fmt: "p", len: 15, unit: "zh", start: "", end: today, evName: "我們結婚了", evDate: "", cdFrom: today, title: "", photos: [] };
-  try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}"), { photos: [], end: today, cdFrom: today }); } catch (e) {}
+  // 範例日期：2026-12-18 交往 → 2028-05-20 是第 520 天（相差 519 天，起點日算第 1 天）
+  const EX = { start: "2026-12-18", end: "2028-05-20" };
+  const S = { mode: "acc", tpl: "night", fmt: "p", len: 15, unit: "zh", start: EX.start, end: EX.end, evName: "我們結婚了", evDate: "", cdFrom: today, title: "", photos: [], ex: true };
+  try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}"), { photos: [], cdFrom: today }); } catch (e) {}
+  if (!S.start) Object.assign(S, EX, { ex: true });
+  if (!S.end) S.end = today;
   const save = () => { try { const { photos, ...rest } = S; localStorage.setItem(KEY, JSON.stringify(rest)); } catch (e) {} };
   let pid = 1, P = null, started = false, resulted = false, playing = false, t0 = 0, curT = 0, raf = 0, busy = false;
 
@@ -368,7 +372,7 @@
 
   [["dv-start", "start"], ["dv-end", "end"], ["dv-evname", "evName"], ["dv-evdate", "evDate"], ["dv-from", "cdFrom"], ["dv-title", "title"]].forEach(([id, key]) => {
     const el = $(id); el.value = S[key] || "";
-    el.addEventListener("input", () => { S[key] = el.value; save(); renderList(); refresh(); });
+    el.addEventListener("input", () => { S[key] = el.value; if (key === "start" || key === "end") S.ex = false; save(); renderList(); refresh(); });
   });
 
   function sizeCanvas() {
@@ -470,9 +474,11 @@
     }
     if (heic) toast(`有 ${heic} 張 HEIC 照片這個瀏覽器讀不了：請用 iPhone 的 Safari，或先轉成 JPG`);
     else if (fail) toast(`有 ${fail} 張照片讀不了，已略過`);
-    if (S.mode === "acc" && !S.start) {
-      const ds = S.photos.map((p) => p.date).filter(Boolean).sort();
-      if (ds[0]) { S.start = ds[0]; $("dv-start").value = ds[0]; save(); toast("先用最早那張照片當第 1 天，可以改成認識那天"); }
+    // 還是 1218 範例日期、照片又比 12/18 早：改用最早那張照片當第 1 天、今天當終點日
+    const ds = S.photos.map((p) => p.date).filter(Boolean).sort();
+    if (S.mode === "acc" && ds[0] && (!S.start || (S.ex && ds[0] < S.start))) {
+      S.start = ds[0]; S.end = today; S.ex = false; $("dv-start").value = S.start; $("dv-end").value = S.end; save();
+      toast("已改成用你的照片：最早那張當第 1 天、今天當終點日，可以再改");
     }
     renderList(); refresh();
   }
@@ -488,8 +494,11 @@
 
   $("dv-sample").addEventListener("click", () => {
     start(); stop(); ga("days_sample", { option: S.mode });
-    const now = new Date(), span = 2223, n = 24;
-    const st = new Date(now.getTime() - span * DAY);
+    // 有設起點日、終點日（例如 1218 範例）就照著放範例照片；沒有就用 2224 天到今天
+    const now = new Date(), n = 24, s0 = parse(S.start), e0 = parse(S.end);
+    const useSet = S.mode === "acc" && s0 && e0 && diff(s0, e0) >= 30;
+    const span = useSet ? diff(s0, e0) : 2223;
+    const st = useSet ? s0 : new Date(now.getTime() - span * DAY);
     S.photos = [];
     for (let i = 0; i < n; i++) {
       const off = i < n - 5 ? Math.round((span - 6) * Math.pow(i / (n - 6), 0.9)) : span - (n - 1 - i) - 1;
@@ -497,11 +506,16 @@
       S.photos.push({ id: pid++, img, thumb: thumbOf(img), date: ymd(new Date(st.getTime() + off * DAY)), src: "exif" });
     }
     const rv = sampleReveal();
-    S.photos.push({ id: pid++, img: shrink(rv, EDGE), big: rv, thumb: thumbOf(rv), date: today, src: "exif", reveal: true });
-    if (S.mode === "acc") { S.start = ymd(st); S.end = today; $("dv-start").value = S.start; $("dv-end").value = S.end; }
+    S.photos.push({ id: pid++, img: shrink(rv, EDGE), big: rv, thumb: thumbOf(rv), date: ymd(new Date(st.getTime() + span * DAY)), src: "exif", reveal: true });
+    if (S.mode === "acc" && !useSet) { S.start = ymd(st); S.end = today; $("dv-start").value = S.start; $("dv-end").value = S.end; }
     else if (!S.evDate) { S.evDate = ymd(new Date(now.getTime() + 100 * DAY)); $("dv-evdate").value = S.evDate; }
     save(); curT = 0; renderList(); refresh(); play();
     if (innerWidth < 900) $("dv-pvc").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  $("dv-fact-use").addEventListener("click", () => {
+    Object.assign(S, EX, { ex: true }); $("dv-start").value = S.start; $("dv-end").value = S.end; save(); ga("days_example", { option: "1218" });
+    toast("已套用：2026.12.18 交往，2028.05.20 是第 520 天"); renderList(); refresh();
   });
 
   /* 存影片 */

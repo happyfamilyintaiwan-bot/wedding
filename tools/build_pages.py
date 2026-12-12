@@ -1688,7 +1688,7 @@ built.append(page("/wedding-dates/", "結婚吉日曆", "2027～2029 結婚好�
 
 # ── 紀念日和｜天數紀念影片（2026-12-12 Zoe；程式 assets/days-video.js、樣式 assets/days-video.css、MP4 封裝 assets/days-video/mp4-muxer.js）──
 # 企劃：knittinghiyori-specs progress/files/days-video-plan.md。先中文；分類「紀念與送禮」。之後 App「紀念日和」重用 days-video.js 的核心（DV.plan／frameAt／TPL）。
-DV_V = 1   # 改 JS／CSS 時加一
+DV_V = 2   # 改 JS／CSS 時加一
 DV_JS = f'<script src="/assets/days-video.js?v={DV_V}" defer></script>\n'
 DV_TOOL = f"""  <link rel="stylesheet" href="/assets/days-video.css?v={DV_V}">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=LXGW+WenKai+TC&display=swap">
@@ -1728,7 +1728,8 @@ DV_TOOL = f"""  <link rel="stylesheet" href="/assets/days-video.css?v={DV_V}">
             </div>
             <div class="dv-row only-cd" style="grid-template-columns:1fr"><label class="dv-field">活動名稱<input class="dv-in" id="dv-evname" maxlength="20" placeholder="例：我們結婚了"></label></div>
             <div class="dv-row only-acc" style="grid-template-columns:1fr"><label class="dv-field">最後一格的標題<input class="dv-in" id="dv-title" maxlength="20" placeholder="我們在一起"></label></div>
-            <p class="dv-hint only-acc">起點日可以是認識、交往、寶寶出生或領養毛孩那天；終點日預設今天，做婚禮開場影片就填婚禮那天。</p></div>
+            <p class="dv-hint only-acc">起點日可以是認識、交往、寶寶出生或領養毛孩那天；終點日可以填今天、週年或婚禮那天。</p>
+            <div class="dv-fact only-acc" id="dv-fact"><b>💡 範例為什麼是 2026.12.18 到 2028.05.20？</b><p>社群上把 2026 年 12 月 18 日叫做「最佳告白日」：從這天開始交往，2028 年 5 月 20 日剛好是你們的<b>第 520 天</b>，520 遇上 520。兩個日期相差 519 天，這個工具把交往那天算成第 1 天，所以正好是第 520 天。</p><p>打算 12/18 告白的人，現在就可以開始收集照片，到時候直接做成這支影片當驚喜。日期都可以改成你們自己的。</p><button class="dv-lnk" type="button" id="dv-fact-use">套用 1218 範例日期</button></div></div>
           <div class="dv-card"><h3><span class="dv-step">3</span>放照片</h3>
             <div class="dv-drop" id="dv-drop" role="button" tabindex="0" aria-label="選照片"><b>＋ 選照片</b><span>最多 60 張，會自動讀拍攝日期；電腦可以直接拖進來</span></div>
             <input type="file" id="dv-file" accept="image/*,.heic,.heif" multiple hidden>
@@ -1750,6 +1751,7 @@ DV_HOW = [("選起點日", "認識、交往、寶寶出生的那天就是第 1 �
           ("放照片", "一次選好幾十張，會自動讀拍攝日期、算出每張是第幾天，照時間排好。"),
           ("挑模板，存成影片", "夜幕或手帳日和、直式或橫式，預覽沒問題就存成 MP4，沒有浮水印。")]
 DV_FAQ = [
+    ("為什麼範例日期是 2026 年 12 月 18 日？", "社群上把 2026 年 12 月 18 日叫做「最佳告白日」：從這天開始交往，到 2028 年 5 月 20 日剛好是第 520 天，520 遇上 520。兩個日期相差 519 天，這個工具把交往那天算成第 1 天，所以算出來正好是第 520 天。起點日和終點日都可以改成你們自己的日子。"),
     ("照片會被上傳嗎？", "不會。照片的讀取、排序、算天數和做成影片，全部在你的手機或電腦的瀏覽器裡完成，不會傳到我們或任何伺服器；GA4 只記錄選了哪種模式、模板和尺寸，不會記錄日期、文字和照片。"),
     ("天數怎麼算？第 1 天是哪一天？", "起點日那天算第 1 天，所以照片的天數是「拍攝日期減起點日再加 1」。例如 2020 年 9 月 23 日認識，同一天拍的照片是第 1 天，隔天是第 2 天。"),
     ("為什麼有些照片讀不到日期？", "照片檔裡的拍攝日期（EXIF）在傳送的過程中常常被拿掉，例如 LINE、Messenger 傳來的照片，或是截圖。讀不到的照片會先用檔案日期，清單裡會標出來，點日期就能自己改。"),
