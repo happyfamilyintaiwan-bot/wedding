@@ -1688,7 +1688,7 @@ built.append(page("/wedding-dates/", "結婚吉日曆", "2027～2029 結婚好�
 
 # ── 紀念日和｜天數紀念影片（2026-12-12 Zoe；程式 assets/days-video.js、樣式 assets/days-video.css、MP4 封裝 assets/days-video/mp4-muxer.js）──
 # 企劃：knittinghiyori-specs progress/files/days-video-plan.md。先中文；分類「紀念與送禮」。之後 App「紀念日和」重用 days-video.js 的核心（DV.plan／frameAt／TPL）。
-DV_V = 3   # 改 JS／CSS 時加一
+DV_V = 4   # 改 JS／CSS 時加一
 DV_JS = f'<script src="/assets/days-video.js?v={DV_V}" defer></script>\n'
 DV_TOOL = f"""  <link rel="stylesheet" href="/assets/days-video.css?v={DV_V}">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=LXGW+WenKai+TC&display=swap">
@@ -1699,6 +1699,7 @@ DV_TOOL = f"""  <link rel="stylesheet" href="/assets/days-video.css?v={DV_V}">
           <div class="dv-pv p" id="dv-pv">
             <canvas id="dv-cv" role="img" aria-label="天數紀念影片預覽"></canvas>
             <button class="dv-play" id="dv-play" type="button" aria-label="播放預覽"><span>▶</span></button>
+            <div class="dv-pv-demo" id="dv-pv-demo"><video data-src="/assets/days-video/demo-night.mp4" poster="/assets/days-video/demo-night.jpg" muted loop playsinline preload="none" aria-label="夜幕｜累積天數範例影片"></video><span class="dv-pv-tag">範例影片・放照片就換成你們的</span></div>
           </div>
           <p class="dv-meta" id="dv-meta" aria-live="polite"></p>
           <div class="dv-acts"><button class="pill dv-save" type="button" disabled>存成影片 <span class="arr">→</span></button></div>

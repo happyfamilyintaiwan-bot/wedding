@@ -56,6 +56,10 @@
 .dv-play { position: absolute; inset: 0; display: grid; place-items: center; background: none; border: 0; cursor: pointer; }
 .dv-play span { width: 64px; height: 64px; border-radius: 50%; background: rgba(255, 255, 255, .85); display: grid; place-items: center; font-size: 22px; color: var(--wine); box-shadow: 0 8px 20px rgba(0, 0, 0, .25); transition: opacity .25s; }
 .dv-play.on span { opacity: 0; }
+.dv-pv-demo { position: absolute; inset: 0; background: #0d0c0c; }
+.dv-pv-demo[hidden] { display: none; }
+.dv-pv-demo video { width: 100%; height: 100%; display: block; object-fit: cover; }
+.dv-pv-tag { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); white-space: nowrap; font-size: 12px; padding: 4px 10px; border-radius: 99px; background: rgba(255, 255, 255, .86); color: var(--wine); }
 .dv-meta { text-align: center; font-size: 13.5px; color: var(--muted); margin: 10px 0 0; }
 .dv-acts { display: grid; gap: 10px; margin-top: 12px; }
 .dv-acts .pill { width: 100%; }
