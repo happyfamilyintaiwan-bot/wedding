@@ -1793,7 +1793,8 @@ built.append(page("/days-video/", "天數紀念影片", "天數紀念影片產�
                   "喜帖|小工具|天數紀念影片", dv_body,
                   sm_ld("/days-video/", "紀念日和｜天數紀念影片", "zh-Hant-TW", "TWD", "放進照片，自動依拍攝日期算出第幾天（或倒數 D-幾天），做成先快後慢、停在大日子的紀念影片，存成 MP4。", DV_FAQ,
                         ["依照片拍攝日期自動算第幾天", "活動倒數 D-day 影片", "先快後慢的節奏", "夜幕、手帳日和兩款模板", "直式 9:16 與橫式 16:9，存成 MP4", "沒有浮水印", "照片只在瀏覽器處理"]),
-                  extra_js=DV_JS, tool_id="wedding_days_video"))
+                  extra_js=DV_JS, tool_id="wedding_days_video",
+                  og_image="/assets/days-video/og.jpg", og_alt="天數紀念影片產生器：放進照片自動算出第幾天，做成交往週年、婚禮倒數影片，免費、沒有浮水印"))
 
 # ── 部落格文章與首頁（輔助函式在上面「部落格共用」） ──
 AUTHOR = [{"@type": "Person", "name": "Zoe"}, {"@type": "Person", "name": "Alison"}]
