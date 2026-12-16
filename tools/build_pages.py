@@ -1688,7 +1688,7 @@ built.append(page("/wedding-dates/", "結婚吉日曆", "2027～2029 結婚好�
 
 # ── 紀念日和｜天數紀念影片（2026-12-12 Zoe；程式 assets/days-video.js、樣式 assets/days-video.css、MP4 封裝 assets/days-video/mp4-muxer.js）──
 # 企劃：knittinghiyori-specs progress/files/days-video-plan.md。先中文；分類「紀念與送禮」。之後 App「紀念日和」重用 days-video.js 的核心（DV.plan／frameAt／TPL）。
-DV_V = 2   # 改 JS／CSS 時加一
+DV_V = 3   # 改 JS／CSS 時加一
 DV_JS = f'<script src="/assets/days-video.js?v={DV_V}" defer></script>\n'
 DV_TOOL = f"""  <link rel="stylesheet" href="/assets/days-video.css?v={DV_V}">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=LXGW+WenKai+TC&display=swap">
@@ -1761,6 +1761,14 @@ DV_FAQ = [
     ("最多可以放幾張照片？", "網頁版一次最多 60 張，手機才不會跑不動。照片多的話，挑每個時期最有代表性的幾張就好，影片 15 秒大約放 20～40 張最好看。"),
 ]
 dv_how = sm_block("How to", "3 步驟做好天數紀念影片", '      <div class="dv-how">' + "".join(f'<div><span class="n">{i + 1}</span><b>{b}</b><p>{p}</p></div>' for i, (b, p) in enumerate(DV_HOW)) + "</div>")
+# Demo 影片（2026-12-16 Alison）：用網頁本身的範例照片（程式畫的靜物、剪影背影，沒有真人）和 DV 核心輸出，720×1280、無聲。
+# 重新產生：本機開 /days-video/，按「用範例照片試試」，用 DV.frameAt 逐格畫成 JPG 再用 ffmpeg 轉 H.264（見 specs progress/days-video.md 2026-12-16 紀錄）。
+DV_DEMOS = [("night", "夜幕｜累積天數", "1218 交往，2028.05.20 停在第 520 天，最後揭曉婚紗照。"),
+            ("diary", "手帳日和｜活動倒數", "從 D-100 倒數到婚禮那天，D-day 揭曉。")]
+dv_demo = sm_block("Demo", "做出來長這樣", '      <div class="dv-demo">' + "".join(
+    f'<figure><video src="/assets/days-video/demo-{k}.mp4" poster="/assets/days-video/demo-{k}.jpg" muted loop playsinline autoplay preload="none" aria-label="{t}範例影片"></video>'
+    f'<figcaption><b>{t}</b>{d}</figcaption></figure>' for k, t, d in DV_DEMOS)
+    + '</div>\n      <p class="dv-demo-note">範例照片是程式畫的生活靜物和剪影，沒有任何真人照片。換成你們的照片，就會變成你們的故事。</p>')
 dv_cmp = sm_block("Web & App", "網頁版和「紀念日和」App", """      <table class="dv-cmp"><thead><tr><th></th><th>網頁版（免費）</th><th>App（準備中）</th></tr></thead><tbody>
         <tr><th>能做什麼</th><td>累積天數、活動倒數影片</td><td>同左，再加每天 3 秒記錄生活，自動串成一整年</td></tr>
         <tr><th>照片</th><td>一次最多 60 張</td><td>不限張數，直接讀相簿</td></tr>
@@ -1778,7 +1786,7 @@ dv_next = """  <section style="padding-top:0">
 """
 dv_body = hero('<a href="/blog/#tools">免費小工具</a> › 天數紀念影片', "天數紀念影片<br>從第 1 天，到今天",
                "把照片丟進來，自動算出每一張是你們的第幾天，做成先快後慢、最後停在大日子的紀念影片。交往週年、婚禮開場、婚禮倒數、寶寶成長都適用。免費、沒有浮水印、不用註冊，照片不會上傳。",
-               '<a class="pill" href="#tool">開始做 <span class="arr">→</span></a><button class="pill ghost dv-share-tool" type="button">分享給朋友</button>') + "\n" + DV_TOOL + "\n" + dv_how + "\n" + dv_cmp + "\n" + dv_next + faq_sec(DV_FAQ)
+               '<a class="pill" href="#tool">開始做 <span class="arr">→</span></a><button class="pill ghost dv-share-tool" type="button">分享給朋友</button>') + "\n" + DV_TOOL + "\n" + dv_how + "\n" + dv_demo + "\n" + dv_cmp + "\n" + dv_next + faq_sec(DV_FAQ)
 built.append(page("/days-video/", "天數紀念影片", "天數紀念影片產生器（免費）｜交往週年、婚禮開場、婚禮倒數影片，照片自動算第幾天｜編織日和",
                   "免費的天數紀念影片產生器：放進照片，自動讀拍攝日期、算出每張是你們的第幾天，做成先快後慢、最後停在大日子的影片。交往週年、婚禮開場、婚禮倒數 D-day、寶寶成長都適用，直式 IG 或橫式婚宴投影，沒有浮水印，照片不上傳。",
                   "喜帖|小工具|天數紀念影片", dv_body,
