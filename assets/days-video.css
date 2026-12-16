@@ -91,3 +91,11 @@
 
 /* hidden 一定要藏起來（上面有 display:grid／inline-flex 會蓋掉） */
 .dv-app [hidden], .dv-toast[hidden] { display: none !important; }
+
+/* Demo 影片（2026-12-16） */
+.dv-demo { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 300px)); justify-content: center; }
+.dv-demo figure { margin: 0; background: var(--cream); border: 1px solid var(--line); border-radius: 18px; padding: 12px; }
+.dv-demo video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; background: #0d0c0c; object-fit: cover; }
+.dv-demo figcaption { font-size: 14px; color: var(--muted); padding: 10px 4px 2px; }
+.dv-demo figcaption b { display: block; font-family: var(--serif); color: var(--wine); font-size: 16px; margin-bottom: 2px; }
+.dv-demo-note { text-align: center; font-size: 13.5px; color: var(--muted); margin: 14px 0 0; }
