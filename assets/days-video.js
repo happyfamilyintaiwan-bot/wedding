@@ -394,7 +394,22 @@
     return fontsReady;
   }
 
+  // 還沒放照片時，預覽框先播 demo 影片（直式才播；開頁完成後才載影片，不拖慢第一屏）
+  const demo = $("dv-pv-demo"), demoV = demo.querySelector("video");
+  const calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let pageLoaded = document.readyState === "complete";
+  function demoSync() {
+    const show = !S.photos.length && S.fmt === "p";
+    demo.hidden = !show; $("dv-play").hidden = show;
+    if (!show) { demoV.pause(); return; }
+    if (!pageLoaded || calm) return;
+    if (!demoV.src) demoV.src = demoV.dataset.src;
+    const pr = demoV.play(); if (pr && pr.catch) pr.catch(() => {});
+  }
+  window.addEventListener("load", () => { pageLoaded = true; demoSync(); });
+
   function refresh() {
+    demoSync();
     P = plan(S);
     const meta = $("dv-meta"), dis = !P || !!P.err;
     if (P.err) meta.textContent = P.err === "start" ? "先填「起點日」（第 1 天）" : P.err === "event" ? "先填活動日期" : S.photos.length ? "沒有可以放進影片的照片（日期要在起點日之後）" : "還沒有照片";

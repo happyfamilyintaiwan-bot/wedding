@@ -644,7 +644,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
       <div class="acts"><a class="pill" href="#tool">開始做 <span class="arr">→</span></a><button class="pill ghost dv-share-tool" type="button">分享給朋友</button></div>
     </div>
   </section>
-  <link rel="stylesheet" href="/assets/days-video.css?v=3">
+  <link rel="stylesheet" href="/assets/days-video.css?v=4">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=LXGW+WenKai+TC&display=swap">
   <section class="dv-sec" id="tool">
     <div class="wrap">
@@ -653,6 +653,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
           <div class="dv-pv p" id="dv-pv">
             <canvas id="dv-cv" role="img" aria-label="天數紀念影片預覽"></canvas>
             <button class="dv-play" id="dv-play" type="button" aria-label="播放預覽"><span>▶</span></button>
+            <div class="dv-pv-demo" id="dv-pv-demo"><video data-src="/assets/days-video/demo-night.mp4" poster="/assets/days-video/demo-night.jpg" muted loop playsinline preload="none" aria-label="夜幕｜累積天數範例影片"></video><span class="dv-pv-tag">範例影片・放照片就換成你們的</span></div>
           </div>
           <p class="dv-meta" id="dv-meta" aria-live="polite"></p>
           <div class="dv-acts"><button class="pill dv-save" type="button" disabled>存成影片 <span class="arr">→</span></button></div>
@@ -786,7 +787,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
   fit(); addEventListener("resize", fit);
 })();
 </script>
-<script src="/assets/days-video.js?v=3" defer></script>
+<script src="/assets/days-video.js?v=4" defer></script>
 <script>
 /* 點擊追蹤：有 data-cta 的連結與按鈕送 cta_click；追蹤壞掉不影響頁面 */
 (function(){
