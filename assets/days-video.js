@@ -408,8 +408,48 @@
   }
   window.addEventListener("load", () => { pageLoaded = true; demoSync(); });
 
+  /* 交往天數計算機（2026-12-16 Alison）：起點日 → 今天第幾天、前後的紀念日。只在畫面上算，不送 GA。 */
+  const MS_N = [100, 200, 300, 500, 520, 1000, 1314, 1500, 2000, 2500, 3000, 5000];
+  const ZH_N = ["", "一", "兩", "三", "四", "五", "六", "七", "八", "九", "十"];
+  function milestones(s) {
+    const out = MS_N.map((n) => ({ label: `第 ${n} 天`, d: new Date(s.getTime() + (n - 1) * DAY), n }));
+    for (let y = 1; y <= 30; y++) {
+      const d = new Date(s.getFullYear() + y, s.getMonth(), s.getDate());
+      if (d.getMonth() !== s.getMonth()) d.setDate(0);   // 2/29 → 2/28
+      out.push({ label: y <= 10 ? `${ZH_N[y]}週年` : `${y} 週年`, d, n: diff(s, d) + 1 });
+    }
+    return out.sort((a, b) => a.d - b.d);
+  }
+  let calcKey = "";
+  function calc() {
+    const box = $("dv-calc"); if (!box) return;
+    const s = parse(S.start), key = `${S.start}|${today}|${S.ex}`;
+    if (key === calcKey) return; calcKey = key;
+    if (!s || S.ex) { box.innerHTML = `<p class="dv-calc-empty"><b>交往天數計算</b>：把上面的「起點日」改成你們交往那天，這裡會馬上算出今天是第幾天，和 100、520、1000 天、每個週年是哪一天。</p>`; return; }
+    const t = parse(today), n = diff(s, t) + 1, all = milestones(s);
+    const past = all.filter((m) => m.d < t), next = all.filter((m) => m.d >= t);
+    const show = [...past.slice(-2), ...next.slice(0, 4)];
+    const head = n >= 1 ? `今天是第 <b>${n.toLocaleString()}</b> 天` : `還有 <b>${(1 - n).toLocaleString()}</b> 天才到第 1 天`;
+    const rows = show.map((m) => {
+      const left = diff(t, m.d), isNext = next[0] === m;
+      const tail = left === 0 ? "就是今天" : left > 0 ? `還有 ${left.toLocaleString()} 天` : "已經過了";
+      return `<li class="${left < 0 ? "past" : ""}${isNext ? " next" : ""}"><span>${m.label}</span><time datetime="${ymd(m.d)}">${dotDate(m.d)} ${"日一二三四五六"[m.d.getDay()]}</time><small>${tail}</small>${left >= 0 ? `<button type="button" class="dv-lnk" data-end="${ymd(m.d)}">設成終點日</button>` : ""}</li>`;
+    }).join("");
+    box.innerHTML = `<p class="dv-calc-head">${head}</p><ul class="dv-calc-list">${rows}</ul>`
+      + `<p class="dv-calc-foot">交往那天算第 1 天。<button type="button" class="dv-lnk" id="dv-calc-go">放照片，把這些天做成影片 ↓</button></p>`;
+  }
+  document.querySelectorAll(".dv-calc-jump").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault(); if (S.mode !== "acc") { const c = document.querySelector('#dv-mode [data-v="acc"]'); c && c.click(); }
+    const el = $("dv-start"); el.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => el.focus({ preventScroll: true }), 400);
+  }));
+  $("dv-calc") && $("dv-calc").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.end) { S.end = b.dataset.end; S.ex = false; $("dv-end").value = S.end; save(); renderList(); refresh(); toast(`終點日改成 ${dotDate(parse(S.end))}`); }
+    else if (b.id === "dv-calc-go") $("dv-drop").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
   function refresh() {
-    demoSync();
+    demoSync(); calc();
     P = plan(S);
     const meta = $("dv-meta"), dis = !P || !!P.err;
     if (P.err) meta.textContent = P.err === "start" ? "先填「起點日」（第 1 天）" : P.err === "event" ? "先填活動日期" : S.photos.length ? "沒有可以放進影片的照片（日期要在起點日之後）" : "還沒有照片";

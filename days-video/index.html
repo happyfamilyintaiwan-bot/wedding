@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>天數紀念影片產生器（免費）｜交往週年、婚禮開場、婚禮倒數影片，照片自動算第幾天｜編織日和</title>
-<meta name="description" content="免費的天數紀念影片產生器：放進照片，自動讀拍攝日期、算出每張是你們的第幾天，做成先快後慢、最後停在大日子的影片。交往週年、婚禮開場、婚禮倒數 D-day、寶寶成長都適用，直式 IG 或橫式婚宴投影，沒有浮水印，照片不上傳。">
+<title>天數紀念影片產生器＆交往天數計算（免費）｜照片自動算第幾天，做成交往週年、婚禮倒數影片｜編織日和</title>
+<meta name="description" content="免費的天數紀念影片產生器：放進照片，自動讀拍攝日期、算出每張是你們的第幾天，做成先快後慢、最後停在大日子的影片。交往週年、婚禮開場、婚禮倒數 D-day、寶寶成長都適用，直式 IG 或橫式婚宴投影，沒有浮水印，照片不上傳。也能當交往天數計算機：選交往那天，馬上知道今天第幾天、100、520、1000 天是哪一天。">
 <link rel="canonical" href="https://wedding.knittinghiyori.com/days-video/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="編織日和">
-<meta property="og:title" content="天數紀念影片產生器（免費）｜交往週年、婚禮開場、婚禮倒數影片，照片自動算第幾天">
-<meta property="og:description" content="免費的天數紀念影片產生器：放進照片，自動讀拍攝日期、算出每張是你們的第幾天，做成先快後慢、最後停在大日子的影片。交往週年、婚禮開場、婚禮倒數 D-day、寶寶成長都適用，直式 IG 或橫式婚宴投影，沒有浮水印，照片不上傳。">
+<meta property="og:title" content="天數紀念影片產生器＆交往天數計算（免費）｜照片自動算第幾天，做成交往週年、婚禮倒數影片">
+<meta property="og:description" content="免費的天數紀念影片產生器：放進照片，自動讀拍攝日期、算出每張是你們的第幾天，做成先快後慢、最後停在大日子的影片。交往週年、婚禮開場、婚禮倒數 D-day、寶寶成長都適用，直式 IG 或橫式婚宴投影，沒有浮水印，照片不上傳。也能當交往天數計算機：選交往那天，馬上知道今天第幾天、100、520、1000 天是哪一天。">
 <meta property="og:url" content="https://wedding.knittinghiyori.com/days-video/">
 <meta property="og:image" content="https://wedding.knittinghiyori.com/assets/days-video/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -582,6 +582,14 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
     },
     {
      "@type": "Question",
+     "name": "交往 100 天、520 天、1000 天是哪一天？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "在工具第 2 步的「起點日」選你們交往那天，下面會馬上算出今天是第幾天，並列出 100 天、200 天、520 天、1000 天和每個週年是哪一天、還有幾天。交往那天算第 1 天，所以第 100 天是交往日再加 99 天。想把那天做成影片，按「把終點日設成這天」再放照片就好。"
+     }
+    },
+    {
+     "@type": "Question",
      "name": "為什麼有些照片讀不到日期？",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -642,10 +650,10 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
       <p class="crumb"><a href="/">似顏繪喜帖</a> › <a href="/blog/#tools">免費小工具</a> › 天數紀念影片</p>
       <h1>天數紀念影片<br>從第 1 天，到今天</h1>
       <p class="lead">把照片丟進來，自動算出每一張是你們的第幾天，做成先快後慢、最後停在大日子的紀念影片。交往週年、婚禮開場、婚禮倒數、寶寶成長都適用。免費、沒有浮水印、不用註冊，照片不會上傳。</p>
-      <div class="acts"><a class="pill" href="#tool">開始做 <span class="arr">→</span></a><button class="pill ghost dv-share-tool" type="button">分享給朋友</button></div>
+      <div class="acts"><a class="pill" href="#tool">開始做 <span class="arr">→</span></a><button class="pill ghost dv-share-tool" type="button">分享給朋友</button><a class="dv-calc-jump" href="#dv-calc">只想算交往第幾天？選日期馬上算 ↓</a></div>
     </div>
   </section>
-  <link rel="stylesheet" href="/assets/days-video.css?v=4">
+  <link rel="stylesheet" href="/assets/days-video.css?v=5">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=LXGW+WenKai+TC&display=swap">
   <section class="dv-sec" id="tool">
     <div class="wrap">
@@ -678,6 +686,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
               <label class="dv-field">起點日（第 1 天）<input class="dv-in" type="date" id="dv-start"></label>
               <label class="dv-field">終點日（大日子）<input class="dv-in" type="date" id="dv-end"></label>
             </div>
+            <div class="dv-calc only-acc" id="dv-calc" aria-live="polite"></div>
             <div class="dv-row only-cd">
               <label class="dv-field">活動日期（D-day）<input class="dv-in" type="date" id="dv-evdate"></label>
               <label class="dv-field">從哪天開始倒數<input class="dv-in" type="date" id="dv-from"></label>
@@ -738,7 +747,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
   <section id="faq">
     <div class="wrap">
       <div class="chapter"><span class="no">✦</span><div><span class="kicker">FAQ</span><h2>常見問題</h2></div></div>
-      <div class="faq"><details><summary>為什麼範例日期是 2026 年 12 月 18 日？</summary><p>社群上把 2026 年 12 月 18 日叫做「最佳告白日」：從這天開始交往，到 2028 年 5 月 20 日剛好是第 520 天，520 遇上 520。兩個日期相差 519 天，這個工具把交往那天算成第 1 天，所以算出來正好是第 520 天。起點日和終點日都可以改成你們自己的日子。</p></details><details><summary>照片會被上傳嗎？</summary><p>不會。照片的讀取、排序、算天數和做成影片，全部在你的手機或電腦的瀏覽器裡完成，不會傳到我們或任何伺服器；GA4 只記錄選了哪種模式、模板和尺寸，不會記錄日期、文字和照片。</p></details><details><summary>天數怎麼算？第 1 天是哪一天？</summary><p>起點日那天算第 1 天，所以照片的天數是「拍攝日期減起點日再加 1」。例如 2020 年 9 月 23 日認識，同一天拍的照片是第 1 天，隔天是第 2 天。</p></details><details><summary>為什麼有些照片讀不到日期？</summary><p>照片檔裡的拍攝日期（EXIF）在傳送的過程中常常被拿掉，例如 LINE、Messenger 傳來的照片，或是截圖。讀不到的照片會先用檔案日期，清單裡會標出來，點日期就能自己改。</p></details><details><summary>iPhone 的照片可以用嗎？</summary><p>可以。用 iPhone 的 Safari 選照片就好，HEIC 格式也讀得到。用電腦的 Chrome 讀 HEIC 照片會失敗，請先轉成 JPG，或改用 Safari。</p></details><details><summary>影片有浮水印嗎？可以拿去婚宴播嗎？</summary><p>沒有浮水印，可以直接發 IG、Threads，或在婚宴開場播放。婚宴投影幕通常是橫的，尺寸選「橫式 16:9」；手機分享選「直式 9:16」。</p></details><details><summary>影片可以加音樂嗎？</summary><p>網頁版做出來的影片沒有聲音，因為流行歌有版權，我們不能幫你放。存好以後，用 IG、Threads 或剪映加上你們喜歡的歌就可以。</p></details><details><summary>最多可以放幾張照片？</summary><p>網頁版一次最多 60 張，手機才不會跑不動。照片多的話，挑每個時期最有代表性的幾張就好，影片 15 秒大約放 20～40 張最好看。</p></details></div>
+      <div class="faq"><details><summary>為什麼範例日期是 2026 年 12 月 18 日？</summary><p>社群上把 2026 年 12 月 18 日叫做「最佳告白日」：從這天開始交往，到 2028 年 5 月 20 日剛好是第 520 天，520 遇上 520。兩個日期相差 519 天，這個工具把交往那天算成第 1 天，所以算出來正好是第 520 天。起點日和終點日都可以改成你們自己的日子。</p></details><details><summary>照片會被上傳嗎？</summary><p>不會。照片的讀取、排序、算天數和做成影片，全部在你的手機或電腦的瀏覽器裡完成，不會傳到我們或任何伺服器；GA4 只記錄選了哪種模式、模板和尺寸，不會記錄日期、文字和照片。</p></details><details><summary>天數怎麼算？第 1 天是哪一天？</summary><p>起點日那天算第 1 天，所以照片的天數是「拍攝日期減起點日再加 1」。例如 2020 年 9 月 23 日認識，同一天拍的照片是第 1 天，隔天是第 2 天。</p></details><details><summary>交往 100 天、520 天、1000 天是哪一天？</summary><p>在工具第 2 步的「起點日」選你們交往那天，下面會馬上算出今天是第幾天，並列出 100 天、200 天、520 天、1000 天和每個週年是哪一天、還有幾天。交往那天算第 1 天，所以第 100 天是交往日再加 99 天。想把那天做成影片，按「把終點日設成這天」再放照片就好。</p></details><details><summary>為什麼有些照片讀不到日期？</summary><p>照片檔裡的拍攝日期（EXIF）在傳送的過程中常常被拿掉，例如 LINE、Messenger 傳來的照片，或是截圖。讀不到的照片會先用檔案日期，清單裡會標出來，點日期就能自己改。</p></details><details><summary>iPhone 的照片可以用嗎？</summary><p>可以。用 iPhone 的 Safari 選照片就好，HEIC 格式也讀得到。用電腦的 Chrome 讀 HEIC 照片會失敗，請先轉成 JPG，或改用 Safari。</p></details><details><summary>影片有浮水印嗎？可以拿去婚宴播嗎？</summary><p>沒有浮水印，可以直接發 IG、Threads，或在婚宴開場播放。婚宴投影幕通常是橫的，尺寸選「橫式 16:9」；手機分享選「直式 9:16」。</p></details><details><summary>影片可以加音樂嗎？</summary><p>網頁版做出來的影片沒有聲音，因為流行歌有版權，我們不能幫你放。存好以後，用 IG、Threads 或剪映加上你們喜歡的歌就可以。</p></details><details><summary>最多可以放幾張照片？</summary><p>網頁版一次最多 60 張，手機才不會跑不動。照片多的話，挑每個時期最有代表性的幾張就好，影片 15 秒大約放 20～40 張最好看。</p></details></div>
     </div>
   </section>
 </main>
@@ -788,7 +797,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
   fit(); addEventListener("resize", fit);
 })();
 </script>
-<script src="/assets/days-video.js?v=4" defer></script>
+<script src="/assets/days-video.js?v=5" defer></script>
 <script>
 /* 點擊追蹤：有 data-cta 的連結與按鈕送 cta_click；追蹤壞掉不影響頁面 */
 (function(){

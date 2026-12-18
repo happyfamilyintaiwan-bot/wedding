@@ -103,3 +103,21 @@
 .dv-demo figcaption { font-size: 14px; color: var(--muted); padding: 10px 4px 2px; }
 .dv-demo figcaption b { display: block; font-family: var(--serif); color: var(--wine); font-size: 16px; margin-bottom: 2px; }
 .dv-demo-note { text-align: center; font-size: 13.5px; color: var(--muted); margin: 14px 0 0; }
+
+/* 交往天數計算機（2026-12-16 Alison） */
+.dv-calc { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; scroll-margin-top: 90px; }
+.dv-calc-empty { margin: 0; color: var(--muted); font-size: 14px; }
+.dv-calc-head { margin: 0 0 8px; font-family: var(--serif); color: var(--wine); font-size: 17px; }
+.dv-calc-head b { font-size: 26px; padding: 0 2px; }
+.dv-calc-empty b { color: var(--wine); }
+.dv-calc-list { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.dv-calc-list li { display: grid; grid-template-columns: 5.6em 1fr auto; gap: 2px 10px; align-items: baseline; padding: 7px 0; border-top: 1px dashed var(--line); }
+.dv-calc-list li span { color: var(--wine); font-weight: 700; }
+.dv-calc-list li time { color: var(--ink); font-variant-numeric: tabular-nums; }
+.dv-calc-list li small { color: var(--muted); font-size: 13px; text-align: right; }
+.dv-calc-list li .dv-lnk { grid-column: 2 / 4; justify-self: start; font-size: 13px; padding: 0; }
+.dv-calc-list li.past { opacity: .55; }
+.dv-calc-list li.next { background: #fbeef0; border-radius: 10px; border-top-color: transparent; padding: 7px 8px; margin: 0 -8px; }
+.dv-calc-foot { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.dv-calc-foot .dv-lnk { font-size: 14px; margin-left: 4px; }
+.dv-calc-jump { display: block; width: 100%; margin-top: 4px; font-size: 14px; color: var(--wine); text-decoration: underline; text-underline-offset: 3px; }

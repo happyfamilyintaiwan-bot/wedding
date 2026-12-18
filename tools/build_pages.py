@@ -1688,7 +1688,7 @@ built.append(page("/wedding-dates/", "結婚吉日曆", "2027～2029 結婚好�
 
 # ── 紀念日和｜天數紀念影片（2026-12-12 Zoe；程式 assets/days-video.js、樣式 assets/days-video.css、MP4 封裝 assets/days-video/mp4-muxer.js）──
 # 企劃：knittinghiyori-specs progress/files/days-video-plan.md。先中文；分類「紀念與送禮」。之後 App「紀念日和」重用 days-video.js 的核心（DV.plan／frameAt／TPL）。
-DV_V = 4   # 改 JS／CSS 時加一
+DV_V = 5   # 改 JS／CSS 時加一
 DV_JS = f'<script src="/assets/days-video.js?v={DV_V}" defer></script>\n'
 DV_TOOL = f"""  <link rel="stylesheet" href="/assets/days-video.css?v={DV_V}">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=LXGW+WenKai+TC&display=swap">
@@ -1723,6 +1723,7 @@ DV_TOOL = f"""  <link rel="stylesheet" href="/assets/days-video.css?v={DV_V}">
               <label class="dv-field">起點日（第 1 天）<input class="dv-in" type="date" id="dv-start"></label>
               <label class="dv-field">終點日（大日子）<input class="dv-in" type="date" id="dv-end"></label>
             </div>
+            <div class="dv-calc only-acc" id="dv-calc" aria-live="polite"></div>
             <div class="dv-row only-cd">
               <label class="dv-field">活動日期（D-day）<input class="dv-in" type="date" id="dv-evdate"></label>
               <label class="dv-field">從哪天開始倒數<input class="dv-in" type="date" id="dv-from"></label>
@@ -1755,6 +1756,7 @@ DV_FAQ = [
     ("為什麼範例日期是 2026 年 12 月 18 日？", "社群上把 2026 年 12 月 18 日叫做「最佳告白日」：從這天開始交往，到 2028 年 5 月 20 日剛好是第 520 天，520 遇上 520。兩個日期相差 519 天，這個工具把交往那天算成第 1 天，所以算出來正好是第 520 天。起點日和終點日都可以改成你們自己的日子。"),
     ("照片會被上傳嗎？", "不會。照片的讀取、排序、算天數和做成影片，全部在你的手機或電腦的瀏覽器裡完成，不會傳到我們或任何伺服器；GA4 只記錄選了哪種模式、模板和尺寸，不會記錄日期、文字和照片。"),
     ("天數怎麼算？第 1 天是哪一天？", "起點日那天算第 1 天，所以照片的天數是「拍攝日期減起點日再加 1」。例如 2020 年 9 月 23 日認識，同一天拍的照片是第 1 天，隔天是第 2 天。"),
+    ("交往 100 天、520 天、1000 天是哪一天？", "在工具第 2 步的「起點日」選你們交往那天，下面會馬上算出今天是第幾天，並列出 100 天、200 天、520 天、1000 天和每個週年是哪一天、還有幾天。交往那天算第 1 天，所以第 100 天是交往日再加 99 天。想把那天做成影片，按「把終點日設成這天」再放照片就好。"),
     ("為什麼有些照片讀不到日期？", "照片檔裡的拍攝日期（EXIF）在傳送的過程中常常被拿掉，例如 LINE、Messenger 傳來的照片，或是截圖。讀不到的照片會先用檔案日期，清單裡會標出來，點日期就能自己改。"),
     ("iPhone 的照片可以用嗎？", "可以。用 iPhone 的 Safari 選照片就好，HEIC 格式也讀得到。用電腦的 Chrome 讀 HEIC 照片會失敗，請先轉成 JPG，或改用 Safari。"),
     ("影片有浮水印嗎？可以拿去婚宴播嗎？", "沒有浮水印，可以直接發 IG、Threads，或在婚宴開場播放。婚宴投影幕通常是橫的，尺寸選「橫式 16:9」；手機分享選「直式 9:16」。"),
@@ -1787,9 +1789,10 @@ dv_next = """  <section style="padding-top:0">
 """
 dv_body = hero('<a href="/blog/#tools">免費小工具</a> › 天數紀念影片', "天數紀念影片<br>從第 1 天，到今天",
                "把照片丟進來，自動算出每一張是你們的第幾天，做成先快後慢、最後停在大日子的紀念影片。交往週年、婚禮開場、婚禮倒數、寶寶成長都適用。免費、沒有浮水印、不用註冊，照片不會上傳。",
-               '<a class="pill" href="#tool">開始做 <span class="arr">→</span></a><button class="pill ghost dv-share-tool" type="button">分享給朋友</button>') + "\n" + DV_TOOL + "\n" + dv_how + "\n" + dv_demo + "\n" + dv_cmp + "\n" + dv_next + faq_sec(DV_FAQ)
-built.append(page("/days-video/", "天數紀念影片", "天數紀念影片產生器（免費）｜交往週年、婚禮開場、婚禮倒數影片，照片自動算第幾天｜編織日和",
-                  "免費的天數紀念影片產生器：放進照片，自動讀拍攝日期、算出每張是你們的第幾天，做成先快後慢、最後停在大日子的影片。交往週年、婚禮開場、婚禮倒數 D-day、寶寶成長都適用，直式 IG 或橫式婚宴投影，沒有浮水印，照片不上傳。",
+               '<a class="pill" href="#tool">開始做 <span class="arr">→</span></a><button class="pill ghost dv-share-tool" type="button">分享給朋友</button>'
+               '<a class="dv-calc-jump" href="#dv-calc">只想算交往第幾天？選日期馬上算 ↓</a>') + "\n" + DV_TOOL + "\n" + dv_how + "\n" + dv_demo + "\n" + dv_cmp + "\n" + dv_next + faq_sec(DV_FAQ)
+built.append(page("/days-video/", "天數紀念影片", "天數紀念影片產生器＆交往天數計算（免費）｜照片自動算第幾天，做成交往週年、婚禮倒數影片｜編織日和",
+                  "免費的天數紀念影片產生器：放進照片，自動讀拍攝日期、算出每張是你們的第幾天，做成先快後慢、最後停在大日子的影片。交往週年、婚禮開場、婚禮倒數 D-day、寶寶成長都適用，直式 IG 或橫式婚宴投影，沒有浮水印，照片不上傳。也能當交往天數計算機：選交往那天，馬上知道今天第幾天、100、520、1000 天是哪一天。",
                   "喜帖|小工具|天數紀念影片", dv_body,
                   sm_ld("/days-video/", "紀念日和｜天數紀念影片", "zh-Hant-TW", "TWD", "放進照片，自動依拍攝日期算出第幾天（或倒數 D-幾天），做成先快後慢、停在大日子的紀念影片，存成 MP4。", DV_FAQ,
                         ["依照片拍攝日期自動算第幾天", "活動倒數 D-day 影片", "先快後慢的節奏", "夜幕、手帳日和兩款模板", "直式 9:16 與橫式 16:9，存成 MP4", "沒有浮水印", "照片只在瀏覽器處理"]),
