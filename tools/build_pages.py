@@ -330,6 +330,7 @@ def page(url, name, title, desc, ga_title, body, ld=(), robots="index, follow, m
 {styles}
 {PAGE_CSS}
 <!-- wedding 子網域：不放 Travelpayouts、不放 Google 廣告（core §1） -->
+<script>(function(c,l,a,r,i,t,y){{if(!/(^|\\.)knittinghiyori\\.com$/.test(location.hostname)||location.pathname.indexOf("/seating/")>-1)return;c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}})(window,document,"clarity","script","zwkk7wkdvq");</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQZHTYTRMQ"></script>
 <script>
 window.dataLayer=window.dataLayer||[];
@@ -1088,6 +1089,7 @@ def page_intl(lg, url, title, desc, ga_title, body, ld, crumbs, extra_js, tool_i
 {PAGE_CSS}
 {t['css']}
 <!-- wedding 子網域：不放 Travelpayouts、不放 Google 廣告（core §1） -->
+<script>(function(c,l,a,r,i,t,y){{if(!/(^|\\.)knittinghiyori\\.com$/.test(location.hostname)||location.pathname.indexOf("/seating/")>-1)return;c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}})(window,document,"clarity","script","zwkk7wkdvq");</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQZHTYTRMQ"></script>
 <script>
 window.dataLayer=window.dataLayer||[];

@@ -186,6 +186,7 @@ def build(lang):
 <link href="https://fonts.googleapis.com/css2?{t['fonts']}&display=swap" rel="stylesheet">
 {STYLE}{folio.CSS}{EXTRA_CSS.replace('SERIF', t['serif']).replace('SANS', t['sans'])}
 <!-- wedding 子網域：不放 Travelpayouts、不放 Google 廣告（core §1） -->
+<script>(function(c,l,a,r,i,t,y){{if(!/(^|\\.)knittinghiyori\\.com$/.test(location.hostname)||location.pathname.indexOf("/seating/")>-1)return;c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}})(window,document,"clarity","script","zwkk7wkdvq");</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQZHTYTRMQ"></script>
 <script>
 window.dataLayer=window.dataLayer||[];
