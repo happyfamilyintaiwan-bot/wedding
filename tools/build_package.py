@@ -95,7 +95,7 @@ T = {
     end_h="Let’s draw <span>your day.</span>", end_p=f"聯絡人與插畫：Zoe @KnittingHiyori<br>只用 Email 聯絡：{MAIL}", end_cta="詢問專案",
     other=("只需要其中一項？", "看單點價目表", "/"),
     mail_subject="【回台結婚專案詢問】", mail_body="你好，我想詢問回台結婚專案。\n\n稱呼：\n目前居住的國家：\n婚禮日期：\n婚禮城市／會場：\n喜帖語言（中英，或加其他語言）：\n想用的付款方式（台幣轉帳／Wise 美金）：\n其他想說的：\n",
-    legal="本站使用 Cookie 進行流量分析（Google Analytics）。", privacy="隱私權政策", close="關閉",
+    legal="本站使用 Cookie 進行流量分析（Google Analytics、Microsoft Clarity）。", privacy="隱私權政策", close="關閉",
 ),
 "en": dict(
     html="en", page_lang="en", og_locale="en_US", brand="Knitting Hiyori", site=" · Illustrated Wedding",
@@ -144,7 +144,7 @@ T = {
     end_h="Let's draw <span>your day.</span>", end_p=f"Illustrations and contact: Zoe @KnittingHiyori<br>Email only: {MAIL}", end_cta="Ask about the package",
     other=("Only need one item?", "See single-item prices", "/en/"),
     mail_subject="[Taiwan wedding package]", mail_body="Hello, I'd like to ask about the Taiwan wedding package.\n\nName:\nCountry we live in:\nWedding date:\nCity / venue in Taiwan:\nInvitation languages (Chinese + English, or others):\nPreferred payment (Wise USD / Taiwan bank transfer):\nAnything else:\n",
-    legal="This site uses cookies for analytics (Google Analytics).", privacy="Privacy", close="Close",
+    legal="This site uses cookies for analytics (Google Analytics, Microsoft Clarity).", privacy="Privacy", close="Close",
 ),
 }
 

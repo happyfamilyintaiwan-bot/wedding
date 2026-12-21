@@ -77,7 +77,7 @@ S["en"] = dict(
         ("Will you share our design?", "Finished designs may appear on our website or social media as portfolio work. We never publish your personal details or the photos you send us."),
     ],
     end_h="Let’s draw <span>your day.</span>", end_p="Illustrations & contact: Zoe @KnittingHiyori<br>Email only: {mail}", end_cta="Start your quote",
-    legal="This site uses cookies for analytics (Google Analytics).", privacy="Privacy",
+    legal="This site uses cookies for analytics (Google Analytics, Microsoft Clarity).", privacy="Privacy",
     lang_label="Language",
 )
 
@@ -150,7 +150,7 @@ S["ja"] = dict(
         ("作品を公開しますか？", "完成したデザインは作品としてサイトやSNSに掲載することがあります。個人情報やお送りいただいた写真は公開しません。"),
     ],
     end_h="Let’s draw <span>your day.</span>", end_p="似顔絵・お問い合わせ：Zoe @KnittingHiyori<br>メールのみ：{mail}", end_cta="見積もりを始める",
-    legal="当サイトはアクセス解析（Google Analytics）のためにCookieを使用しています。", privacy="プライバシーポリシー",
+    legal="当サイトはアクセス解析（Google Analytics、Microsoft Clarity）のためにCookieを使用しています。", privacy="プライバシーポリシー",
     lang_label="言語",
 )
 
@@ -224,6 +224,6 @@ S["es"] = dict(
         ("¿Compartirán nuestro diseño?", "Los diseños terminados pueden aparecer en nuestro sitio o redes como portafolio. Nunca publicamos sus datos personales ni las fotos que nos envían."),
     ],
     end_h="Let’s draw <span>your day.</span>", end_p="Ilustración y contacto: Zoe @KnittingHiyori<br>Solo por correo: {mail}", end_cta="Empezar cotización",
-    legal="Este sitio usa cookies para analítica (Google Analytics).", privacy="Privacidad",
+    legal="Este sitio usa cookies para analítica (Google Analytics, Microsoft Clarity).", privacy="Privacidad",
     lang_label="Idioma",
 )
