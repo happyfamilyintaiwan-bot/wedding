@@ -176,7 +176,7 @@ def build(lang):
     steps = "\n".join(f'        <li class="rv" style="--i:{i}"><b>{a}</b><span>{b}</span></li>' for i, (a, b) in enumerate(t["steps"]))
     faq = "\n".join(f"        <details><summary>{q}</summary><p>{a}</p></details>" for q, a in t["faq"])
     robots = "index, follow, max-image-preview:large" if LIVE else "noindex, nofollow"
-    title_ga = "喜帖|回台結婚專案|似顏繪書約雙語喜帖全包"
+    title_ga = "wedding|喜帖|回台結婚專案|似顏繪書約雙語喜帖全包"
     html = f"""<!doctype html>
 <html lang="{t['html']}">
 <head>

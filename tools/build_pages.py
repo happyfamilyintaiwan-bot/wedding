@@ -528,7 +528,7 @@ cert_ld = [{"@type": "Service", "name": "似顏繪結婚書約客製", "serviceT
                        offer("方案 3：書約設計＋印刷 3 張", 2380, "台灣印製，郵局掛號寄台灣地址"), offer("方案 4：設計＋印刷 3 張＋PDF", 2880, "組合價")]}, faq_ld(cert_qa)]
 built.append(page("/marriage-certificate/", "結婚書約", "似顏繪結婚書約客製｜同婚版・一般版 4 種方案 NT$1,000 起｜編織日和",
                   "似顏繪結婚書約 4 種方案：設計 NT$1,000、加 PDF NT$1,600、印刷 3 張 NT$2,380、組合價 NT$2,880（另需雙人似顏繪 NT$1,800）。同婚版、一般版用對應的法條文字，8 款書約模板，郵局掛號寄台灣。",
-                  "喜帖|結婚書約|似顏繪結婚書約客製", cert_body, cert_ld))
+                  "wedding|喜帖|結婚書約|似顏繪結婚書約客製", cert_body, cert_ld))
 
 # ── 似顏繪 ──
 cari_qa = faqs("要準備什麼照片？", "可以修改幾次？", "製作要多久？可以趕急件嗎？", "你們會公開我們的作品嗎？", "似顏繪喜帖包含哪些東西？價格怎麼算？")
@@ -540,7 +540,7 @@ cari_ld = [{"@type": "Service", "name": "新人似顏繪客製", "serviceType": 
             "offers": [offer("雙人全身彩色似顏繪", 1800, "免費修改 2 次"), offer("加畫寵物或小孩（每位）", 800, "毛小孩、小朋友一起入鏡")]}, faq_ld(cari_qa)]
 built.append(page("/caricature/", "似顏繪", "新人似顏繪客製｜雙人全身彩色 NT$1,800、可加畫寵物｜編織日和",
                   "新人似顏繪：照婚紗照畫雙人全身彩色似顏繪 NT$1,800，免費修改 2 次，加畫寵物或小孩每位 NT$800。西式婚紗、和服、中式禮服都能畫，可延伸做結婚書約與電子喜帖。",
-                  "喜帖|似顏繪|新人似顏繪客製", cari_body, cari_ld, extra_js=""))
+                  "wedding|喜帖|似顏繪|新人似顏繪客製", cari_body, cari_ld, extra_js=""))
 
 # 電子喜帖：直接打開範例
 SAMPLES = """  <section style="padding-top:0">
@@ -642,7 +642,7 @@ web_ld = [{"@type": "Service", "name": "似顏繪網頁電子喜帖", "serviceTy
            "offers": [offer("網頁電子喜帖（3 種風格同價）", 3800, "交付起 3 個月上線與維護"), offer("網頁電子喜帖婚紗照版（不畫似顏繪）", 3800, "放新人的婚紗照，交付起 3 個月上線與維護"), offer("延長上線（每月）", 600, "交付 3 個月後每延長 1 個月")]}, faq_ld(web_qa)]
 built.append(page("/web-invitation/", "電子喜帖", "網頁電子喜帖客製｜似顏繪＋出席回覆、地圖、倒數 3 種風格 NT$3,800｜編織日和",
                   "似顏繪網頁電子喜帖：開場動畫、婚禮倒數、流程、Dress code、地圖、加入行事曆、出席回覆。書約手繪風、日系清新、雪景 3 種風格同價 NT$3,800，網址不公開、不被搜尋引擎收錄。",
-                  "喜帖|電子喜帖|似顏繪網頁電子喜帖", web_body, web_ld))
+                  "wedding|喜帖|電子喜帖|似顏繪網頁電子喜帖", web_body, web_ld))
 
 # ── 紙本喜帖（2026-11-21 新增，價格與規格由 Alison 提供） ──
 ENV = ["橘", "紅", "酒紅", "奶茶", "咖啡", "深咖啡", "駝色", "米白", "淺卡其", "淺綠", "橄欖綠", "墨綠", "淺灰", "灰", "深藍", "乾燥玫瑰", "淺粉", "灰紫", "淺灰白", "白", "白（無字）"]
@@ -721,7 +721,7 @@ paper_ld = [{"@type": "Service", "name": "似顏繪紙本喜帖", "serviceType":
              "offers": [offer("紙本喜帖 兩頁設計", 2500, "可沿用作品集設計或討論新設計"), offer("紙本喜帖 印刷（每份）", 105, "同款式 30 份起印，含信封與信封貼紙，只寄台灣")]}, faq_ld(paper_qa)]
 built.append(page("/paper-invitation/", "紙本喜帖", "似顏繪紙本喜帖客製｜兩頁設計 NT$2,500、每份 NT$105 起印｜編織日和",
                   "似顏繪紙本喜帖：兩頁設計 NT$2,500，印刷每份 NT$105、30 份起印，含 148×105mm 300 磅雪銅喜帖、燙金 Save the Date 信封（21 色）與玫瑰蠟封貼紙。只寄台灣，建議 4～5 週前訂製。",
-                  "喜帖|紙本喜帖|似顏繪紙本喜帖", paper_body, paper_ld))
+                  "wedding|喜帖|紙本喜帖|似顏繪紙本喜帖", paper_body, paper_ld))
 
 # ── 關於我們（文字依 Alison 2026-11-21 提供） ──
 about_body = hero("關於我們", "關於我們",
@@ -745,7 +745,7 @@ about_body = hero("關於我們", "關於我們",
   </section>"""
 built.append(page("/about/", "關於我們", "關於我們｜同婚伴侶經營的似顏繪喜帖・編織日和",
                   "編織日和的似顏繪喜帖由同婚伴侶經營：相信好的設計帶來美感與力量，與各地數位遊牧的設計師朋友合作，打造似顏繪、結婚書約與電子喜帖。",
-                  "喜帖|關於我們|同婚伴侶經營的似顏繪喜帖", about_body))
+                  "wedding|喜帖|關於我們|同婚伴侶經營的似顏繪喜帖", about_body))
 
 # ── 婚禮座位小工具（2026-11-30 Alison；程式 assets/seating.js、樣式 assets/seating.css、範本 seating/template.xlsx） ──
 SEAT_FAQ = [
@@ -886,7 +886,7 @@ seat_ld = [{"@type": "WebApplication", "name": "婚禮座位表小工具", "url"
            faq_ld(SEAT_FAQ)]
 built.append(page("/seating/", "婚禮座位小工具", "婚禮座位表產生器｜免費婚宴排桌、Excel 名單範本｜編織日和",
                   "免費的婚禮座位表產生器：下載 Excel 範本填賓客名單，上傳後依兩位新人的親友與群組自動排婚宴圓桌，可設定誰不跟誰坐，手機點一下就能換桌。同性、異性伴侶都適用，排好可下載 Excel、列印依姓名查座位，名單只存在你的瀏覽器。",
-                  "喜帖|座位小工具|婚禮座位表自動排桌", seat_body, seat_ld,
+                  "wedding|工具|婚禮座位表|自動排桌", seat_body, seat_ld,
                   extra_js='<script src="/assets/seating.js?v=9" defer></script>\n',
                   og_image="/assets/seating/og-zh.jpg", og_alt="婚禮座位表產生器：Excel 名單上傳自動排桌，同性、異性伴侶都適用"))
 
@@ -1130,7 +1130,7 @@ seat_ld_en = [{"@type": "WebApplication", "name": "Wedding Seating Chart Maker",
               {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SEAT_FAQ_EN]}]
 built.append(page_intl("en", "/en/seating/", "Free Wedding Seating Chart Maker + Excel Template | Knitting Hiyori",
                      "Free wedding seating chart maker: upload the Excel template and guests are seated by side and group automatically. Made for every couple, same-sex included.",
-                     "喜帖|座位小工具|英文版婚禮座位表", seat_body_en, seat_ld_en,
+                     "wedding|工具|婚禮座位表|自動排桌", seat_body_en, seat_ld_en,
                      [("Illustrated Wedding", "/en/"), ("Wedding seating planner", "/en/seating/")],
                      '<script src="/assets/seating.js?v=9" defer></script>\n',
                      og_image="/assets/seating/og-en.jpg", og_alt="Wedding seating chart maker: upload an Excel guest list and auto-seat, for every couple"))
@@ -1283,7 +1283,7 @@ seat_ld_ja = [{"@type": "WebApplication", "name": "ウェディング席次表�
               {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SEAT_FAQ_JA]}]
 built.append(page_intl("ja", "/ja/seating/", "結婚式の席次表作成ツール（無料）｜Excel 名簿から自動配席｜Knitting Hiyori",
                        "結婚式の席次表を無料で作成。Excel 名簿をアップロードすると、おふたりのゲストとグループごとに自動でテーブル分け。タップで調整、Excel 出力や印刷も。同性カップルにも対応。",
-                       "喜帖|座位小工具|日文版婚禮座位表", seat_body_ja, seat_ld_ja,
+                       "wedding|工具|婚禮座位表|自動排桌", seat_body_ja, seat_ld_ja,
                        [("似顔絵ウェディング", "/ja/"), ("席次表ツール", "/ja/seating/")],
                        '<script src="/assets/seating.js?v=9" defer></script>\n',
                        og_image="/assets/seating/og-ja.jpg", og_alt="結婚式の席次表作成ツール：Excel 名簿から自動配席、同性カップルにも対応"))
@@ -1568,7 +1568,7 @@ sm_body = hero('<a href="/blog/#tools">免費小工具</a> › 星空紀念圖',
                '<a class="pill" href="#tool">開始做 <span class="arr">→</span></a><a class="pill ghost" href="#data">資料從哪裡來</a>') + "\n" + sm_tool(SM_ZH) + "\n" + sm_how(SM_ZH) + "\n" + sm_src(SM_ZH).replace('<section style="padding-top:0">', '<section style="padding-top:0" id="data">', 1) + "\n" + sm_plans(SM_ZH) + "\n" + sm_rel_zh + faq_sec(SM_FAQ) + sm_tail(SM_ZH)
 built.append(page("/star-map/", "星空紀念圖", "星空圖產生器（免費）｜週年紀念、求婚、婚禮那晚的真實星空，做成手機桌布｜編織日和",
                   "免費的星空圖產生器：選週年紀念、求婚、初次約會或婚禮當晚的日期、時間和地點，依 NASA JPL 與依巴谷星表算出那一刻真實的星星、月亮和行星，做成手機桌布、A4 列印或 IG 正方形。地名可以自己寫，資料只在你的瀏覽器。",
-                  "喜帖|小工具|星空紀念圖", sm_body,
+                  "wedding|工具|星空紀念圖|週年與婚禮紀念", sm_body,
                   sm_ld("/star-map/", "星空紀念圖產生器", "zh-Hant-TW", "TWD", "選日期、時間和地點，算出那一刻真實的星空、月亮和行星，做成手機桌布、A4 列印或 IG 正方形的紀念星空圖。適合週年紀念、求婚、初次約會與婚禮。", SM_FAQ,
                         ["依日期、時間、地點計算真實星空", "月亮與五顆行星", "手機桌布、A4 列印、IG 正方形", "四種風格", "台灣鄉鎮景點與世界城市搜尋，地名可自訂", "資料只在瀏覽器"])
                   + [{"@type": "Service", "name": "星空圖＋似顏繪", "provider": PROVIDER, "areaServed": "TW", "offers": offer("星空圖＋似顏繪", 2200, "雙人似顏繪放進指定日期地點的星空，列印級數位檔與手機桌布")}],
@@ -1579,7 +1579,7 @@ sm_body_en = sm_intl_body(SM_EN, '<a href="/en/">Illustrated Wedding</a> › Sta
                           '<a class="pill" href="#tool">Start <span class="arr">→</span></a><a class="pill ghost" href="#faq">FAQ</a>', SM_FAQ_EN, "Questions")
 built.append(page_intl("en", "/en/star-map/", "Free Star Map Generator | Night Sky by Date & Location for Anniversaries & Weddings | Knitting Hiyori",
                        "Free custom star map generator: enter the date, time and place of your anniversary, proposal, first date or wedding to see the real night sky, Moon and planets from that moment. Save it as a phone wallpaper, A4 print or square post. Nothing leaves your browser.",
-                       "喜帖|小工具|英文版星空紀念圖", sm_body_en,
+                       "wedding|工具|星空紀念圖|週年與婚禮紀念", sm_body_en,
                        sm_ld("/en/star-map/", "Star Map Generator", "en", "USD", "Enter a date, time and place to see the real stars, Moon and planets at that moment, and save it as a phone wallpaper, A4 print or square post. Made for anniversaries, proposals, first dates and weddings.", SM_FAQ_EN,
                              ["Real night sky by date, time and location", "Moon phase and five planets", "Phone wallpaper, A4 print, square post", "Four styles", "Custom place name", "Nothing leaves your browser"]),
                        [("Illustrated Wedding", "/en/"), ("Star map", "/en/star-map/")], SM_JS, tool_id="wedding_star_map"))
@@ -1589,7 +1589,7 @@ sm_body_ja = sm_intl_body(SM_JA, '<a href="/ja/">似顔絵ウェディング</a>
                           '<a class="pill" href="#tool">作ってみる <span class="arr">→</span></a><a class="pill ghost" href="#faq">よくある質問</a>', SM_FAQ_JA, "よくある質問")
 built.append(page_intl("ja", "/ja/star-map/", "スターマップ作成（無料）｜記念日・プロポーズ・結婚式の夜の星空を日付と場所から再現｜Knitting Hiyori",
                        "無料のスターマップ作成ツール。記念日、プロポーズ、初デート、結婚式の夜の日付・時刻・場所を入れると、その瞬間の本物の星空・月・惑星を再現し、スマホ壁紙や A4 印刷、正方形の画像で保存できます。地名は自由に書けて、データはブラウザの外に出ません。",
-                       "喜帖|小工具|日文版星空紀念圖", sm_body_ja,
+                       "wedding|工具|星空紀念圖|週年與婚禮紀念", sm_body_ja,
                        sm_ld("/ja/star-map/", "スターマップ作成ツール", "ja", "JPY", "日付・時刻・場所から、その瞬間の本物の星空・月・惑星を再現し、スマホ壁紙・A4 印刷・正方形の画像で保存できる無料ツール。記念日、プロポーズ、初デート、結婚式に。", SM_FAQ_JA,
                              ["日付・時刻・場所から本物の星空を計算", "月の満ち欠けと 5 つの惑星", "スマホ壁紙・A4 印刷・正方形", "4 つのデザイン", "地名は自由入力", "データはブラウザの外に出ない"]),
                        [("似顔絵ウェディング", "/ja/"), ("星空マップ", "/ja/star-map/")], SM_JS, tool_id="wedding_star_map"))
@@ -1683,7 +1683,7 @@ wd_body = hero('<a href="/blog/">婚禮籌備</a> › 結婚吉日曆', "2027～
                '<a class="pill" href="#tool">開始挑日子 <span class="arr">→</span></a><a class="pill ghost" href="#data">資料從哪裡來</a>') + "\n" + WD_TOOL + "\n" + wd_how + "\n" + wd_src + "\n" + wd_next + faq_sec(WD_FAQ)
 built.append(page("/wedding-dates/", "結婚吉日曆", "2027～2029 結婚好日子查詢｜宜嫁娶吉日曆，生肖沖煞、週末連假一次看｜編織日和",
                   "免費的結婚吉日曆：一次看 2027、2028、2029 年宜嫁娶、宜訂婚的好日子。填兩位新人的生肖自動避開沖煞，可以只看週末與國定假日、避開農曆七月，點日子就有農曆、宜忌、沖煞，收藏候選日加到行事曆。2027 無春年、2028 雙春年也一次說明。",
-                  "喜帖|小工具|結婚吉日曆", wd_body,
+                  "wedding|工具|結婚吉日曆|查宜嫁娶與宜訂婚", wd_body,
                   sm_ld("/wedding-dates/", "結婚吉日曆", "zh-Hant-TW", "TWD", "查詢 2027～2029 年宜嫁娶、宜訂婚的日子，依新人生肖避開沖煞，篩選週末、國定假日並避開農曆七月，收藏候選日匯出行事曆。", WD_FAQ,
                         ["2027～2029 年每日農曆、宜忌、沖煞", "結婚（嫁娶）與訂婚（納采、訂盟）", "依兩位新人生肖避開沖煞", "只看週末與國定假日", "避開農曆七月、三月、九月", "收藏候選日，匯出 .ics 行事曆", "資料只存在瀏覽器"]),
                   extra_js=WD_JS, tool_id="wedding_dates"))
@@ -1795,7 +1795,7 @@ dv_body = hero('<a href="/blog/#tools">免費小工具</a> › 天數紀念影�
                '<a class="dv-calc-jump" href="#dv-calc">只想算交往第幾天？選日期馬上算 ↓</a>') + "\n" + DV_TOOL + "\n" + dv_how + "\n" + dv_demo + "\n" + dv_cmp + "\n" + dv_next + faq_sec(DV_FAQ)
 built.append(page("/days-video/", "天數紀念影片", "天數紀念影片產生器＆交往天數計算（免費）｜照片自動算第幾天，做成交往週年、婚禮倒數影片｜編織日和",
                   "免費的天數紀念影片產生器：放進照片，自動讀拍攝日期、算出每張是你們的第幾天，做成先快後慢、最後停在大日子的影片。交往週年、婚禮開場、婚禮倒數 D-day、寶寶成長都適用，直式 IG 或橫式婚宴投影，沒有浮水印，照片不上傳。也能當交往天數計算機：選交往那天，馬上知道今天第幾天、100、520、1000 天是哪一天。",
-                  "喜帖|小工具|天數紀念影片", dv_body,
+                  "wedding|工具|天數紀念影片|紀念日累積與倒數", dv_body,
                   sm_ld("/days-video/", "紀念日和｜天數紀念影片", "zh-Hant-TW", "TWD", "放進照片，自動依拍攝日期算出第幾天（或倒數 D-幾天），做成先快後慢、停在大日子的紀念影片，存成 MP4。", DV_FAQ,
                         ["依照片拍攝日期自動算第幾天", "活動倒數 D-day 影片", "先快後慢的節奏", "夜幕、手帳日和兩款模板", "直式 9:16 與橫式 16:9，存成 MP4", "沒有浮水印", "照片只在瀏覽器處理"]),
                   extra_js=DV_JS, tool_id="wedding_days_video",
@@ -1840,7 +1840,7 @@ for P in POSTS:
            "image": [{"@type": "ImageObject", "url": f"{SITE}/assets/blog/{cv['img']}", "width": 1200, "height": 630, "caption": cv["alt"]},
                      {"@type": "ImageObject", "url": f"{SITE}/assets/blog/{ch['img']}", "width": 1080, "height": 1350, "caption": ch["alt"]}]},
           faq_ld(P["faq"])]
-    built.append(page(url, strip(P["h1"]).split("：")[0], P["title"], P["desc"], f"喜帖|部落格|{P['ga']}", body, ld,
+    built.append(page(url, strip(P["h1"]).split("：")[0], P["title"], P["desc"], f"wedding|文章|{P['ga']}|婚禮筆記", body, ld,
                       og_image=f"/assets/blog/{cv['img']}", og_alt=cv["alt"], article=(P["published"], P["modified"])))
 
 by_cat = [(c, n, d, sorted((P for P in POSTS if P["cat"] == c), key=lambda x: x["modified"], reverse=True)) for c, n, d in CATS]
@@ -1866,7 +1866,7 @@ blog_ld = [{"@type": "Blog", "name": "婚禮籌備｜編織日和", "url": SITE 
                           "image": f"{SITE}/assets/blog/{P['cover']['img']}"} for P in POSTS]}]
 built.append(page("/blog/", "婚禮籌備", "婚禮籌備｜結婚登記、婚禮歌單文章與免費座位表小工具｜編織日和",
                   "編織日和的婚禮籌備：結婚登記與法規（同性結婚登記、跨國婚姻）、婚禮歌單等文章，以及免費的婚禮座位表小工具（Excel 上傳自動排桌）。每篇文章開頭先給 3 句話結論。",
-                  "喜帖|部落格|婚禮筆記", blog_body, blog_ld, robots="index, follow, max-image-preview:large" if POSTS else "noindex, follow"))
+                  "wedding|文章|文章總覽|婚禮筆記", blog_body, blog_ld, robots="index, follow, max-image-preview:large" if POSTS else "noindex, follow"))
 
 # 3. sitemap：英日西保持原樣，中文分頁只放可收錄的頁
 sm_path = os.path.join(ROOT, "sitemap.xml")
