@@ -192,7 +192,7 @@ def build(lang):
 window.dataLayer=window.dataLayer||[];
 function gtag(){{dataLayer.push(arguments);}}
 gtag("js",new Date());
-gtag("set",{{content_group:"wedding",page_lang:"{t['page_lang']}",page_title:"喜帖|似顏繪喜帖|結婚書約與電子喜帖報價"}});
+gtag("set",{{content_group:"wedding",page_lang:"{t['page_lang']}",page_title:"wedding|喜帖|似顏繪喜帖|結婚書約與電子喜帖報價"}});
 gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{{cookie_domain:".knittinghiyori.com",debug_mode:true}}:{{cookie_domain:".knittinghiyori.com"}});
 </script>
 <script type="application/ld+json">

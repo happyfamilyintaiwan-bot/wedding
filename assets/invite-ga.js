@@ -2,11 +2,11 @@
    隱私：不送新人姓名、不送賓客名字（網址的 ?to= 會被拿掉）、不送任何輸入內容。
    不放 AdSense、不放 Travelpayouts（core §1、§7-1）。
    事件：
-   - page_view：content_group=wedding、page_title=喜帖|成品喜帖|<風格>、invite_id、page_lang
+   - page_view：content_group=wedding、page_title=wedding|成品喜帖|<到期日>|<風格>、invite_id、page_lang
    - invite_open：打開信封／拉門（option=personal 有 ?to 的專屬連結；direct 一般連結）
    - invite_section：看到某一段（option=段落 id，每段只送一次）
    - cta_click：rsvp、map、calendar_google、calendar_ics、transport_link、credit（點署名回介紹頁）
-   用法：WEDDING.ga = { id: "270124-xz", style: "a", until: "270228" }（until＝上線到期日，年月日 YYMMDD，會接在 page_title 的「成品喜帖」後面） */
+   用法：WEDDING.ga = { id: "270124-xz", style: "a", until: "270228" }（until＝上線到期日，年月日 YYMMDD，是 page_title 的第三段） */
 (() => {
   try {
     if (typeof WEDDING === "undefined" || !WEDDING.ga || !WEDDING.ga.id) return;
@@ -19,7 +19,7 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { dataLayer.push(arguments); };
     gtag("js", new Date());
-    const page_title = "喜帖|成品喜帖" + (WEDDING.ga.until || "") + "|" + style;   // until：上線到期日，年月日 YYMMDD，例 270228（Zoe 2026-11-22）
+    const page_title = "wedding|成品喜帖|" + (WEDDING.ga.until || "未填到期日") + "|" + style;   // until：上線到期日，年月日 YYMMDD，例 270228（Zoe 2026-11-22）
     const base = { content_group: "wedding", page_lang: lang, invite_id: WEDDING.ga.id };   // 每個事件都直接帶（set 不一定會送出）
     gtag("set", base);
     const cfg = Object.assign({ cookie_domain: ".knittinghiyori.com", page_title, page_location: location.origin + location.pathname }, base);   // 不帶 ?to= 賓客名字
