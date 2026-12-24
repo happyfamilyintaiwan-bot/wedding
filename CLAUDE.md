@@ -18,6 +18,7 @@
 - **婚禮座位小工具**（Alison 2026-11-30，Alison 負責）：`/seating/` 由 `tools/build_pages.py` 產生（在上方「婚禮籌備」選單裡），程式 `assets/seating.js`、樣式 `assets/seating.css`、範本 `seating/template.xlsx`。名單只存瀏覽器、GA4 不送名字；Excel 讀寫是自己寫的 `HYX`，不要換成外部套件。改 JS／CSS 時把頁面上的 `?v=` 加一。進度看 knittinghiyori-specs `progress/wedding-seating.md`。
   - **英文版** `/en/seating/`、**日文版** `/ja/seating/`（Alison 2026-12-02）：同一支 `seating.js`，看 `<html lang>` 切換文字（`L("中文", "English", "日本語")`，三個都要寫）；頁面在 `build_pages.py` 的 `seat_body_en`、`seat_body_ja`，共用 `page_intl()`（頁首頁尾字型在 `INTL`），範本 `en/seating/template.xlsx`、`ja/seating/template.xlsx`。資料一律存中文代碼（關係「男方／女方／共同」、主桌「主桌」），只在畫面與匯出時翻譯，所以中英日三版的檔案可以互相上傳。改中文版功能時，英文、日文字串要一起加。英日首頁選單的連結在 `intl_strings.py` 的 `nav_tool`。
   - **同婚友好**（Alison 2026-12-02）：三語都不寫死新郎新娘。兩位新人自己填名字（`S.names`，網頁 Step 1 的 `#s-name-a`／`#s-name-b`；範本在「群組清單」分頁 C、D 欄，E 欄公式產生「關係」下拉），畫面顯示「名字方」，沒填是「新人A方／新人B方」。資料代碼不變：「男方」＝新人 A、「女方」＝新人 B；舊名單、寫「男方／新郎／Groom」的舊檔照樣讀。匯出時名字寫在「桌次設定」E、F 欄。顏色用綠／杏（`.seat-chip.a`／`.b`），不用藍粉。新文字、範例、範本都不要再出現性別預設。
+  - **出席、自訂欄位、圓桌圖**（Alison 2026-12-24）：範本「賓客名單」C 欄是「出席」（出席／待回覆／不出席，英 Yes/Pending/No、日 出席/未回答/欠席；空白當出席），存成中文代碼 `g.rsvp`。不出席的放 `S.out`，不排座位、不算人數，匯出時留在賓客名單；待回覆照排，名字旁邊有「?」。範本沒有的欄位（電話、地址⋯⋯）記在 `g.x`，欄名在 `S.extraCols`（最多 20 欄），匯出時放在「備註」和「排到的桌」中間。列印第一部分是每桌的圓桌圖（`roundTable()`，SVG），後面接每桌名單和依姓名查座位。
   - **SEO 陪跑**：進度與每月要看的數字在 knittinghiyori-specs `progress/wedding-seating-seo.md`。
   - **分享預覽圖**（2026-12-02）：三語各一張 `assets/seating/og-zh|en|ja.jpg`，用 `node tools/make_seat_og.js` 產生（網頁排版＋截圖，要 Playwright）。圖上的範例名字也不要有性別預設；圖用紫／杏兩色（Alison 2026-12-02，比綠色搭網站粉色）。
 
