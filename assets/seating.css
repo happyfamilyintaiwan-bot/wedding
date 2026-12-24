@@ -106,7 +106,7 @@
 @media print {
   .top, .pages-m, .end, footer, main > *:not(.seat-print), .seat-toast, dialog { display: none !important; }
   body { background: #fff; }
-  .seat-print { display: block; color: #000; font-size: 11pt; }
+  .seat-print { display: block; color: #000; font-size: 11pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .seat-print h1 { font-family: var(--serif); font-size: 20pt; margin: 0 0 2pt; }
   .seat-print h2 { font-family: var(--serif); font-size: 14pt; margin: 14pt 0 6pt; break-before: page; }
   .p-sum { margin-bottom: 10pt; }
@@ -115,7 +115,20 @@
   .p-t b { font-size: 12pt; }
   .p-t small { display: block; color: #555; }
   .p-t ul { margin: 4pt 0 0; padding-left: 1.1em; }
+  .p-key { display: flex; gap: 12pt; font-size: 10pt; margin: 0 0 8pt; }
+  .p-key span::before { content: ""; display: inline-block; width: 9pt; height: 9pt; border-radius: 50%; margin-right: 4pt; vertical-align: -1pt; background: #c9b8bd; }
+  .p-key .a::before { background: #7fa898; } .p-key .b::before { background: #e0a86c; } .p-key span:not(.a):not(.b):not(.c)::before { display: none; }
+  .p-round { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4pt 10pt; }
+  .p-r { break-inside: avoid; text-align: center; }
+  .p-r svg { width: 100%; height: auto; overflow: visible; }
+  .p-r svg .no { font-size: 20px; font-weight: 700; }
+  .p-r svg .nm { font-size: 11px; }
+  .p-r b { display: block; font-size: 11pt; margin-top: -2pt; }
+  .p-r small { display: block; color: #555; font-size: 9pt; }
   .p-idx { columns: 3; padding-left: 0; list-style: none; }
   .p-idx li { display: flex; justify-content: space-between; gap: 6pt; border-bottom: 1px dotted #bbb; break-inside: avoid; }
   .p-credit { margin-top: 12pt; font-size: 9pt; color: #555; }
 }
+/* 待回覆（2026-12-24） */
+.seat-chip i.wait { background: #fff3c4; color: #8a6d00; font-style: normal; }
+.seat-rep-r { margin: 6px 0 0; font-size: 14px; color: var(--muted, #7c5d64); }

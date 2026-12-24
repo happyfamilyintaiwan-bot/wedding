@@ -750,7 +750,8 @@ built.append(page("/about/", "關於我們", "關於我們｜同婚伴侶經營�
 # ── 婚禮座位小工具（2026-11-30 Alison；程式 assets/seating.js、樣式 assets/seating.css、範本 seating/template.xlsx） ──
 SEAT_FAQ = [
     ("婚宴座位表 Excel 範本哪裡下載？", "這頁上方和「婚宴座位表 Excel 範本下載」那一段都可以免費下載，不用註冊。範本有賓客名單、群組清單、桌次設定三個分頁和填寫說明，用 Excel、Google 試算表或 Numbers 都能填，填好上傳就會自動排桌。"),
-    ("可以只拿 Excel 範本當婚禮賓客名單嗎？", "可以。「賓客名單」分頁有姓名、人數、是誰的親友、群組、飲食、兒童椅和備註，不排座位也能用來整理名單；之後要排座位，直接上傳同一份檔案就好。"),
+    ("可以只拿 Excel 範本當婚禮賓客名單嗎？", "可以。「賓客名單」分頁有姓名、人數、出席、是誰的親友、群組、飲食、兒童椅和備註，不排座位也能用來整理名單。「出席」選不出席的人不會排座位，但下載 Excel 時會留在名單裡；自己加的電話、地址欄位也會原樣保留。"),
+    ("列印可以印出圓桌座位圖嗎？", "可以。按「列印」會先印每一桌的圓桌圖：座位點依兩位新人的親友上色，每組名字放在他們的座位旁邊；後面接著每桌名單和依姓名查座位的表，可以給餐廳和招待。"),
     ("賓客名單會被上傳嗎？", "不會。名單只在你的瀏覽器裡讀取和儲存，不會傳到我們或任何伺服器；GA4 流量分析也只記錄用了哪些按鈕，不記錄任何名字。"),
     ("可以用 Google 試算表或 Numbers 填嗎？", "可以。把範本上傳到 Google 試算表或用 Numbers 打開，填好後下載成 Excel（.xlsx）或 CSV，再回來這頁上傳。"),
     ("一家人或攜伴要怎麼填？", "一家人、一對情侶寫在同一列，「人數」填總共幾位，排桌時會整組坐在一起。想讓不同列的人同桌，「要同桌」填一樣的代號（例如 A1）。"),
@@ -764,7 +765,7 @@ seat_body = hero('<a href="/blog/">婚禮籌備</a> › 婚禮座位小工具', 
                  "免費的婚宴排桌工具：下載 Excel 範本給爸媽一起填，上傳後依兩位新人各自的親友和群組自動分桌，再用手指或滑鼠微調。排好可以下載 Excel、列印，或複製文字傳給餐廳。同性、異性伴侶都適用，名單只存在你的瀏覽器。",
                  '<a class="pill" href="#tool">開始排座位 <span class="arr">→</span></a>'
                  '<a class="pill ghost" href="/seating/template.xlsx" download="婚宴座位表Excel範本.xlsx" data-cta="seat_template_hero" data-cta-type="wedding">⬇ 下載 Excel 範本</a>') + """
-  <link rel="stylesheet" href="/assets/seating.css?v=5">
+  <link rel="stylesheet" href="/assets/seating.css?v=6">
   <section class="seat-sec" id="tool">
     <div class="wrap">
       <div class="seat-app">
@@ -862,7 +863,7 @@ seat_body = hero('<a href="/blog/">婚禮籌備</a> › 婚禮座位小工具', 
       <span class="kicker">Free template</span><h2 id="excel">婚宴座位表 Excel 範本下載</h2>
       <p>免費下載，不用註冊。用 Excel、Google 試算表或 Numbers 都能開，填好再回到這頁上傳，就會自動排成圓桌座位表。</p>
       <ul class="check">
-        <li><b>賓客名單</b>：姓名、人數、是誰的親友、群組、指定桌、誰不跟誰坐、兒童椅、飲食，大多有下拉選單。不排座位，也可以當婚禮賓客名單用。</li>
+        <li><b>賓客名單</b>：姓名、人數、出席、是誰的親友、群組、指定桌、誰不跟誰坐、兒童椅、飲食，大多有下拉選單。不排座位，也可以當婚禮賓客名單用；想加電話、地址，加在最右邊就會一直保留。</li>
         <li><b>群組清單</b>：先填兩位新人的名字和群組（家人、大學同學、公司同事），名單裡就能用選的。</li>
         <li><b>桌次設定</b>：自己決定桌名和每桌人數，主桌 12 人、一般桌 10 人都可以改。</li>
         <li><b>填寫說明</b>：一步一步寫好，給雙方家長一起填也看得懂。</li>
@@ -902,11 +903,12 @@ seat_ld = [{"@type": "WebApplication", "name": "婚禮座位表小工具", "url"
 built.append(page("/seating/", "婚禮座位小工具", "婚禮座位表產生器｜免費 Excel 範本下載、婚宴圓桌自動排桌｜編織日和",
                   "免費婚禮座位表產生器：婚宴座位表 Excel 範本直接下載，填好賓客名單上傳，依兩位新人的親友與群組自動排圓桌，可設定誰不跟誰坐，手機點一下就換桌。排好下載 Excel 或列印，同性、異性伴侶都適用，名單只存在你的瀏覽器。",
                   "wedding|工具|婚禮座位表|自動排桌", seat_body, seat_ld,
-                  extra_js='<script src="/assets/seating.js?v=9" defer></script>\n',
+                  extra_js='<script src="/assets/seating.js?v=10" defer></script>\n',
                   og_image="/assets/seating/og-zh.jpg", og_alt="婚禮座位表產生器：Excel 名單上傳自動排桌，同性、異性伴侶都適用"))
 
 # ── 座位小工具英文版 /en/seating/（2026-12-02 Alison）：同一支 seating.js（看 <html lang> 切換），範本 en/seating/template.xlsx ──
 SEAT_FAQ_EN = [
+    ("Can I track RSVPs and add my own columns?", "Yes. The template has an RSVP column (Yes, Pending, No). Pending guests are seated and marked with \"?\"; guests marked No are not seated but stay on the list when you download Excel. Columns you add yourself, such as phone or address, are kept as they are."),
     ("Is my guest list uploaded anywhere?", "No. The list is read and saved only in your browser. It is never sent to us or any server. Google Analytics only records which buttons are used, never any names."),
     ("Can I use Google Sheets or Numbers?", "Yes. Open the template in Google Sheets or Numbers, fill it in, then download it as Excel (.xlsx) or CSV and upload it here."),
     ("How do I add a family or a plus-one?", "Put a family or a couple on one row and enter the total in \"Count\". They will always be seated together. To seat different rows at the same table, give them the same code in \"Sit with\" (for example A1)."),
@@ -950,7 +952,7 @@ seat_body_en = f"""  <section class="page-hero">
       <div class="acts"><a class="pill" href="#tool">Start seating <span class="arr">→</span></a><a class="pill ghost" href="/en/seating/template.xlsx" download="wedding-seating-chart-template.xlsx" data-cta="seat_template_hero" data-cta-type="wedding">⬇ Excel template</a></div>
     </div>
   </section>
-  <link rel="stylesheet" href="/assets/seating.css?v=5">
+  <link rel="stylesheet" href="/assets/seating.css?v=6">
   <section class="seat-sec" id="tool">
     <div class="wrap">
       <div class="seat-app">
@@ -1147,11 +1149,12 @@ built.append(page_intl("en", "/en/seating/", "Free Wedding Seating Chart Maker +
                      "Free wedding seating chart maker: upload the Excel template and guests are seated by side and group automatically. Made for every couple, same-sex included.",
                      "wedding|工具|婚禮座位表|自動排桌", seat_body_en, seat_ld_en,
                      [("Illustrated Wedding", "/en/"), ("Wedding seating planner", "/en/seating/")],
-                     '<script src="/assets/seating.js?v=9" defer></script>\n',
+                     '<script src="/assets/seating.js?v=10" defer></script>\n',
                      og_image="/assets/seating/og-en.jpg", og_alt="Wedding seating chart maker: upload an Excel guest list and auto-seat, for every couple"))
 
 # ── 座位小工具日文版 /ja/seating/（2026-12-02 Alison）：同一支 seating.js，範本 ja/seating/template.xlsx ──
 SEAT_FAQ_JA = [
+    ("出欠の管理や、自分で列を追加できますか？", "できます。テンプレートに「出欠」列（出席・未回答・欠席）があります。未回答の人はいったん配席して「?」を付け、欠席の人は配席しませんが、Excel をダウンロードするとリストに残ります。電話番号や住所など自分で追加した列も、そのまま残ります。"),
     ("ゲストリストはどこかにアップロードされますか？", "されません。リストはお使いのブラウザの中だけで読み込み・保存され、私たちやほかのサーバーには送られません。Google アナリティクスで記録するのはボタンの利用状況だけで、名前は一切記録しません。"),
     ("Google スプレッドシートや Numbers でも使えますか？", "使えます。テンプレートを Google スプレッドシートや Numbers で開いて記入し、Excel（.xlsx）か CSV でダウンロードしてから、このページでアップロードしてください。"),
     ("家族やカップルはどう書けばいいですか？", "家族やカップルは 1 行にまとめ、「人数」に合計を入れます。同じ組は必ず同じテーブルになります。別の行の人を同じテーブルにしたいときは、「同じテーブル」に同じ記号（例：A1）を入れてください。"),
@@ -1169,7 +1172,7 @@ seat_body_ja = f"""  <section class="page-hero">
       <div class="acts"><a class="pill" href="#tool">席次表を作る <span class="arr">→</span></a><a class="pill ghost" href="/ja/seating/template.xlsx" download="席次表テンプレート.xlsx" data-cta="seat_template_hero" data-cta-type="wedding">⬇ テンプレート</a></div>
     </div>
   </section>
-  <link rel="stylesheet" href="/assets/seating.css?v=5">
+  <link rel="stylesheet" href="/assets/seating.css?v=6">
   <section class="seat-sec" id="tool">
     <div class="wrap">
       <div class="seat-app">
@@ -1300,7 +1303,7 @@ built.append(page_intl("ja", "/ja/seating/", "結婚式の席次表作成ツー�
                        "結婚式の席次表を無料で作成。Excel 名簿をアップロードすると、おふたりのゲストとグループごとに自動でテーブル分け。タップで調整、Excel 出力や印刷も。同性カップルにも対応。",
                        "wedding|工具|婚禮座位表|自動排桌", seat_body_ja, seat_ld_ja,
                        [("似顔絵ウェディング", "/ja/"), ("席次表ツール", "/ja/seating/")],
-                       '<script src="/assets/seating.js?v=9" defer></script>\n',
+                       '<script src="/assets/seating.js?v=10" defer></script>\n',
                        og_image="/assets/seating/og-ja.jpg", og_alt="結婚式の席次表作成ツール：Excel 名簿から自動配席、同性カップルにも対応"))
 
 # ── 星空紀念圖（2026-12-02 Alison；程式 assets/star-map.js、樣式 assets/star-map.css、資料 assets/star-map/）──

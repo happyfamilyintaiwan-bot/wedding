@@ -550,6 +550,14 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
    "mainEntity": [
     {
      "@type": "Question",
+     "name": "出欠の管理や、自分で列を追加できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "できます。テンプレートに「出欠」列（出席・未回答・欠席）があります。未回答の人はいったん配席して「?」を付け、欠席の人は配席しませんが、Excel をダウンロードするとリストに残ります。電話番号や住所など自分で追加した列も、そのまま残ります。"
+     }
+    },
+    {
+     "@type": "Question",
      "name": "ゲストリストはどこかにアップロードされますか？",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -636,7 +644,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
       <div class="acts"><a class="pill" href="#tool">席次表を作る <span class="arr">→</span></a><a class="pill ghost" href="/ja/seating/template.xlsx" download="席次表テンプレート.xlsx" data-cta="seat_template_hero" data-cta-type="wedding">⬇ テンプレート</a></div>
     </div>
   </section>
-  <link rel="stylesheet" href="/assets/seating.css?v=5">
+  <link rel="stylesheet" href="/assets/seating.css?v=6">
   <section class="seat-sec" id="tool">
     <div class="wrap">
       <div class="seat-app">
@@ -753,7 +761,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
   <section id="faq">
     <div class="wrap">
       <div class="chapter"><span class="no">✦</span><div><span class="kicker">FAQ</span><h2>よくある質問</h2></div></div>
-      <div class="faq"><details><summary>ゲストリストはどこかにアップロードされますか？</summary><p>されません。リストはお使いのブラウザの中だけで読み込み・保存され、私たちやほかのサーバーには送られません。Google アナリティクスで記録するのはボタンの利用状況だけで、名前は一切記録しません。</p></details><details><summary>Google スプレッドシートや Numbers でも使えますか？</summary><p>使えます。テンプレートを Google スプレッドシートや Numbers で開いて記入し、Excel（.xlsx）か CSV でダウンロードしてから、このページでアップロードしてください。</p></details><details><summary>家族やカップルはどう書けばいいですか？</summary><p>家族やカップルは 1 行にまとめ、「人数」に合計を入れます。同じ組は必ず同じテーブルになります。別の行の人を同じテーブルにしたいときは、「同じテーブル」に同じ記号（例：A1）を入れてください。</p></details><details><summary>同じテーブルにしたくない人を設定できますか？</summary><p>できます。ステップ 3 の「別テーブルにしたい人」で 2 人を選んで「追加」を押すか、テンプレートの「別テーブル」の列に相手の名前を入れます（複数なら「、」で区切ります）。自動配席では同じテーブルにならず、手動で同じテーブルに動かしたときはお知らせが出ます。</p></details><details><summary>別のスマホやパソコンでも続きから作れますか？</summary><p>リストは使った端末のブラウザに保存されます。端末を変える前に「Excel をダウンロード」を押し、新しい端末でそのファイルをアップロードすれば、同じテーブル配置のまま続けられます。</p></details><details><summary>スマホでも使えますか？</summary><p>使えます。名前をタップしてから移動先のテーブルをタップすると席を移せます。パソコンならドラッグでも動かせます。</p></details><details><summary>同性カップルでも使えますか？</summary><p>使えます。新郎・新婦を選ぶ必要はありません。ステップ 1 でおふたりの名前を入れると、関係が「名前側」で表示されます。Excel テンプレートでは「グループ一覧」シートに名前を入れると、プルダウンも名前に変わります。名前がなければ「パートナーA側／パートナーB側」と表示します。</p></details><details><summary>1 テーブルは何人にすればいいですか？</summary><p>日本の披露宴では丸テーブル 1 卓 6〜8 名が多く、会場によっては 10 名まで座れます。会場のテーブルに合わせてステップ 2 で設定してください。ツールが人数からテーブル数を提案し、家族を分けないために 1 割ほど余裕を残します。</p></details></div>
+      <div class="faq"><details><summary>出欠の管理や、自分で列を追加できますか？</summary><p>できます。テンプレートに「出欠」列（出席・未回答・欠席）があります。未回答の人はいったん配席して「?」を付け、欠席の人は配席しませんが、Excel をダウンロードするとリストに残ります。電話番号や住所など自分で追加した列も、そのまま残ります。</p></details><details><summary>ゲストリストはどこかにアップロードされますか？</summary><p>されません。リストはお使いのブラウザの中だけで読み込み・保存され、私たちやほかのサーバーには送られません。Google アナリティクスで記録するのはボタンの利用状況だけで、名前は一切記録しません。</p></details><details><summary>Google スプレッドシートや Numbers でも使えますか？</summary><p>使えます。テンプレートを Google スプレッドシートや Numbers で開いて記入し、Excel（.xlsx）か CSV でダウンロードしてから、このページでアップロードしてください。</p></details><details><summary>家族やカップルはどう書けばいいですか？</summary><p>家族やカップルは 1 行にまとめ、「人数」に合計を入れます。同じ組は必ず同じテーブルになります。別の行の人を同じテーブルにしたいときは、「同じテーブル」に同じ記号（例：A1）を入れてください。</p></details><details><summary>同じテーブルにしたくない人を設定できますか？</summary><p>できます。ステップ 3 の「別テーブルにしたい人」で 2 人を選んで「追加」を押すか、テンプレートの「別テーブル」の列に相手の名前を入れます（複数なら「、」で区切ります）。自動配席では同じテーブルにならず、手動で同じテーブルに動かしたときはお知らせが出ます。</p></details><details><summary>別のスマホやパソコンでも続きから作れますか？</summary><p>リストは使った端末のブラウザに保存されます。端末を変える前に「Excel をダウンロード」を押し、新しい端末でそのファイルをアップロードすれば、同じテーブル配置のまま続けられます。</p></details><details><summary>スマホでも使えますか？</summary><p>使えます。名前をタップしてから移動先のテーブルをタップすると席を移せます。パソコンならドラッグでも動かせます。</p></details><details><summary>同性カップルでも使えますか？</summary><p>使えます。新郎・新婦を選ぶ必要はありません。ステップ 1 でおふたりの名前を入れると、関係が「名前側」で表示されます。Excel テンプレートでは「グループ一覧」シートに名前を入れると、プルダウンも名前に変わります。名前がなければ「パートナーA側／パートナーB側」と表示します。</p></details><details><summary>1 テーブルは何人にすればいいですか？</summary><p>日本の披露宴では丸テーブル 1 卓 6〜8 名が多く、会場によっては 10 名まで座れます。会場のテーブルに合わせてステップ 2 で設定してください。ツールが人数からテーブル数を提案し、家族を分けないために 1 割ほど余裕を残します。</p></details></div>
     </div>
   </section>
   <div class="seat-print" id="s-print" aria-hidden="true"></div>
@@ -800,7 +808,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
   fit(); addEventListener("resize", fit);
 })();
 </script>
-<script src="/assets/seating.js?v=9" defer></script>
+<script src="/assets/seating.js?v=10" defer></script>
 <script>
 /* 點擊追蹤：有 data-cta 的連結與按鈕送 cta_click；追蹤壞掉不影響頁面 */
 (function(){
