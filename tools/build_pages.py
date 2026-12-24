@@ -1291,7 +1291,7 @@ built.append(page_intl("ja", "/ja/seating/", "結婚式の席次表作成ツー�
 # ── 星空紀念圖（2026-12-02 Alison；程式 assets/star-map.js、樣式 assets/star-map.css、資料 assets/star-map/）──
 # 分類是「紀念與送禮」（不是婚禮籌備）：週年紀念排第一，婚禮只是其中一種情境。中英日同一支 JS（看 <html lang> 切換）。
 # SEO 陪跑紀錄：alison-agent 100_Todo/projects/wedding-tools/ 的 SEO 計畫檔（三語關鍵字、每週檢查項目）。
-SM_V = 3   # 改 JS／CSS 時加一
+SM_V = 4   # 改 JS／CSS 時加一
 
 
 def sm_tool(T):
@@ -1416,7 +1416,7 @@ SM_ZH = dict(
     t_lines="星座連線", t_labels="星座和行星名稱", t_planets="月亮與行星（照那天真實的位置）", t_coords="印上經緯度",
     privacy="🔒 日期、地點和文字都只在你的瀏覽器裡計算，不會上傳。",
     imgT="長按圖片，存到照片", close="關閉", imgAlt="做好的星空紀念圖", bar="星空紀念圖", barPv="看預覽", save_s="存圖",
-    how_h="3 步驟做好星空紀念圖", how=[("選紀念的日子", "週年、求婚、初次約會、相遇那天或婚禮當晚，選好情境就會帶入一句標題，也可以自己改。"),
+    how_h="3 步驟做好星空紀念圖", how=[("選紀念的日子", "週年、求婚、初次約會、相遇那天、婚禮當晚或生日，選好情境就會帶入一句標題，也可以自己改。"),
                                   ("填時間和地點", "搜尋城市或景點（淡水、九份、東京都找得到），地名也可以自己寫，算出那一刻頭頂上真正的星星、月亮和行星。"),
                                   ("挑風格，存起來", "做成手機桌布、A4 列印或 IG 正方形，四種配色，剪影可放可不放，按一下就存到手機。")],
     src_h="星空是真的嗎？資料從哪裡來", src_lead="是真的。圖上每一顆星、月亮和行星，都是依你填的日期、時間、地點，用下面這些公開的天文資料和公式算出來的，不是隨便撒的裝飾點。",
@@ -1446,7 +1446,7 @@ SM_EN = dict(
     t_lines="Constellation lines", t_labels="Constellation and planet names", t_planets="Moon and planets (where they really were)", t_coords="Show coordinates",
     privacy="🔒 Your date, place and text are calculated in your browser only. Nothing is uploaded.",
     imgT="Press and hold to save", close="Close", imgAlt="Your night sky map", bar="Night sky map", barPv="Preview", save_s="Save",
-    how_h="Make your star map in 3 steps", how=[("Pick your moment", "Anniversary, proposal, first date, the night you met or your wedding night. Each comes with a title you can change."),
+    how_h="Make your star map in 3 steps", how=[("Pick your moment", "Anniversary, proposal, first date, the night you met, your wedding night or a birthday. Each comes with a title you can change."),
                                               ("Add the time and place", "Search any city or write your own place name. We calculate the real stars, Moon and planets that were above you at that moment."),
                                               ("Choose a style and save", "Phone wallpaper, A4 print or square post. Four color styles, with or without the silhouette, one tap to save.")],
     src_h="Is it the real sky? Our data sources", src_lead="Yes. Every star, the Moon and the planets are calculated from your date, time and place using the public astronomy data and formulas below. Nothing is a random decoration.",
@@ -1476,7 +1476,7 @@ SM_JA = dict(
     t_lines="星座線", t_labels="星座と惑星の名前", t_planets="月と惑星（その日の実際の位置）", t_coords="緯度経度を入れる",
     privacy="🔒 日付・場所・文字はブラウザの中だけで計算し、アップロードしません。",
     imgT="画像を長押しして保存", close="閉じる", imgAlt="できあがった星空マップ", bar="星空マップ", barPv="プレビュー", save_s="保存",
-    how_h="3 ステップで星空マップを作る", how=[("記念日を選ぶ", "記念日、プロポーズ、初デート、出会った日、結婚式の夜。選ぶとタイトルが入り、自由に書き換えられます。"),
+    how_h="3 ステップで星空マップを作る", how=[("記念日を選ぶ", "記念日、プロポーズ、初デート、出会った日、結婚式の夜、誕生日。選ぶとタイトルが入り、自由に書き換えられます。"),
                                           ("時刻と場所を入れる", "都市や観光地を検索、地名は自由に書けます。その瞬間に頭上にあった本当の星・月・惑星を計算します。"),
                                           ("デザインを選んで保存", "スマホ壁紙、A4 印刷、Instagram 用の正方形。4 つの配色から選び、シルエットの有無も選んで、ワンタップで保存。")],
     src_h="本物の星空？データの出どころ", src_lead="本物です。星・月・惑星はすべて、入力した日付・時刻・場所から、以下の公開データと計算式で求めています。飾りの点ではありません。",
@@ -1495,6 +1495,8 @@ SM_JA = dict(
 )
 SM_FAQ = [
     ("星空圖是真的嗎？", "是真的。依你選的日期、時間和地點，用 XHIP 依巴谷星表、NASA JPL 行星公式和天文年曆的月亮公式，算出那一刻約 4,000 顆肉眼看得到的星、月亮和五顆行星的位置，誤差小於 0.1°。資料來源都列在上面「資料從哪裡來」。"),
+    ("可以免費做「我們相遇那晚」的星空圖嗎？", "可以，免費、不用註冊。在「紀念什麼」選「相遇那天」，填日期、地點，時間記不得就用晚上 8 點，存下來就好。很多情侶會各存一張當手機桌布，或印成 A4 當紀念日禮物。"),
+    ("可以做生日星空圖嗎？", "可以。選「生日」，填出生的日期、時間和地點，就會畫出那一刻的星空；選了生日會先拿掉雙人剪影，想放也可以再打開。白天出生的話，圖上照樣畫出星星真正的位置。"),
     ("日期和地點會被上傳嗎？", "不會。星空在你的瀏覽器裡計算和畫出來，日期、地點、文字都不會傳到我們或任何伺服器；GA4 只記錄選了哪種情境和風格。"),
     ("地點找不到怎麼辦？可以寫自己的地名嗎？", "可以。先搜尋附近的城市（相距幾十公里，星空幾乎一樣），再在「圖上寫的地名」寫你想要的字，例如「我們家頂樓」。在搜尋框直接按 Enter，也會把打的字當成圖上的地名。"),
     ("可以印出來嗎？可以印多大？", "選「A4 直式」會輸出 2480 × 3508 像素，用 300 dpi 印 A4 剛好。想印更大、加框，或要 A3、12×16 吋的檔案，可以詢問「星空圖＋似顏繪」，我們會出列印級的檔案。"),
@@ -1505,6 +1507,8 @@ SM_FAQ = [
 ]
 SM_FAQ_EN = [
     ("Is it the real night sky?", "Yes. From your date, time and place we calculate where about 4,000 naked-eye stars (XHIP Hipparcos catalog), the Moon and five planets (NASA JPL formulas) were at that moment, accurate to within 0.1°. All sources are listed above under “Our data sources”."),
+    ("Can I make a free star map of the night we met?", "Yes, it's free with no sign-up. Choose “The night we met”, enter the date and place (use 8 PM if you don't remember the time), and save it. Many couples save one each as matching phone wallpapers, or print it in A4 as an anniversary gift."),
+    ("Can I make a birthday star map?", "Yes. Choose “Birthday” and enter the date, time and place of birth to see the sky at that moment. The couple silhouette is turned off for birthdays, and you can switch it back on. Born in the daytime? The map still shows where the stars really were."),
     ("Are my date and place uploaded?", "No. The sky is calculated and drawn in your browser. Your date, place and text are never sent to us or any server. Google Analytics only records which occasion and style you picked."),
     ("I can't find my place. Can I write my own place name?", "Yes. Search a nearby city (the sky is practically identical within tens of kilometers), then type any name you like under “Place name on the map”. Pressing Enter in the search box also uses what you typed as the printed name."),
     ("Can I print it? How big?", "Choose “A4 portrait” to get 2480 × 3508 pixels, which prints A4 at 300 dpi. For bigger prints or a frame-ready A3 or 12×16 in file, ask about the night sky map + portrait and we'll prepare print-ready files."),
@@ -1515,6 +1519,8 @@ SM_FAQ_EN = [
 ]
 SM_FAQ_JA = [
     ("本物の星空ですか？", "本物です。入力した日付・時刻・場所から、XHIP ヒッパルコス星表、NASA JPL の惑星の式、天体暦の月の式を使って、その瞬間の約 4,000 個の恒星・月・5 つの惑星の位置を計算しています（誤差 0.1° 未満）。出どころは上の「データの出どころ」にまとめています。"),
+    ("ふたりが出会った夜の星空マップを無料で作れますか？", "無料・登録不要で作れます。「出会った日」を選んで日付と場所を入れ、時刻を覚えていなければ夜 8 時のまま保存すれば完成です。おそろいのスマホ壁紙にしたり、A4 に印刷して記念日のプレゼントにするカップルも多いです。"),
+    ("誕生日の星空マップも作れますか？", "作れます。「誕生日」を選んで、生まれた日付・時刻・場所を入れると、その瞬間の星空を描きます。誕生日を選ぶとふたりのシルエットは外れますが、あとから付けることもできます。昼に生まれた場合も、星の本当の位置をそのまま描きます。"),
     ("日付や場所はアップロードされますか？", "されません。星空はブラウザの中で計算して描いているので、日付・場所・文字が私たちやほかのサーバーに送られることはありません。Google アナリティクスで記録するのは、選んだ記念日の種類とデザインだけです。"),
     ("場所が見つかりません。地名を自由に書けますか？", "書けます。近くの都市を検索して選び（数十 km 以内なら星空はほぼ同じです）、「図に入れる地名」に好きな言葉を書いてください。検索欄でそのまま Enter を押しても、入力した文字が図の地名になります。"),
     ("印刷できますか？どのくらいの大きさまで？", "「A4 縦」を選ぶと 2480 × 3508 ピクセルで書き出され、300 dpi で A4 にぴったりです。もっと大きなサイズや額装用の A3・12×16 インチのデータが必要なら、「星空マップ＋似顔絵」でご相談ください。"),
@@ -1564,33 +1570,33 @@ sm_rel_zh = """  <section style="padding-top:0">
   </section>
 """
 sm_body = hero('<a href="/blog/#tools">免費小工具</a> › 星空紀念圖', "星空紀念圖產生器<br>那一晚，頭頂上的星星",
-               "選一個日子、一個地方：週年紀念、求婚、第一次約會，或是婚禮當晚。我們用天文資料算出那一刻真實的星空、月亮和行星，做成手機桌布、A4 列印或 IG 正方形圖。免費、不用註冊，資料只在你的瀏覽器。",
+               "選一個日子、一個地方：我們相遇的那一晚、第一次約會、求婚、婚禮當晚、週年紀念，或是生日。我們用天文資料算出那一刻真實的星空、月亮和行星，做成手機桌布、A4 列印或 IG 正方形圖。免費、不用註冊，資料只在你的瀏覽器。",
                '<a class="pill" href="#tool">開始做 <span class="arr">→</span></a><a class="pill ghost" href="#data">資料從哪裡來</a>') + "\n" + sm_tool(SM_ZH) + "\n" + sm_how(SM_ZH) + "\n" + sm_src(SM_ZH).replace('<section style="padding-top:0">', '<section style="padding-top:0" id="data">', 1) + "\n" + sm_plans(SM_ZH) + "\n" + sm_rel_zh + faq_sec(SM_FAQ) + sm_tail(SM_ZH)
 built.append(page("/star-map/", "星空紀念圖", "星空圖產生器（免費）｜週年紀念、求婚、婚禮那晚的真實星空，做成手機桌布｜編織日和",
-                  "免費的星空圖產生器：選週年紀念、求婚、初次約會或婚禮當晚的日期、時間和地點，依 NASA JPL 與依巴谷星表算出那一刻真實的星星、月亮和行星，做成手機桌布、A4 列印或 IG 正方形。地名可以自己寫，資料只在你的瀏覽器。",
+                  "免費的星空圖產生器：選相遇那晚、週年紀念、求婚、婚禮當晚或生日的日期、時間和地點，依 NASA JPL 與依巴谷星表算出那一刻真實的星星、月亮和行星，做成手機桌布、A4 列印或 IG 正方形。地名可以自己寫，資料只在你的瀏覽器。",
                   "wedding|工具|星空紀念圖|週年與婚禮紀念", sm_body,
-                  sm_ld("/star-map/", "星空紀念圖產生器", "zh-Hant-TW", "TWD", "選日期、時間和地點，算出那一刻真實的星空、月亮和行星，做成手機桌布、A4 列印或 IG 正方形的紀念星空圖。適合週年紀念、求婚、初次約會與婚禮。", SM_FAQ,
+                  sm_ld("/star-map/", "星空紀念圖產生器", "zh-Hant-TW", "TWD", "選日期、時間和地點，算出那一刻真實的星空、月亮和行星，做成手機桌布、A4 列印或 IG 正方形的紀念星空圖。適合情侶的相遇紀念、週年紀念、求婚、婚禮，也可以做生日星空圖。", SM_FAQ,
                         ["依日期、時間、地點計算真實星空", "月亮與五顆行星", "手機桌布、A4 列印、IG 正方形", "四種風格", "台灣鄉鎮景點與世界城市搜尋，地名可自訂", "資料只在瀏覽器"])
                   + [{"@type": "Service", "name": "星空圖＋似顏繪", "provider": PROVIDER, "areaServed": "TW", "offers": offer("星空圖＋似顏繪", 2200, "雙人似顏繪放進指定日期地點的星空，列印級數位檔與手機桌布")}],
                   extra_js=SM_JS, tool_id="wedding_star_map"))
 
-sm_body_en = sm_intl_body(SM_EN, '<a href="/en/">Illustrated Wedding</a> › Star map', "Star Map Generator<br>The night sky above you, that night",
-                          "Pick a date and a place: your anniversary, the proposal, your first date or your wedding night. We calculate the real stars, Moon and planets at that moment from astronomy data and turn them into a phone wallpaper, an A4 print or a square post. Free, no sign-up, and nothing leaves your browser.",
+sm_body_en = sm_intl_body(SM_EN, '<a href="/en/">Illustrated Wedding</a> › Star map', "Free Star Map Generator<br>The stars the night we met",
+                          "A free star map for couples. Pick a date and a place: the night you met, your first date, the proposal, your wedding night, an anniversary or a birthday. We calculate the real stars, Moon and planets at that moment from astronomy data and turn them into a phone wallpaper, an A4 print or a square post. Free, no sign-up, and nothing leaves your browser.",
                           '<a class="pill" href="#tool">Start <span class="arr">→</span></a><a class="pill ghost" href="#faq">FAQ</a>', SM_FAQ_EN, "Questions")
-built.append(page_intl("en", "/en/star-map/", "Free Star Map Generator | Night Sky by Date & Location for Anniversaries & Weddings | Knitting Hiyori",
-                       "Free custom star map generator: enter the date, time and place of your anniversary, proposal, first date or wedding to see the real night sky, Moon and planets from that moment. Save it as a phone wallpaper, A4 print or square post. Nothing leaves your browser.",
+built.append(page_intl("en", "/en/star-map/", "Free Star Map Generator: Night Sky by Date & Location | Knitting Hiyori",
+                       "Free star map of the night you met, your wedding or a birthday: the real stars, Moon and planets for any date and place. Save as a wallpaper or A4 print.",
                        "wedding|工具|星空紀念圖|週年與婚禮紀念", sm_body_en,
-                       sm_ld("/en/star-map/", "Star Map Generator", "en", "USD", "Enter a date, time and place to see the real stars, Moon and planets at that moment, and save it as a phone wallpaper, A4 print or square post. Made for anniversaries, proposals, first dates and weddings.", SM_FAQ_EN,
+                       sm_ld("/en/star-map/", "Star Map Generator", "en", "USD", "Enter a date, time and place to see the real stars, Moon and planets at that moment, and save it as a phone wallpaper, A4 print or square post. Made for couples: the night you met, anniversaries, proposals and weddings, plus birthday star maps.", SM_FAQ_EN,
                              ["Real night sky by date, time and location", "Moon phase and five planets", "Phone wallpaper, A4 print, square post", "Four styles", "Custom place name", "Nothing leaves your browser"]),
                        [("Illustrated Wedding", "/en/"), ("Star map", "/en/star-map/")], SM_JS, tool_id="wedding_star_map"))
 
 sm_body_ja = sm_intl_body(SM_JA, '<a href="/ja/">似顔絵ウェディング</a> › 星空マップ', "スターマップ作成ツール<br>あの夜、ふたりの頭上にあった星空",
-                          "記念日、プロポーズ、初デート、結婚式の夜。日付と場所を入れると、その瞬間の本物の星空・月・惑星を天文データから計算して、スマホ壁紙、A4 印刷、Instagram 用の正方形の画像にします。無料・登録不要で、データはブラウザの外に出ません。",
+                          "ふたりが出会った夜、初デート、プロポーズ、結婚式の夜、記念日、そして誕生日。日付と場所を入れると、その瞬間の本物の星空・月・惑星を天文データから計算して、スマホ壁紙、A4 印刷、Instagram 用の正方形の画像にします。無料・登録不要で、データはブラウザの外に出ません。",
                           '<a class="pill" href="#tool">作ってみる <span class="arr">→</span></a><a class="pill ghost" href="#faq">よくある質問</a>', SM_FAQ_JA, "よくある質問")
 built.append(page_intl("ja", "/ja/star-map/", "スターマップ作成（無料）｜記念日・プロポーズ・結婚式の夜の星空を日付と場所から再現｜Knitting Hiyori",
-                       "無料のスターマップ作成ツール。記念日、プロポーズ、初デート、結婚式の夜の日付・時刻・場所を入れると、その瞬間の本物の星空・月・惑星を再現し、スマホ壁紙や A4 印刷、正方形の画像で保存できます。地名は自由に書けて、データはブラウザの外に出ません。",
+                       "無料のスターマップ作成ツール。出会った夜、記念日、プロポーズ、結婚式の夜、誕生日の日付・時刻・場所を入れると、その瞬間の本物の星空・月・惑星を再現し、スマホ壁紙や A4 印刷、正方形の画像で保存できます。地名は自由に書けて、データはブラウザの外に出ません。",
                        "wedding|工具|星空紀念圖|週年與婚禮紀念", sm_body_ja,
-                       sm_ld("/ja/star-map/", "スターマップ作成ツール", "ja", "JPY", "日付・時刻・場所から、その瞬間の本物の星空・月・惑星を再現し、スマホ壁紙・A4 印刷・正方形の画像で保存できる無料ツール。記念日、プロポーズ、初デート、結婚式に。", SM_FAQ_JA,
+                       sm_ld("/ja/star-map/", "スターマップ作成ツール", "ja", "JPY", "日付・時刻・場所から、その瞬間の本物の星空・月・惑星を再現し、スマホ壁紙・A4 印刷・正方形の画像で保存できる無料ツール。出会った夜、記念日、プロポーズ、結婚式、誕生日に。", SM_FAQ_JA,
                              ["日付・時刻・場所から本物の星空を計算", "月の満ち欠けと 5 つの惑星", "スマホ壁紙・A4 印刷・正方形", "4 つのデザイン", "地名は自由入力", "データはブラウザの外に出ない"]),
                        [("似顔絵ウェディング", "/ja/"), ("星空マップ", "/ja/star-map/")], SM_JS, tool_id="wedding_star_map"))
 
@@ -1880,7 +1886,7 @@ LASTMOD["/ja/seating/"] = "2026-12-02"
 LASTMOD["/wedding-dates/"] = "2026-12-02"
 LASTMOD["/days-video/"] = "2026-12-12"
 for _u in ("/star-map/", "/en/star-map/", "/ja/star-map/"):
-    LASTMOD[_u] = "2026-12-02"
+    LASTMOD[_u] = "2026-12-24"
 LASTMOD["/blog/"] = max(LASTMOD["/blog/"], "2026-12-01")
 rows = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{max(TODAY, LASTMOD.get(u, TODAY))}</lastmod></url>\n" for u, ok in built if ok)
 sm = sm.replace("</urlset>", f"  <!--HY-PAGES-->\n{rows}  <!--/HY-PAGES-->\n</urlset>")

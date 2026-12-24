@@ -206,6 +206,7 @@
     ["propose", L("求婚那晚", "Proposal", "プロポーズ"), L("說好要一起走下去的那一晚", "The Night We Said Yes", "プロポーズの夜")],
     ["first", L("初次約會", "First date", "初デート"), L("第一次約會的那一晚", "Our First Date", "はじめてのデートの夜")],
     ["met", L("相遇那天", "The night we met", "出会った日"), L("我們相遇的那一晚", "The Night We Met", "ふたりが出会った夜")],
+    ["birthday", L("生日", "Birthday", "誕生日"), L("你來到這個世界的那一天", "The Day You Were Born", "あなたが生まれた日の星空")],
     ["other", L("其他", "Something else", "そのほか"), L("那一晚的星空", "Under These Stars", "あの夜の星空")],
   ];
   const THEMES = [   // id, 名稱, 預覽色
@@ -527,7 +528,8 @@
       S[key] = b.dataset.v; if (after) after(b.dataset.v); changed(true);
     });
   }
-  chips($("#sm-occ"), OCC.map((o) => [o[0], o[1]]), "occ", () => { S.title = ""; });
+  // 生日是一個人的紀念，選了就先拿掉雙人剪影（想放可以再打開）
+  chips($("#sm-occ"), OCC.map((o) => [o[0], o[1]]), "occ", (v) => { S.title = ""; if (v === "birthday") S.fig = "none"; });
   chips($("#sm-fmt"), FMTS, "fmt", (v) => track("star_format", { option: v }));
   chips($("#sm-theme"), THEMES, "theme");
   chips($("#sm-fig"), FIGS, "fig");
