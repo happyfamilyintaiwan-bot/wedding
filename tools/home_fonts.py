@@ -111,6 +111,8 @@ def apply():
                       f'font-display: swap; src: url("{url(f)}") format("woff2"); }}\n' for f in faces)
         css += f"html:root {{ --sans: {sans}; }}\n" if sans else ""
         css += "/* 首屏不能從完全透明開始，不然 PageSpeed 的最大內容會等動畫跑完 */\n.hero .rv { opacity: .35; }\n.langs a { white-space: nowrap; }\n"
+        if page != "index.html":   # 語言按鈕不換行之後，大尺寸手機放不下頁首的估價按鈕（首屏還有一顆）
+            css += "@media (max-width: 560px) { html .top .pill { display: none; } }\n"
         block = (A + "\n" + "".join(f'<link rel="preload" href="{url(f)}" as="font" type="font/woff2" crossorigin>\n' for f in pre)
                  + f"<style data-home-fonts>\n{css}</style>\n" + B)
         p = os.path.join(ROOT, page); s = open(p, encoding="utf-8").read()
