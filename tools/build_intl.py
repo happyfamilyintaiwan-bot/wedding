@@ -213,7 +213,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{{cookie_doma
   <section class="hero wrap" style="padding-top:28px">
     <div class="l"><p class="big split" data-split>Drawn</p></div>
     <div class="arch-wrap" style="position:relative">
-      <div class="arch rv" style="--i:2"><span class="sun"></span><img src="/assets/couple-kimono.webp" alt="{strip_tags(t['og_title'])}" width="766" height="1500"></div>
+      <div class="arch rv" style="--i:2"><span class="sun"></span><img src="/assets/couple-kimono.webp" srcset="/assets/couple-kimono-480.webp 480w, /assets/couple-kimono.webp 766w" sizes="(max-width: 760px) 50vw, 400px" fetchpriority="high" alt="{strip_tags(t['og_title'])}" width="766" height="1500"></div>
       <svg class="badge" viewBox="0 0 132 132" aria-hidden="true"><defs><path id="circ" d="M66 66m-50 0a50 50 0 1 1 100 0a50 50 0 1 1 -100 0"/></defs><circle class="core" cx="66" cy="66" r="5"/><text><textPath href="#circ">Illustrated Wedding · Knitting Hiyori ·</textPath></text></svg>
     </div>
     <div class="r"><p class="big split" data-split><em>in love</em></p></div>
@@ -241,7 +241,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{{cookie_doma
 
   <section style="padding-top:0">
     <div class="wrap duo">
-      <div class="frame rv"><img src="/assets/couple-kimono.webp" alt="" width="766" height="1500" loading="lazy"></div>
+      <div class="frame rv"><img src="/assets/couple-kimono.webp" srcset="/assets/couple-kimono-480.webp 480w, /assets/couple-kimono.webp 766w" sizes="(max-width: 760px) 90vw, 400px" alt="" width="766" height="1500" loading="lazy"></div>
       <div class="rv" style="--i:1">
         <span class="kicker">{t['duo_kicker']}</span>
         <p class="quote-big" style="margin-top:14px">{t['duo_say']}</p>
@@ -352,3 +352,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{{cookie_doma
 
 for l in LANGS:
     print(build(l))
+
+if LIVE:
+    import home_fonts
+    home_fonts.apply()

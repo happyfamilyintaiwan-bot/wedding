@@ -9,6 +9,7 @@
 3. 更新 sitemap.xml 的中文分頁（英日西三頁保持原樣）
 估價工具只在首頁；分頁的估價按鈕連 /?sy=…#quote 或 /?web=…#quote，首頁會帶入方案。
 """
+import home_fonts
 import html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blog_posts import POSTS
@@ -85,7 +86,7 @@ open(idx_path, "w", encoding="utf-8").write(zh)
 
 # 共用零件（從首頁取）
 styles = "\n".join(re.findall(r"<style>.*?</style>", zh.split("</head>")[0], flags=re.S))
-icons_fonts = zh[zh.index('<link rel="icon"'):zh.index("<style>")].strip()
+icons_fonts = home_fonts.google_links(zh[zh.index('<link rel="icon"'):zh.index("<style>")].strip())   # 首頁專用的輕量字型換回 Google Fonts
 header = zh[zh.index('<header class="top">'):zh.index("</header>") + 9]
 footer = zh[zh.index('<footer class="end">'):zh.index("</footer>") + 9].replace('href="#quote"', 'href="/#quote"')
 track = re.search(r"<script>\s*/\* 點擊追蹤.*?</script>", zh, flags=re.S).group(0)
@@ -1910,3 +1911,4 @@ rows = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{max(TODAY, LASTMOD.get(u, 
 sm = sm.replace("</urlset>", f"  <!--HY-PAGES-->\n{rows}  <!--/HY-PAGES-->\n</urlset>")
 open(sm_path, "w", encoding="utf-8").write(sm)
 print("built:", ", ".join(u + ("" if ok else "（noindex）") for u, ok in built))
+home_fonts.apply()

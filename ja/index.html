@@ -26,9 +26,19 @@
 <link rel="icon" href="/icons/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<!--HY-HOME-FONTS-->
+<link rel="preload" href="/assets/fonts/bodoni-moda.woff2?v=d3e018b9" as="font" type="font/woff2" crossorigin>
+<style data-home-fonts>
+@font-face { font-family: "Noto Serif JP"; font-weight: 500 700; font-style: normal; font-display: swap; src: url("/assets/fonts/noto-serif-jp-home.woff2?v=c2838d80") format("woff2"); }
+@font-face { font-family: "Bodoni Moda"; font-weight: 400 500; font-style: normal; font-display: swap; src: url("/assets/fonts/bodoni-moda.woff2?v=d3e018b9") format("woff2"); }
+@font-face { font-family: "Bodoni Moda"; font-weight: 400 500; font-style: italic; font-display: swap; src: url("/assets/fonts/bodoni-moda-italic.woff2?v=0a935809") format("woff2"); }
+html:root { --sans: "Helvetica Neue", Arial, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif; }
+/* 首屏不能從完全透明開始，不然 PageSpeed 的最大內容會等動畫跑完 */
+.hero .rv { opacity: .35; }
+.langs a { white-space: nowrap; }
+@media (max-width: 560px) { html .top .pill { display: none; } }
+</style>
+<!--/HY-HOME-FONTS-->
 <style>
 :root {
   --paper: #fbf4f2; --blush: #f5dfe0; --rose: #e6a9b5; --rose-d: #c97487; --wine: #5a2232; --wine-2: #6e2b3d;
@@ -518,7 +528,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
   <section class="hero wrap" style="padding-top:28px">
     <div class="l"><p class="big split" data-split>Drawn</p></div>
     <div class="arch-wrap" style="position:relative">
-      <div class="arch rv" style="--i:2"><span class="sun"></span><img src="/assets/couple-kimono.webp" alt="似顔絵ウェディング招待状とふたりの似顔絵" width="766" height="1500"></div>
+      <div class="arch rv" style="--i:2"><span class="sun"></span><img src="/assets/couple-kimono.webp" srcset="/assets/couple-kimono-480.webp 480w, /assets/couple-kimono.webp 766w" sizes="(max-width: 760px) 50vw, 400px" fetchpriority="high" alt="似顔絵ウェディング招待状とふたりの似顔絵" width="766" height="1500"></div>
       <svg class="badge" viewBox="0 0 132 132" aria-hidden="true"><defs><path id="circ" d="M66 66m-50 0a50 50 0 1 1 100 0a50 50 0 1 1 -100 0"/></defs><circle class="core" cx="66" cy="66" r="5"/><text><textPath href="#circ">Illustrated Wedding · Knitting Hiyori ·</textPath></text></svg>
     </div>
     <div class="r"><p class="big split" data-split><em>in love</em></p></div>
@@ -550,7 +560,7 @@ gtag("config","G-ZQZHTYTRMQ",/[?]hy_debug=1/.test(location.search)?{cookie_domai
 
   <section style="padding-top:0">
     <div class="wrap duo">
-      <div class="frame rv"><img src="/assets/couple-kimono.webp" alt="" width="766" height="1500" loading="lazy"></div>
+      <div class="frame rv"><img src="/assets/couple-kimono.webp" srcset="/assets/couple-kimono-480.webp 480w, /assets/couple-kimono.webp 766w" sizes="(max-width: 760px) 90vw, 400px" alt="" width="766" height="1500" loading="lazy"></div>
       <div class="rv" style="--i:1">
         <span class="kicker">Everything starts here</span>
         <p class="quote-big" style="margin-top:14px">すべては一枚の似顔絵から。<br>招待状にも同じ絵を使うので、<br>統一感のある仕上がりに。</p>
